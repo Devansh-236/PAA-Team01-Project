@@ -1,0 +1,37 @@
+{
+ "serve": {
+  "source": "databricks/databricks-dolly-15k",
+  "n": 128
+ },
+ "wikitext2_chars": 1285622,
+ "long_text": {
+  "tokens": 1700151,
+  "sources": [
+   {
+    "id": 2600,
+    "title": "War and Peace",
+    "tokens": 776395
+   },
+   {
+    "id": 2701,
+    "title": "Moby Dick",
+    "tokens": 309141
+   },
+   {
+    "id": 1342,
+    "title": "Pride and Prejudice",
+    "tokens": 173297
+   },
+   {
+    "id": 98,
+    "title": "A Tale of Two Cities",
+    "tokens": 188160
+   },
+   {
+    "id": 1400,
+    "title": "Great Expectations",
+    "tokens": 253158
+   }
+  ]
+ }
+}

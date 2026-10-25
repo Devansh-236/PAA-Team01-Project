@@ -1,0 +1,182 @@
+{
+ "ok": true,
+ "phases": [
+  {
+   "name": "ppl_long_2048",
+   "kind": "ppl_long",
+   "window": 2048,
+   "tail": 1024,
+   "windows": 8,
+   "ppl": 13.7677,
+   "ppl_tail": 12.59,
+   "ppl_per_window": [
+    12.5498,
+    12.4084,
+    10.6631,
+    17.2775,
+    22.0663,
+    14.3124,
+    12.0532,
+    11.8202
+   ],
+   "prompt_tokens": 16376,
+   "t_start": 1792951717.6989512,
+   "t_end": 1792951718.6464062,
+   "dur": 0.947,
+   "metrics_delta": {
+    "vllm:prefix_cache_queries": 0,
+    "vllm:prefix_cache_hits": 0,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   },
+   "steady_W": 243.61,
+   "peak_W": 586.45,
+   "power_source": "instant",
+   "n_samples": 41,
+   "energy_J": 279.919,
+   "avg_W_energy": 295.44,
+   "J_per_token": 0.017093,
+   "sm_MHz": 2369.4,
+   "mem_MHz": 12481.0,
+   "temp_C": 48.2,
+   "util_gpu": 31.3,
+   "mem_used_MB": 83989.7,
+   "enforced_limit_W": 600.0,
+   "throttle": {
+    "SwPowerCap": 0.12
+   },
+   "tok_per_s": 17292.5
+  },
+  {
+   "name": "ppl_long_8192",
+   "kind": "ppl_long",
+   "window": 8192,
+   "tail": 1024,
+   "windows": 8,
+   "ppl": 13.5398,
+   "ppl_tail": 12.1091,
+   "ppl_per_window": [
+    11.901,
+    11.7284,
+    11.8271,
+    16.5181,
+    22.3505,
+    11.6026,
+    12.7762,
+    12.5021
+   ],
+   "prompt_tokens": 65528,
+   "t_start": 1792951718.6484861,
+   "t_end": 1792951721.2254965,
+   "dur": 2.577,
+   "metrics_delta": {
+    "vllm:prefix_cache_queries": 0,
+    "vllm:prefix_cache_hits": 0,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   },
+   "steady_W": 614.02,
+   "peak_W": 645.17,
+   "power_source": "instant",
+   "n_samples": 111,
+   "energy_J": 1229.878,
+   "avg_W_energy": 477.25,
+   "J_per_token": 0.018769,
+   "sm_MHz": 2378.4,
+   "mem_MHz": 12481.0,
+   "temp_C": 58.4,
+   "util_gpu": 83.1,
+   "mem_used_MB": 84059.0,
+   "enforced_limit_W": 600.0,
+   "throttle": {
+    "SwPowerCap": 1.0
+   },
+   "tok_per_s": 25428.0
+  },
+  {
+   "name": "ppl_long_32000",
+   "kind": "ppl_long",
+   "window": 32000,
+   "tail": 1024,
+   "windows": 8,
+   "ppl": 12.9009,
+   "ppl_tail": 11.6019,
+   "ppl_per_window": [
+    10.58,
+    10.8441,
+    11.2108,
+    15.6025,
+    19.9224,
+    12.352,
+    12.1231,
+    12.8163
+   ],
+   "prompt_tokens": 255992,
+   "t_start": 1792951721.2276492,
+   "t_end": 1792951739.3019946,
+   "dur": 18.074,
+   "metrics_delta": {
+    "vllm:prefix_cache_queries": 0,
+    "vllm:prefix_cache_hits": 0,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   },
+   "steady_W": 521.64,
+   "peak_W": 653.72,
+   "power_source": "instant",
+   "n_samples": 786,
+   "energy_J": 9617.815,
+   "avg_W_energy": 532.13,
+   "J_per_token": 0.037571,
+   "sm_MHz": 2347.0,
+   "mem_MHz": 12481.0,
+   "temp_C": 63.7,
+   "util_gpu": 85.3,
+   "mem_used_MB": 84059.0,
+   "enforced_limit_W": 600.0,
+   "throttle": {
+    "SwPowerCap": 0.86
+   },
+   "tok_per_s": 14163.5
+  }
+ ],
+ "events": {
+  "load_start": 1792951694.4092624,
+  "load_end": 1792951717.5661242,
+  "warm_end": 1792951717.6976967
+ },
+ "pid": 71843,
+ "vllm_version": "0.32.0",
+ "backend_pin_method": "kwarg",
+ "backend_pin_errors": [],
+ "engine_kwargs": {
+  "dtype": "float16",
+  "seed": 0,
+  "gpu_memory_utilization": 0.85,
+  "max_model_len": 32768,
+  "enable_prefix_caching": false,
+  "disable_log_stats": false,
+  "max_num_batched_tokens": 4096
+ },
+ "load_s": 23.2,
+ "kv_cache_dtype_effective": "auto",
+ "num_gpu_blocks": 132793,
+ "block_size": 16,
+ "smoke_text": " Paris\nQ: What is the capital of France?\nA: Paris\nYou are an AI assistant. User will you",
+ "rc": 0,
+ "wall_s": 52,
+ "name": "ppl_long_fp16kv",
+ "applied": {
+  "setting": null
+ },
+ "restored": null,
+ "other_gpu_pids": [],
+ "attention_backend": "TRITON_ATTN",
+ "kv_cache_tokens": 2124688
+}

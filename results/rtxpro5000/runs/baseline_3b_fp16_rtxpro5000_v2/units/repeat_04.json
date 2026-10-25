@@ -1,0 +1,93 @@
+{
+ "unit": "repeat_04",
+ "status": "ok",
+ "finished": "2026-10-16 03:24:45",
+ "minutes": 7.4,
+ "order": [
+  "idle_loaded",
+  "decode_b1",
+  "decode_b64",
+  "decode_b4",
+  "prefill_2k",
+  "decode_b16"
+ ],
+ "other_gpu_pids": [],
+ "phases": {
+  "idle_loaded": {
+   "dur": 30.0,
+   "steady_W": 43.08,
+   "peak_W": 286.61,
+   "sm_MHz": 1493.6,
+   "temp_C": 61.5,
+   "throttle": {},
+   "enforced_limit_W": 300.0
+  },
+  "decode_b1": {
+   "dur": 60.337,
+   "tok_per_s": 161.2,
+   "tpot_ms": 6.202,
+   "steady_W": 299.35,
+   "peak_W": 303.03,
+   "J_per_token": 1.301537,
+   "sm_MHz": 2482.3,
+   "temp_C": 74.0,
+   "throttle": {
+    "SwPowerCap": 1.0
+   },
+   "enforced_limit_W": 300.0
+  },
+  "decode_b64": {
+   "dur": 60.256,
+   "tok_per_s": 8157.2,
+   "tpot_ms": 7.846,
+   "steady_W": 300.13,
+   "peak_W": 310.82,
+   "J_per_token": 0.026201,
+   "sm_MHz": 2421.2,
+   "temp_C": 80.3,
+   "throttle": {
+    "SwPowerCap": 1.0
+   },
+   "enforced_limit_W": 300.0
+  },
+  "decode_b4": {
+   "dur": 60.687,
+   "tok_per_s": 590.6,
+   "tpot_ms": 6.773,
+   "steady_W": 277.56,
+   "peak_W": 284.04,
+   "J_per_token": 0.332284,
+   "sm_MHz": 2556.8,
+   "temp_C": 78.0,
+   "throttle": {},
+   "enforced_limit_W": 300.0
+  },
+  "prefill_2k": {
+   "dur": 60.631,
+   "tok_per_s": 28643.8,
+   "steady_W": 300.06,
+   "peak_W": 312.37,
+   "J_per_token": 0.007218,
+   "sm_MHz": 1906.7,
+   "temp_C": 82.2,
+   "throttle": {
+    "SwPowerCap": 1.0
+   },
+   "enforced_limit_W": 300.0
+  },
+  "decode_b16": {
+   "dur": 61.416,
+   "tok_per_s": 2334.2,
+   "tpot_ms": 6.854,
+   "steady_W": 299.97,
+   "peak_W": 302.4,
+   "J_per_token": 0.08944,
+   "sm_MHz": 2515.9,
+   "temp_C": 79.7,
+   "throttle": {
+    "SwPowerCap": 1.0
+   },
+   "enforced_limit_W": 300.0
+  }
+ }
+}

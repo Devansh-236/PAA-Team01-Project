@@ -1,0 +1,28 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "engine": {
+  "speculative_config": {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "num_speculative_tokens": 4
+  }
+ },
+ "seed": 97,
+ "warmup": true,
+ "gap_s": 3,
+ "phases": [
+  {
+   "name": "copy",
+   "kind": "copy",
+   "secs": 20,
+   "metrics": true
+  },
+  {
+   "name": "decode_b1",
+   "kind": "decode",
+   "batch": 1,
+   "decode_len": 256,
+   "secs": 20,
+   "metrics": true
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "unit": "look_draft",
+ "status": "ok",
+ "finished": "2026-10-16 05:06:50",
+ "ok": true,
+ "error": null,
+ "error_lines": null,
+ "kv_cache_tokens": 697136,
+ "kv_cache_dtype": "auto",
+ "phases": {
+  "copy": {
+   "dur": 20.394,
+   "tok_per_s": 284.4,
+   "steady_W": 207.53,
+   "peak_W": 301.46,
+   "J_per_token": 0.541215,
+   "sm_MHz": 2570.3,
+   "temp_C": 56.3,
+   "throttle": {},
+   "enforced_limit_W": 300.0
+  },
+  "decode_b1": {
+   "dur": 21.331,
+   "tok_per_s": 168.0,
+   "tpot_ms": 5.952,
+   "steady_W": 202.43,
+   "peak_W": 209.18,
+   "J_per_token": 0.892621,
+   "sm_MHz": 2570.5,
+   "temp_C": 62.5,
+   "throttle": {},
+   "enforced_limit_W": 300.0
+  }
+ },
+ "acceptance": {
+  "copy": 0.846,
+  "decode_b1": 0.675
+ }
+}

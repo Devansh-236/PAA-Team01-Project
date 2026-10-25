@@ -1,0 +1,24 @@
+{
+ "unit": "look_fp8kv",
+ "status": "ok",
+ "finished": "2026-10-16 03:46:00",
+ "ok": true,
+ "error": null,
+ "error_lines": null,
+ "kv_cache_tokens": 1759072,
+ "kv_cache_dtype": "fp8",
+ "phases": {
+  "decode_b16": {
+   "dur": 20.49,
+   "tok_per_s": 1599.2,
+   "tpot_ms": 10.005,
+   "steady_W": 269.22,
+   "peak_W": 276.2,
+   "J_per_token": 0.168337,
+   "sm_MHz": 2520.0,
+   "temp_C": 48.5,
+   "throttle": {}
+  }
+ },
+ "acceptance": {}
+}

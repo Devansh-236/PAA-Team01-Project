@@ -1,0 +1,35 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "engine": {},
+ "seed": 290,
+ "warmup": true,
+ "gap_s": 8,
+ "phases": [
+  {
+   "name": "idle_loaded",
+   "kind": "idle",
+   "secs": 10
+  },
+  {
+   "name": "prefill_2k",
+   "kind": "prefill",
+   "batch": 16,
+   "prompt_len": 2048,
+   "secs": 30
+  },
+  {
+   "name": "decode_b1",
+   "kind": "decode",
+   "batch": 1,
+   "decode_len": 256,
+   "secs": 30
+  },
+  {
+   "name": "decode_b16",
+   "kind": "decode",
+   "batch": 16,
+   "decode_len": 256,
+   "secs": 30
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+2026-10-25 14:46:08Z ===== stage 0 start =====
+2026-10-25 14:46:09Z GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition | power default/min/max: 600.00 W 300.00 W 600.00 W | max SM clock: 2430 MHz | supported SM clocks: 301
+2026-10-25 14:46:20Z workload: 1700151 long-text tokens
+2026-10-25 14:47:37Z sensor: instant update 0.095 s | idle 45.39 W | load 600.04 W @ 2128.9 MHz | cap400 399.93 W | lgc1500 1492.0 MHz
+2026-10-25 14:49:41Z   backend_TRITON_ATTN_fp16kv: ok=True in 124 s backend=TRITON_ATTN kv=2244176 
+2026-10-25 14:50:46Z   backend_TRITON_ATTN_fp8kv: ok=True in 66 s backend=TRITON_ATTN kv=4488464 
+2026-10-25 14:52:06Z   backend_FLASHINFER_fp16kv: ok=True in 80 s backend=FLASHINFER kv=2232960 
+2026-10-25 14:53:28Z   backend_FLASHINFER_fp8kv: ok=True in 81 s backend=FLASHINFER kv=4465936 
+2026-10-25 14:55:52Z   backend_FLASH_ATTN_fp16kv: ok=True in 144 s backend=FLASH_ATTN kv=2244176 
+2026-10-25 14:56:01Z   backend_FLASH_ATTN_fp8kv: ok=False in 9 s backend=None kv=None RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+2026-10-25 14:56:01Z backend {"backend": "TRITON_ATTN", "fp16_ok": true, "fp8_ok": true, "fp16_used": "TRITON_ATTN", "fp8_used": "TRITON_ATTN", "kv_tokens_fp16": 2244176, "kv_tokens_fp8": 4488464, "fp16_tok_s_b16_8k": 1750.2, "fp8_tok_s_b16_8k": 2120.3, "fp16_tok_s_b1_2k": 183.0, "fp8_tok_s_b1_2k": 184.4, "pin_method": "kwarg", "errors": "", "score": 1926.4}
+2026-10-25 14:56:01Z backend {"backend": "FLASHINFER", "fp16_ok": true, "fp8_ok": true, "fp16_used": "FLASHINFER", "fp8_used": "FLASHINFER", "kv_tokens_fp16": 2232960, "kv_tokens_fp8": 4465936, "fp16_tok_s_b16_8k": 1753.0, "fp8_tok_s_b16_8k": 2143.8, "fp16_tok_s_b1_2k": 167.9, "fp8_tok_s_b1_2k": 170.8, "pin_method": "kwarg", "errors": "", "score": 1938.6}
+2026-10-25 14:56:01Z backend {"backend": "FLASH_ATTN", "fp16_ok": true, "fp8_ok": false, "fp16_used": "FLASH_ATTN", "fp8_used": null, "kv_tokens_fp16": 2244176, "kv_tokens_fp8": null, "fp16_tok_s_b16_8k": 1706.5, "fp8_tok_s_b16_8k": null, "fp16_tok_s_b1_2k": 158.3, "fp8_tok_s_b1_2k": null, "pin_method": "kwarg", "errors": "RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}"}
+2026-10-25 14:56:01Z pinned attention backend: FLASHINFER | KV capacity fp16/fp8: 2232960 4465936
+2026-10-25 14:57:53Z   spec_draft_v0: ok=True in 111 s backend=FLASHINFER kv=3308032 
+2026-10-25 14:59:01Z   spec_ngram: ok=True in 68 s backend=FLASHINFER kv=2226368 
+2026-10-25 14:59:01Z speculation: draft OK {"model": "Qwen/Qwen2.5-0.5B-Instruct", "num_speculative_tokens": 2} | ngram True
+2026-10-25 14:59:01Z ===== stage 0 DONE in 12.9 min: 7 units ok, 1 failed =====

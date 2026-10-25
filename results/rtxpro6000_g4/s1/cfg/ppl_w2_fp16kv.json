@@ -1,0 +1,21 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "attention_backend": "TRITON_ATTN",
+ "max_model_len": 4096,
+ "gpu_mem": 0.85,
+ "prefix_caching": false,
+ "long_ids_path": "/content/out/workload/long_ids.json",
+ "warmup": false,
+ "engine": {},
+ "phases": [
+  {
+   "name": "ppl_wikitext2",
+   "kind": "ppl",
+   "text_path": "/content/out/workload/wikitext2.txt",
+   "chunk": 1024,
+   "max_tokens": 65536,
+   "batch": 8,
+   "secs": 0
+  }
+ ]
+}

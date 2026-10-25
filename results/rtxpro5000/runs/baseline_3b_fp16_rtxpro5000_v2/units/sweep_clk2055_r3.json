@@ -1,0 +1,61 @@
+{
+ "unit": "sweep_clk2055_r3",
+ "status": "ok",
+ "finished": "2026-10-16 13:11:11",
+ "kind": "clk",
+ "value": 2055,
+ "rep": 3,
+ "minutes": 2.5,
+ "phases": {
+  "idle_loaded": {
+   "dur": 10.0,
+   "steady_W": 47.97,
+   "peak_W": 210.67,
+   "sm_MHz": 2047.0,
+   "temp_C": 58.9,
+   "throttle": {},
+   "enforced_limit_W": 300.0
+  },
+  "prefill_2k": {
+   "dur": 30.023,
+   "tok_per_s": 29468.6,
+   "steady_W": 300.47,
+   "peak_W": 311.58,
+   "J_per_token": 0.006946,
+   "sm_MHz": 1953.5,
+   "temp_C": 73.2,
+   "throttle": {
+    "SwPowerCap": 1.0
+   },
+   "enforced_limit_W": 300.0
+  },
+  "decode_b1": {
+   "dur": 30.065,
+   "tok_per_s": 153.3,
+   "tpot_ms": 6.525,
+   "steady_W": 227.36,
+   "peak_W": 229.33,
+   "J_per_token": 1.057256,
+   "sm_MHz": 2010.0,
+   "temp_C": 71.2,
+   "throttle": {
+    "SwPowerCap": 1.0
+   },
+   "enforced_limit_W": 300.0
+  },
+  "decode_b16": {
+   "dur": 30.129,
+   "tok_per_s": 2175.2,
+   "tpot_ms": 7.356,
+   "steady_W": 211.67,
+   "peak_W": 213.91,
+   "J_per_token": 0.072971,
+   "sm_MHz": 2024.1,
+   "temp_C": 70.1,
+   "throttle": {
+    "SwPowerCap": 1.0
+   },
+   "enforced_limit_W": 300.0
+  }
+ }
+}

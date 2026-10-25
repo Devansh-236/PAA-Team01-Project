@@ -1,0 +1,74 @@
+{
+ "power_source": "instant",
+ "inst_available": true,
+ "samples": 3295,
+ "median_update_s": 0.095,
+ "idle": {
+  "steady_W": 45.39,
+  "peak_W": 45.57,
+  "power_source": "instant",
+  "n_samples": 853,
+  "energy_J": 906.172,
+  "avg_W_energy": 45.31,
+  "sm_MHz": 180.0,
+  "mem_MHz": 12481.0,
+  "temp_C": 25.0,
+  "util_gpu": 0.0,
+  "mem_used_MB": 637.0,
+  "enforced_limit_W": 600.0,
+  "throttle": {}
+ },
+ "load_default": {
+  "steady_W": 600.04,
+  "peak_W": 602.54,
+  "power_source": "instant",
+  "n_samples": 730,
+  "energy_J": 10019.029,
+  "avg_W_energy": 600.01,
+  "sm_MHz": 2128.9,
+  "mem_MHz": 12481.0,
+  "temp_C": 53.4,
+  "util_gpu": 100.0,
+  "mem_used_MB": 1807.0,
+  "enforced_limit_W": 600.0,
+  "throttle": {
+   "SwPowerCap": 1.0
+  }
+ },
+ "load_cap400": {
+  "steady_W": 399.93,
+  "peak_W": 401.68,
+  "power_source": "instant",
+  "n_samples": 432,
+  "energy_J": 4024.141,
+  "avg_W_energy": 400.73,
+  "sm_MHz": 1650.0,
+  "mem_MHz": 12481.0,
+  "temp_C": 54.0,
+  "util_gpu": 100.0,
+  "mem_used_MB": 1807.0,
+  "enforced_limit_W": 400.0,
+  "throttle": {
+   "SwPowerCap": 1.0
+  }
+ },
+ "cap_rc": 0,
+ "load_lgc1500": {
+  "steady_W": 336.99,
+  "peak_W": 338.95,
+  "power_source": "instant",
+  "n_samples": 524,
+  "energy_J": 4143.43,
+  "avg_W_energy": 337.53,
+  "sm_MHz": 1492.0,
+  "mem_MHz": 12481.0,
+  "temp_C": 51.5,
+  "util_gpu": 100.0,
+  "mem_used_MB": 1807.0,
+  "enforced_limit_W": 600.0,
+  "throttle": {
+   "SwPowerCap": 1.0
+  }
+ },
+ "lgc_rc": 0
+}

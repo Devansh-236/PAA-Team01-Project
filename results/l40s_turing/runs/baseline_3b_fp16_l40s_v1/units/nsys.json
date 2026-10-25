@@ -1,0 +1,58 @@
+{
+ "unit": "nsys",
+ "status": "ok",
+ "finished": "2026-10-16 02:52:26",
+ "report": "/home/cs3.406-a/team01_PAA/runs/baseline_3b_fp16_l40s_v1/profiles/nsys_baseline.nsys-rep",
+ "tried": [
+  {
+   "gpu_metrics": "--gpu-metrics-devices=cuda-visible",
+   "ok": true,
+   "error_lines": null
+  }
+ ],
+ "stats_rc": 0,
+ "phases": {
+  "idle_loaded": {
+   "dur": 3.0,
+   "steady_W": 147.23,
+   "peak_W": 373.36,
+   "sm_MHz": 2520.0,
+   "temp_C": 54.0,
+   "throttle": {}
+  },
+  "prefill_2k": {
+   "dur": 10.017,
+   "tok_per_s": 26169.9,
+   "steady_W": 349.07,
+   "peak_W": 376.08,
+   "J_per_token": 0.013202,
+   "sm_MHz": 1457.8,
+   "temp_C": 63.8,
+   "throttle": {
+    "SwPowerCap": 1.0
+   }
+  },
+  "decode_b1": {
+   "dur": 12.397,
+   "tok_per_s": 103.3,
+   "tpot_ms": 9.685,
+   "steady_W": 325.07,
+   "peak_W": 329.09,
+   "J_per_token": 3.125808,
+   "sm_MHz": 2520.0,
+   "temp_C": 64.0,
+   "throttle": {}
+  },
+  "decode_b16": {
+   "dur": 10.363,
+   "tok_per_s": 1581.0,
+   "tpot_ms": 10.119,
+   "steady_W": 326.36,
+   "peak_W": 334.13,
+   "J_per_token": 0.205411,
+   "sm_MHz": 2520.0,
+   "temp_C": 65.8,
+   "throttle": {}
+  }
+ }
+}

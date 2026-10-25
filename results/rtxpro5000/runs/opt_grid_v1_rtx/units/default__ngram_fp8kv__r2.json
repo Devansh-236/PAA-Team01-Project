@@ -1,0 +1,72 @@
+{
+ "unit": "default__ngram_fp8kv__r2",
+ "status": "ok",
+ "finished": "2026-10-16 06:56:55",
+ "setting": "default",
+ "cell": "ngram_fp8kv",
+ "rep": 2,
+ "minutes": 3.7,
+ "kv_cache_tokens": 1884640,
+ "attention_backend": "TRITON_ATTN",
+ "phases": {
+  "idle_loaded": {
+   "dur": 10.0,
+   "steady_W": 56.07,
+   "peak_W": 66.4,
+   "sm_MHz": 1950.3,
+   "temp_C": 67.2,
+   "throttle": {},
+   "enforced_limit_W": 300.0
+  },
+  "longctx_b16": {
+   "dur": 17.213,
+   "tok_per_s": 771.2,
+   "steady_W": 265.92,
+   "peak_W": 333.61,
+   "J_per_token": 0.245351,
+   "sm_MHz": 2345.2,
+   "temp_C": 70.7,
+   "throttle": {
+    "SwPowerCap": 0.41
+   },
+   "enforced_limit_W": 300.0
+  },
+  "serve_b1": {
+   "dur": 36.055,
+   "tok_per_s": 157.9,
+   "steady_W": 260.17,
+   "peak_W": 270.99,
+   "J_per_token": 1.164311,
+   "sm_MHz": 2560.3,
+   "temp_C": 73.5,
+   "throttle": {
+    "SwPowerCap": 0.01
+   },
+   "enforced_limit_W": 300.0
+  },
+  "serve_b16": {
+   "dur": 16.173,
+   "tok_per_s": 1420.8,
+   "steady_W": 264.11,
+   "peak_W": 270.93,
+   "J_per_token": 0.134687,
+   "sm_MHz": 2517.4,
+   "temp_C": 75.2,
+   "throttle": {},
+   "enforced_limit_W": 300.0
+  },
+  "prefill_2k": {
+   "dur": 20.376,
+   "tok_per_s": 27338.8,
+   "steady_W": 300.12,
+   "peak_W": 309.58,
+   "J_per_token": 0.007702,
+   "sm_MHz": 1947.9,
+   "temp_C": 79.2,
+   "throttle": {
+    "SwPowerCap": 1.0
+   },
+   "enforced_limit_W": 300.0
+  }
+ }
+}

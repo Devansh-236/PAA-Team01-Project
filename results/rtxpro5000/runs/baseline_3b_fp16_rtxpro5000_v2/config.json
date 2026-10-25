@@ -1,0 +1,19 @@
+{
+ "MODEL": "Qwen/Qwen2.5-3B-Instruct",
+ "REPEATS": 5,
+ "PHASE_SECONDS": 60,
+ "IDLE_SECONDS": 30,
+ "GAP_SECONDS": 15,
+ "DECODE_BATCHES": [
+  1,
+  4,
+  16,
+  64
+ ],
+ "DECODE_LEN": 256,
+ "PREFILL_BATCH": 16,
+ "PREFILL_LEN": 2048,
+ "SAMPLE_INTERVAL_S": 0.02,
+ "STEADY_SKIP_S": 2.0,
+ "GPU_INDEX": 0
+}

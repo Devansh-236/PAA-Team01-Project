@@ -1,0 +1,109 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "attention_backend": "TRITON_ATTN",
+ "max_model_len": 32768,
+ "gpu_mem": 0.92,
+ "prefix_caching": true,
+ "long_ids_path": "/content/out/workload/long_ids.json",
+ "warmup": true,
+ "engine": {
+  "kv_cache_dtype": "fp8"
+ },
+ "gap_s": 8,
+ "seed": 3,
+ "phases": [
+  {
+   "name": "thermal_warmup",
+   "kind": "decode",
+   "batch": 16,
+   "decode_len": 256,
+   "secs": 30
+  },
+  {
+   "name": "idle_loaded",
+   "kind": "idle",
+   "secs": 10
+  },
+  {
+   "name": "ctx_b32_8k",
+   "kind": "ctx",
+   "batch": 32,
+   "ctx": 8192,
+   "decode_len": 256,
+   "secs": 12,
+   "seed": 312
+  },
+  {
+   "name": "ctx_b1_32k",
+   "kind": "ctx",
+   "batch": 1,
+   "ctx": 32000,
+   "decode_len": 256,
+   "secs": 12,
+   "seed": 320
+  },
+  {
+   "name": "ctx_b1_8k",
+   "kind": "ctx",
+   "batch": 1,
+   "ctx": 8192,
+   "decode_len": 256,
+   "secs": 12,
+   "seed": 310
+  },
+  {
+   "name": "ctx_b16_8k",
+   "kind": "ctx",
+   "batch": 16,
+   "ctx": 8192,
+   "decode_len": 256,
+   "secs": 12,
+   "seed": 311
+  },
+  {
+   "name": "ctx_b16_2k",
+   "kind": "ctx",
+   "batch": 16,
+   "ctx": 2048,
+   "decode_len": 256,
+   "secs": 12,
+   "seed": 301
+  },
+  {
+   "name": "ctx_b1_2k",
+   "kind": "ctx",
+   "batch": 1,
+   "ctx": 2048,
+   "decode_len": 256,
+   "secs": 12,
+   "seed": 300
+  },
+  {
+   "name": "ctx_b32_32k",
+   "kind": "ctx",
+   "batch": 32,
+   "ctx": 32000,
+   "decode_len": 256,
+   "secs": 12,
+   "seed": 322
+  },
+  {
+   "name": "ctx_b32_2k",
+   "kind": "ctx",
+   "batch": 32,
+   "ctx": 2048,
+   "decode_len": 256,
+   "secs": 12,
+   "seed": 302
+  },
+  {
+   "name": "ctx_b16_32k",
+   "kind": "ctx",
+   "batch": 16,
+   "ctx": 32000,
+   "decode_len": 256,
+   "secs": 12,
+   "seed": 321
+  }
+ ]
+}

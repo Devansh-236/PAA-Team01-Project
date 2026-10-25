@@ -1,0 +1,65 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "attention_backend": "TRITON_ATTN",
+ "max_model_len": 32768,
+ "gpu_mem": 0.85,
+ "prefix_caching": false,
+ "long_ids_path": "/content/out/workload/long_ids.json",
+ "warmup": false,
+ "engine": {
+  "max_num_batched_tokens": 4096
+ },
+ "phases": [
+  {
+   "name": "ppl_long_2048",
+   "kind": "ppl_long",
+   "window": 2048,
+   "anchors": [
+    240518,
+    449036,
+    657554,
+    866072,
+    1074590,
+    1283108,
+    1491626,
+    1700144
+   ],
+   "tail": 1024,
+   "secs": 0
+  },
+  {
+   "name": "ppl_long_8192",
+   "kind": "ppl_long",
+   "window": 8192,
+   "anchors": [
+    240518,
+    449036,
+    657554,
+    866072,
+    1074590,
+    1283108,
+    1491626,
+    1700144
+   ],
+   "tail": 1024,
+   "secs": 0
+  },
+  {
+   "name": "ppl_long_32000",
+   "kind": "ppl_long",
+   "window": 32000,
+   "anchors": [
+    240518,
+    449036,
+    657554,
+    866072,
+    1074590,
+    1283108,
+    1491626,
+    1700144
+   ],
+   "tail": 1024,
+   "secs": 0
+  }
+ ]
+}

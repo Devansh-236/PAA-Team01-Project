@@ -1,0 +1,200 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.5in,columnsep=0.26in]{geometry}
+\usepackage{times}
+\renewcommand{\ttdefault}{cmtt}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=blue!45!black,urlcolor=blue!45!black}
+
+% ---- compact sectioning (no titlesec available) ----
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-1.6ex \@plus -0.4ex \@minus -0.2ex}{0.7ex \@plus 0.2ex}%
+  {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.1ex \@plus -0.3ex \@minus -0.2ex}{0.4ex \@plus 0.1ex}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+% ---- compact lists (no enumitem available) ----
+\newenvironment{tl}% tight itemize
+  {\begin{list}{$\bullet$}{%
+     \setlength{\leftmargin}{1.05em}\setlength{\labelwidth}{0.7em}%
+     \setlength{\labelsep}{0.35em}\setlength{\itemsep}{1.2pt}%
+     \setlength{\parsep}{0pt}\setlength{\topsep}{2pt}%
+     \setlength{\partopsep}{0pt}\setlength{\rightmargin}{0pt}}}
+  {\end{list}}
+\newcounter{tec}
+\newenvironment{te}% tight enumerate
+  {\setcounter{tec}{0}%
+   \begin{list}{\arabic{tec}.}{\usecounter{tec}%
+     \setlength{\leftmargin}{1.35em}\setlength{\labelwidth}{1.0em}%
+     \setlength{\labelsep}{0.35em}\setlength{\itemsep}{1.2pt}%
+     \setlength{\parsep}{0pt}\setlength{\topsep}{2pt}%
+     \setlength{\partopsep}{0pt}\setlength{\rightmargin}{0pt}}}
+  {\end{list}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.28\baselineskip}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+% ---- rescaled font sizes for a dense 2-page body ----
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{9}{10.45}%
+  \abovedisplayskip 3pt \belowdisplayskip 3pt
+  \abovedisplayshortskip 2pt \belowdisplayshortskip 2pt}
+\renewcommand\small{\@setfontsize\small{8.4}{9.8}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{7.8}{9}}
+\renewcommand\large{\@setfontsize\large{10.4}{12}}
+\renewcommand\Large{\@setfontsize\Large{12}{14}}
+\makeatother
+\normalsize
+\newcommand{\hd}[1]{\textbf{#1}}
+
+\title{\vspace{-1.2em}\textbf{\large Power and Energy Behavior of Decode-Side LLM Inference Optimizations:\\
+Do Speculative Decoding and Quantization Preserve the Prefill/Decode Power Asymmetry?}}
+\author{}
+\date{}
+
+\begin{document}
+
+\twocolumn[
+\begin{@twocolumnfalse}
+\maketitle
+\vspace{-4.6em}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Devansh Varshney} & \textbf{Aryan Chaudhary} & \textbf{Paarth Jindal} \\
+2023102042 & 2023114015 & 2023101050 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+
+\textit{Course: Programming AI Accelerators \quad$|$\quad Track: Energy \& Performance Benchmarking}
+\end{center}
+\vspace{0.4em}
+\end{@twocolumnfalse}
+]
+
+\section{Project Overview}
+
+\hd{Project direction.} A measurement-driven \emph{characterization} study of GPU power and energy for LLM inference: we do not propose a new kernel or serving policy, but quantify how the two most widely deployed decode-side optimizations reshape the power profile that existing cluster-level power-management schemes are built on.
+
+\hd{Problem statement.} Cloud-scale characterizations of LLM inference power --- most notably POLCA \citep{patel2024polca} --- show that production inference clusters run well below their provisioned power envelope, and that prefill and decode exhibit distinct power signatures. POLCA exploits this headroom to safely oversubscribe power across a GPU fleet; its companion, \emph{Splitwise} \citep{patel2024splitwise}, splits prefill and decode onto separate GPU pools to exploit the same phase asymmetry for throughput.
+
+Both works characterize power at the level of \emph{vanilla} decoding: one token per forward pass, at full precision, on a standard engine such as vLLM \citep{kwon2023vllm}. Deployed stacks, however, almost always run decode-side optimizations --- \hd{speculative decoding} \citep{leviathan2023speculative}, which proposes and verifies several candidate tokens per forward pass, and \hd{quantization} \citep{frantar2023gptq,lin2024awq} of weights and/or the KV-cache --- precisely \emph{because} these change the compute and memory-access pattern of decode. Neither POLCA nor Splitwise studies whether these optimizations preserve, flatten, or disrupt the asymmetry they report.
+
+\hd{Research question.} \emph{How do speculative decoding and weight/KV-cache quantization change the energy-per-token and power-draw profile of LLM decode, relative to the prefill/decode power asymmetry reported in prior cluster-level characterizations \citep{patel2024polca,patel2024splitwise}?}
+
+\hd{Motivation.} If these optimizations change the \emph{shape} of the power curve --- not merely its average height --- then power-management strategies that assume a particular prefill/decode power ratio may need re-tuning for optimized serving stacks, which are now the common case rather than the exception.
+
+\section{Proposed Work}
+
+\subsection{What we will build}
+(i) A reproducible \hd{power-logging harness} that samples NVML power draw and attributes each sample to a prefill, decode, draft-forward, or verify-forward phase, correlated against Nsight Systems kernel timelines; (ii) a \hd{configuration matrix} of vLLM serving setups (speculative on/off $\times$ quantized on/off, plus precision and KV-cache variants); and (iii) the resulting \hd{energy/power characterization}: energy-per-token curves, power-time traces, and the measured shift in the prefill/decode power ratio.
+
+\subsection{Key technical approach}
+\begin{te}
+\item \hd{Reproduce the baseline asymmetry} on our own hardware: measure power separately for prefill and unoptimized FP16 autoregressive decode on an open-source model, confirming we observe the qualitative pattern of \citet{patel2024polca} before introducing any optimization.
+\item \hd{Instrument speculative decoding} \citep{leviathan2023speculative}: run the same model with a draft model (or n-gram / prompt-lookup decoding) and log power at each verification step, separating draft-forward from verify-forward power signatures.
+\item \hd{Instrument quantization}: repeat with INT8 and INT4 weight quantization (\texttt{llm-compressor}, following the GPTQ \citep{frantar2023gptq} and AWQ \citep{lin2024awq} formulations) and, separately, a quantized KV-cache, isolating memory-bandwidth-driven power effects from compute-driven ones.
+\item \hd{Combine both}, since speculative + quantized is the realistic deployed configuration, and test whether their power effects are additive or interacting.
+\item \hd{Analyze}: build energy-per-token and power-time-trace plots for every configuration and characterize how each optimization shifts the baseline prefill/decode power ratio.
+\end{te}
+
+\subsection{Baseline and evaluation metrics}
+The \hd{baseline} is FP16, non-speculative, token-by-token autoregressive decoding on the T4, with prefill and decode power/latency measured and separated exactly as in the methodology of \citet{patel2024polca}; it must reproduce the qualitative prefill-power $>$ decode-power pattern before we proceed, and is itself the Evaluation-1 deliverable. Metrics collected for every configuration:
+\begin{tl}
+\item Throughput (tokens/s) and per-token latency.
+\item \hd{Energy per token} (J/token): power integrated over decode time divided by tokens generated.
+\item Peak vs.\ average power, reported separately for prefill and decode/verify phases.
+\item GPU memory utilization and achieved bandwidth (Nsight Compute), to attribute power changes to compute vs.\ memory effects.
+\item Output-quality delta from quantization (perplexity or task accuracy), to contextualize energy savings against quality cost.
+\item Speculative-token \hd{acceptance rate} \citep{leviathan2023speculative}, which governs how much ``useful'' compute the extra draft passes buy.
+\end{tl}
+
+\subsection{Expected contribution}
+A characterization --- the first at this granularity, to our knowledge --- of how speculative decoding and quantization, individually and jointly, reshape the energy/power profile of LLM decode relative to the vanilla-decode baseline assumed by existing cluster-level power studies \citep{patel2024polca,patel2024splitwise}. We neither expect nor need a large aggregate power reduction: the contribution is the characterization and its implications for power-oversubscription policy, consistent with the course's emphasis on rigorous measurement over headline numbers.
+
+\section{Hardware \& Software Requirements}
+
+\begin{tl}
+\item \hd{Hardware / accelerator:} single NVIDIA \hd{Tesla T4} GPU via existing Kaggle/Colab access --- our prior working environment for this model and serving stack.
+\item \hd{GPU specifications:} 1$\times$ T4 (Turing, SM 7.5), 16\,GB GDDR6 @ 320\,GB/s, 70\,W board power limit, 2560 CUDA cores + 320 Tensor cores, FP16/INT8/INT4 tensor-core support but \emph{no} native FP8; single-GPU, so no multi-GPU interconnect --- host link is PCIe 3.0 $\times$16.
+\item \hd{Other hardware:} 2--4 vCPUs and 13--16\,GB host RAM (quantization/calibration passes), $\sim$50\,GB storage for model weights, power logs, and Nsight traces. No external power meter or edge device is required; power is read from the on-board sensor.
+\item \hd{Software:} CUDA 12.x runtime; PyTorch; \hd{vLLM} \citep{kwon2023vllm} with its speculative-decoding configuration; \texttt{llm-compressor} for INT8/INT4 and KV-cache quantization; HuggingFace \texttt{transformers}/\texttt{datasets}; \hd{NVML / \texttt{pyNVML}} and \texttt{nvidia-smi --query-gpu=power.draw} for power sampling (cross-checked with DCGM where available); \hd{Nsight Systems} for timeline correlation and Nsight Compute for memory-bandwidth counters; \texttt{pandas}/\texttt{matplotlib} for analysis.
+\item \hd{Models:} Qwen2.5-0.5B as the primary model (already validated on this hardware); Qwen2.5-1.5B as a secondary size point if memory and quota allow.
+\item \hd{Measurement caveat:} NVML is a \emph{software power proxy}, not a hardware power meter --- a scoped limitation addressed in Section~\ref{sec:risk}.
+\end{tl}
+
+\section{Project Plan}
+
+\subsection{Milestones over the 9-week period}
+\begin{tl}
+\item \hd{W1:} Finalize roles; read \citet{patel2024polca} and \citet{patel2024splitwise} in depth; stand up the T4 environment and the NVML/Nsight power-logging harness; \emph{confirm profiler permissions}.
+\item \hd{W2:} Finalize scope; choose the draft model for speculative decoding; validate the full stack (model $+$ quantization $+$ speculative) end-to-end; dry-run power logging on a toy workload.
+\item \hd{W3:} Implement and benchmark the FP16 baseline (prefill vs.\ decode power and latency), with repeat runs for variance.
+\item \hd{W4:} Profile the baseline with Nsight; confirm reproduction of the prefill/decode power asymmetry; identify instrumentation bottlenecks.
+\item \hd{W5: Evaluation 1} --- present the baseline, the power-logging methodology, and the reproduced asymmetry.
+\item \hd{W6:} Implement the speculative and quantized configurations; begin power/energy measurement across them.
+\item \hd{W7: Evaluation 2} --- working optimized configurations with preliminary energy-per-token comparisons.
+\item \hd{W8:} Full sweep (all configurations $\times$ precisions), joint speculative$+$quantized runs, quality-delta measurements, stretch goals if on schedule.
+\item \hd{W9: Final Evaluation} --- complete energy/power characterization, analysis of the prefill/decode ratio shift, limitations, demo.
+\end{tl}
+
+\subsection{Division of responsibilities}
+Each member owns one track end-to-end (build $\to$ measure $\to$ analyze), leads one evaluation, and reviews another member's track, so instrumentation, experiments, and write-up split equally.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.29\columnwidth}p{0.62\columnwidth}@{}}
+\toprule
+\textbf{Member} & \textbf{Ownership} \\
+\midrule
+\hd{Devansh Varshney} \newline (2023102042) &
+Power-measurement infrastructure and the FP16 baseline: NVML/\texttt{pyNVML} sampling harness, prefill/decode phase segmentation, Nsight Systems timeline correlation, statistical methodology (repeat runs, confidence intervals, outlier criterion). \newline \emph{Leads Evaluation 1; reviews the quantization track.} \\
+\addlinespace[2pt]
+\hd{Aryan Chaudhary} \newline (2023114015) &
+Speculative-decoding track: draft-model selection and vLLM integration, prompt-lookup/self-speculation fallback, acceptance-rate logging, separation of draft- vs.\ verify-forward power signatures, batch-size interaction study. \newline \emph{Leads Evaluation 2; reviews the baseline harness.} \\
+\addlinespace[2pt]
+\hd{Paarth Jindal} \newline (2023101050) &
+Quantization track: \texttt{llm-compressor} INT8/INT4 weight quantization and KV-cache quantization, GPTQ/AWQ fallback paths, quality-delta evaluation (perplexity / task accuracy), memory-bandwidth attribution via Nsight Compute. \newline \emph{Leads the Final Evaluation; reviews the speculative track.} \\
+\addlinespace[2pt]
+\hd{Shared} & Joint speculative$+$quantized runs, the analysis/plotting pipeline, and the final report --- co-owned, with each member writing the sections for their own track. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Risks and fallback plan}
+\label{sec:risk}
+\begin{tl}
+\item \hd{Software power-read noise.} NVML sampling ($\sim$10--100\,ms) is coarser than a hardware meter and can miss intra-forward-pass spikes. \emph{Mitigation:} poll at the finest available interval, average over many repeated runs per configuration, report variance rather than means alone, cross-validate against DCGM where available, and state measurement resolution explicitly as a limitation.
+\item \hd{Shared/virtualized cloud GPU noise.} Kaggle/Colab T4s are shared; noisy neighbours, thermal throttling, and inconsistent clock boost vary power and latency independently of our configuration. \emph{Mitigation:} repeat each configuration at different times of day, discard outliers by a documented criterion (not post-hoc), and report confidence intervals.
+\item \hd{Limited profiler access.} Nsight Compute needs GPU performance-counter permissions that free-tier instances may withhold. \emph{Mitigation:} verify access in Week~1; if blocked, fall back to Nsight Systems plus vLLM's internal timing/utilization logs, and scope kernel-level attribution claims accordingly.
+\item \hd{Low speculative acceptance rate.} If the draft model is weak, wasted draft passes could swamp the energy signature. \emph{Mitigation:} fall back to prompt-lookup/self-speculation, and always report acceptance rate alongside energy so effects stay interpretable.
+\item \hd{Quantization toolchain compatibility.} \texttt{llm-compressor}/vLLM version mismatches or missing KV-cache-quantization support could block a configuration. \emph{Mitigation:} validate the full stack in Weeks~1--2 before committing, with AWQ/GPTQ \citep{lin2024awq,frantar2023gptq} as alternate paths.
+\item \hd{GPU-hour/quota budget.} A full sweep on free-tier compute may exceed session quotas. \emph{Mitigation:} guarantee the core $2\times2$ grid (speculative $\times$ quantized) first; treat generalization checks as stretch goals.
+\item \hd{Joint-configuration instability.} If speculative $+$ quantized proves unstable, \emph{mitigation:} report each optimization independently against the baseline --- still a complete, defensible contribution --- and note the interaction as future work.
+\end{tl}
+
+\section{Expected Outcome}
+
+\hd{Expected technical result.} Energy-per-token values and power-time traces for the full configuration grid, plus a measured prefill/decode power ratio per configuration and a statement of whether --- and by how much --- each optimization flattens or sharpens the asymmetry that motivates power oversubscription. We expect quantization to lower average decode power (fewer bytes moved per token) while speculative decoding \emph{raises} instantaneous decode power toward prefill-like levels (more parallel work per pass), i.e.\ a partial collapse of the asymmetry; the deliverable is the measured answer either way.
+
+\hd{How success will be measured.} (i) The baseline reproduces the qualitative prefill/decode power asymmetry of \citet{patel2024polca} on our hardware; (ii) every configuration in the core $2\times2$ grid is measured with repeat runs and reported confidence intervals, not single-shot numbers; (iii) each reported power effect is attributed to compute or memory via profiler counters rather than asserted; (iv) quantization energy claims are paired with a quality delta; and (v) the study ships a reproducible harness plus an operator-facing summary of when a POLCA-style power-headroom assumption must be re-measured.
+
+\hd{Stretch goals (if ahead of schedule),} ordered by effort-to-payoff: (1) \emph{model-size generalization} --- repeat the core grid on Qwen2.5-1.5B/3B, which also upgrades our single-model-size limitation into a result; (2) \emph{batch-size interaction}, since batched speculative decoding further changes the draft/verify compute pattern and batch size is a first-order production lever; (3) \emph{power-capping/DVFS overlay} (\texttt{nvidia-smi -pl}) in the Pareto-frontier style of Zeus and Perseus \citep{you2023zeus,chung2024perseus}, to see whether the energy-optimal operating point moves once decode-side optimizations are in play; (4) \emph{KV-cache eviction/paging} at long context, testing whether energy effects compound with sequence length; (5) \emph{draft-strategy comparison} (trained draft model vs.\ n-gram lookup), which should yield distinguishable power signatures; (6) a \emph{second GPU class} (A100/L4), since the T4 lacks native FP8, making precision ceilings architecture-dependent; and (7) a \emph{practical-guidance table} of operator recommendations in POLCA's spirit \citep{patel2024polca}.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

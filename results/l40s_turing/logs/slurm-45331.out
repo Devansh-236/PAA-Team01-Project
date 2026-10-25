@@ -1,0 +1,23 @@
+==========================================
+SLURM_JOB_ID = 45331
+SLURM_NODELIST = node13
+SLURM_JOB_GPUS = 0
+==========================================
+job 45331 on node13 | CUDA_VISIBLE_DEVICES=0 | Fri Oct 16 05:24:07 AM IST 2026
+GPU 0: NVIDIA L40S (UUID: GPU-57be09b6-395c-8b67-e191-d3906b3c8fc6)
+[NbConvertApp] Converting notebook /home/cs3.406-a/team01_PAA/optimizations_grid.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 116258 bytes to /home/cs3.406-a/team01_PAA/optimizations_grid_executed.ipynb
+finished Fri Oct 16 07:30:08 AM IST 2026
+```
+======================== OPTIMIZATION GRID STATUS (turing) ========================
+run: /home/cs3.406-a/team01_PAA/runs/opt_grid_v1_turing
+GPU defaults restored: None
+this session: 126 min used, 594 min left
+  workload + quality   3/3 ok
+  grid (default)       18/18 ok
+  AWQ (secondary)      8/8 ok
+  [default] ngram+fp8kv interaction on serve_b1: -0.020 ± 0.018
+  [default] draft+fp8kv interaction on serve_b1: 0.027 ± 0.036
+VERDICT: all planned runs complete.
+```

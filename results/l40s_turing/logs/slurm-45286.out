@@ -1,0 +1,26 @@
+==========================================
+SLURM_JOB_ID = 45286
+SLURM_NODELIST = node13
+SLURM_JOB_GPUS = 0
+==========================================
+job 45286 on node13 | CUDA_VISIBLE_DEVICES=0 | Fri Oct 16 01:24:45 AM IST 2026
+limits: max user processes 2060322 | open files 131072 | cores 8
+GPU 0: NVIDIA L40S (UUID: GPU-57be09b6-395c-8b67-e191-d3906b3c8fc6)
+building /home/cs3.406-a/team01_PAA/envs/jupyter on node13 ...
+jupyter env ok: 3.10.12 nbconvert 7.17.2
+[NbConvertApp] Converting notebook /home/cs3.406-a/team01_PAA/baseline_l40s.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 91688 bytes to /home/cs3.406-a/team01_PAA/baseline_l40s_steps1to4_executed.ipynb
+finished Fri Oct 16 02:09:57 AM IST 2026
+```
+========================== BASELINE RUN STATUS ==========================
+run: /home/cs3.406-a/team01_PAA/runs/baseline_3b_fp16_l40s_v1
+this session: 44 min used, 75 min left in slot
+repeats complete: 0/5
+  install      ok               24.7 min
+  download     ok               14.0 min
+  sensor       ok               
+  engine       ok               
+VERDICT: Steps 1-4 COMPLETE.
+=========================================================================
+```

@@ -1,0 +1,11 @@
+{
+ "unit": "quality_fp8kv",
+ "status": "ok",
+ "finished": "2026-10-16 05:25:21",
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "kv": "fp8kv",
+ "ppl": 10.3562,
+ "ppl_tokens": 65472,
+ "error": null,
+ "error_lines": null
+}

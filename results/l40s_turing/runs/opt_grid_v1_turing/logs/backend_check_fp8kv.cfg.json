@@ -1,0 +1,18 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "engine": {
+  "attention_backend": "TRITON_ATTN",
+  "kv_cache_dtype": "fp8"
+ },
+ "warmup": false,
+ "gap_s": 0,
+ "phases": [
+  {
+   "name": "decode_b16",
+   "kind": "decode",
+   "batch": 16,
+   "decode_len": 32,
+   "secs": 3
+  }
+ ]
+}

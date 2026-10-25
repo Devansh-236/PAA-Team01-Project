@@ -1,0 +1,39 @@
+{
+ "MODEL": "Qwen/Qwen2.5-3B-Instruct",
+ "DRAFT_MODEL": "Qwen/Qwen2.5-0.5B-Instruct",
+ "SPEC_VARIANTS": {
+  "none": null,
+  "ngram": {
+   "method": "ngram",
+   "num_speculative_tokens": 4,
+   "prompt_lookup_max": 4,
+   "prompt_lookup_min": 2
+  },
+  "draft": {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "num_speculative_tokens": 2
+  }
+ },
+ "KV_VARIANTS": {
+  "fp16kv": {},
+  "fp8kv": {
+   "kv_cache_dtype": "fp8"
+  }
+ },
+ "REPEATS": 3,
+ "WARMUP_SECONDS": 45,
+ "IDLE_SECONDS": 10,
+ "GAP_SECONDS": 10,
+ "PREFILL_BATCH": 16,
+ "PREFILL_LEN": 2048,
+ "PREFILL_SECONDS": 20,
+ "SERVE_B1_PROMPTS": 32,
+ "SERVE_B16_PROMPTS": 128,
+ "SERVE_MAX_TOKENS": 256,
+ "LONGCTX_PROMPTS": 64,
+ "LONGCTX_TOKENS": 3072,
+ "LONGCTX_MAX_TOKENS": 256,
+ "SAMPLE_INTERVAL_S": 0.02,
+ "STEADY_SKIP_S": 2.0,
+ "GPU_INDEX": 0
+}

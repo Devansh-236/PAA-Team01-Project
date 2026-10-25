@@ -1,0 +1,20 @@
+{
+ "unit": "backend_check",
+ "status": "ok",
+ "finished": "2026-10-16 05:26:59",
+ "pinned": "TRITON_ATTN",
+ "seen": {
+  "fp16kv": {
+   "ok": true,
+   "backend": "TRITON_ATTN",
+   "error": null,
+   "error_lines": null
+  },
+  "fp8kv": {
+   "ok": true,
+   "backend": "TRITON_ATTN",
+   "error": null,
+   "error_lines": null
+  }
+ }
+}

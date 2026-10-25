@@ -1,0 +1,19 @@
+{
+ "unit": "look_fp8kv",
+ "status": "failed",
+ "finished": "2026-10-16 05:04:06",
+ "ok": false,
+ "error": "RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}",
+ "error_lines": [
+  "\u001b[0;36m(EngineCore pid=3781961)\u001b[0;0m \u001b[31mERROR\u001b[0m \u001b[90m10-16 05:04:05\u001b[0m \u001b[90m[core.py:1433]\u001b[0m Traceback (most recent call last):",
+  "\u001b[0;36m(EngineCore pid=3781961)\u001b[0;0m \u001b[31mERROR\u001b[0m \u001b[90m10-16 05:04:05\u001b[0m \u001b[90m[core.py:1433]\u001b[0m     raise RuntimeError(",
+  "\u001b[0;36m(EngineCore pid=3781961)\u001b[0;0m \u001b[31mERROR\u001b[0m \u001b[90m10-16 05:04:05\u001b[0m \u001b[90m[core.py:1433]\u001b[0m RuntimeError: FlashInfer backend is not available. Please install the package to enable FlashInfer kernels: https://github.com/flashinfer-ai/flashinfer",
+  "Traceback (most recent call last):",
+  "raise RuntimeError(",
+  "RuntimeError: FlashInfer backend is not available. Please install the package to enable FlashInfer kernels: https://github.com/flashinfer-ai/flashinfer"
+ ],
+ "kv_cache_tokens": null,
+ "kv_cache_dtype": null,
+ "phases": {},
+ "acceptance": {}
+}

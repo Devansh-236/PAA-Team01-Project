@@ -1,0 +1,36 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "attention_backend": "TRITON_ATTN",
+ "max_model_len": 32768,
+ "gpu_mem": 0.92,
+ "prefix_caching": true,
+ "long_ids_path": "/content/out/workload/long_ids.json",
+ "warmup": true,
+ "engine": {
+  "kv_cache_dtype": "fp8"
+ },
+ "gap_s": 5,
+ "seed": 3,
+ "phases": [
+  {
+   "name": "thermal_warmup",
+   "kind": "decode",
+   "batch": 16,
+   "decode_len": 256,
+   "secs": 20
+  },
+  {
+   "name": "idle_loaded",
+   "kind": "idle",
+   "secs": 10
+  },
+  {
+   "name": "capacity_b96_32k",
+   "kind": "capacity",
+   "batch": 96,
+   "ctx": 32000,
+   "decode_len": 256,
+   "seed": 903
+  }
+ ]
+}

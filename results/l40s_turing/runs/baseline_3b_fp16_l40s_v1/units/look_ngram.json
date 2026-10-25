@@ -1,0 +1,37 @@
+{
+ "unit": "look_ngram",
+ "status": "ok",
+ "finished": "2026-10-16 03:49:32",
+ "ok": true,
+ "error": null,
+ "error_lines": null,
+ "kv_cache_tokens": 872480,
+ "kv_cache_dtype": "auto",
+ "phases": {
+  "copy": {
+   "dur": 20.025,
+   "tok_per_s": 339.6,
+   "steady_W": 232.9,
+   "peak_W": 264.9,
+   "J_per_token": 0.683152,
+   "sm_MHz": 2520.0,
+   "temp_C": 48.4,
+   "throttle": {}
+  },
+  "decode_b1": {
+   "dur": 21.576,
+   "tok_per_s": 94.9,
+   "tpot_ms": 10.535,
+   "steady_W": 236.66,
+   "peak_W": 254.57,
+   "J_per_token": 2.491955,
+   "sm_MHz": 2520.0,
+   "temp_C": 52.1,
+   "throttle": {}
+  }
+ },
+ "acceptance": {
+  "copy": 0.988,
+  "decode_b1": 0.866
+ }
+}

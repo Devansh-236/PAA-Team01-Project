@@ -1,0 +1,66 @@
+{
+ "unit": "nsys",
+ "status": "ok",
+ "finished": "2026-10-16 04:23:31",
+ "report": "/data/cs3406/team01/paa-project/runs/baseline_3b_fp16_rtxpro5000_v2/profiles/nsys_baseline.nsys-rep",
+ "tried": [
+  {
+   "gpu_metrics": "--gpu-metrics-devices=cuda-visible",
+   "ok": true,
+   "error_lines": null
+  }
+ ],
+ "stats_rc": 0,
+ "phases": {
+  "idle_loaded": {
+   "dur": 3.0,
+   "steady_W": 113.79,
+   "peak_W": 307.05,
+   "sm_MHz": 2454.9,
+   "temp_C": 68.9,
+   "throttle": {},
+   "enforced_limit_W": 300.0
+  },
+  "prefill_2k": {
+   "dur": 10.317,
+   "tok_per_s": 28585.1,
+   "steady_W": 299.62,
+   "peak_W": 308.88,
+   "J_per_token": 0.007274,
+   "sm_MHz": 1899.8,
+   "temp_C": 75.7,
+   "throttle": {
+    "SwPowerCap": 1.0
+   },
+   "enforced_limit_W": 300.0
+  },
+  "decode_b1": {
+   "dur": 11.23,
+   "tok_per_s": 159.6,
+   "tpot_ms": 6.267,
+   "steady_W": 299.91,
+   "peak_W": 304.51,
+   "J_per_token": 1.358341,
+   "sm_MHz": 2365.8,
+   "temp_C": 76.1,
+   "throttle": {
+    "SwPowerCap": 1.0
+   },
+   "enforced_limit_W": 300.0
+  },
+  "decode_b16": {
+   "dur": 10.668,
+   "tok_per_s": 2303.7,
+   "tpot_ms": 6.945,
+   "steady_W": 299.87,
+   "peak_W": 313.21,
+   "J_per_token": 0.094285,
+   "sm_MHz": 2420.3,
+   "temp_C": 78.3,
+   "throttle": {
+    "SwPowerCap": 1.0
+   },
+   "enforced_limit_W": 300.0
+  }
+ }
+}

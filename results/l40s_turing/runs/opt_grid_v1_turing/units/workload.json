@@ -1,0 +1,9 @@
+{
+ "unit": "workload",
+ "status": "ok",
+ "finished": "2026-10-16 05:21:53",
+ "serve_source": "databricks/databricks-dolly-15k",
+ "n_serve": 128,
+ "n_longctx": 64,
+ "wikitext_tokens": 298939
+}

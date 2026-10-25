@@ -1,0 +1,7 @@
+Host colab-runtime
+  User root
+  IdentityFile ~/.ssh/colab_ed25519
+  ProxyCommand colab ssh --proxy-mode -s <SESSION> -i ~/.ssh/colab_ed25519
+  StrictHostKeyChecking no
+  UserKnownHostsFile /dev/null
+  LogLevel ERROR

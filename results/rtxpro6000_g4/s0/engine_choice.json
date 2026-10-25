@@ -1,0 +1,195 @@
+{
+ "backend": "TRITON_ATTN",
+ "backend_table": [
+  {
+   "backend": "TRITON_ATTN",
+   "fp16_ok": true,
+   "fp8_ok": true,
+   "fp16_used": "TRITON_ATTN",
+   "fp8_used": "TRITON_ATTN",
+   "kv_tokens_fp16": 2244176,
+   "kv_tokens_fp8": 4488464,
+   "fp16_tok_s_b16_8k": 1750.2,
+   "fp8_tok_s_b16_8k": 2120.3,
+   "fp16_tok_s_b1_2k": 183.0,
+   "fp8_tok_s_b1_2k": 184.4,
+   "pin_method": "kwarg",
+   "errors": "",
+   "score": 594.9
+  },
+  {
+   "backend": "FLASHINFER",
+   "fp16_ok": true,
+   "fp8_ok": true,
+   "fp16_used": "FLASHINFER",
+   "fp8_used": "FLASHINFER",
+   "kv_tokens_fp16": 2232960,
+   "kv_tokens_fp8": 4465936,
+   "fp16_tok_s_b16_8k": 1753.0,
+   "fp8_tok_s_b16_8k": 2143.8,
+   "fp16_tok_s_b1_2k": 167.9,
+   "fp8_tok_s_b1_2k": 170.8,
+   "pin_method": "kwarg",
+   "errors": "",
+   "score": 573.0
+  },
+  {
+   "backend": "FLASH_ATTN",
+   "fp16_ok": true,
+   "fp8_ok": false,
+   "fp16_used": "FLASH_ATTN",
+   "fp8_used": null,
+   "kv_tokens_fp16": 2244176,
+   "kv_tokens_fp8": null,
+   "fp16_tok_s_b16_8k": 1706.5,
+   "fp8_tok_s_b16_8k": null,
+   "fp16_tok_s_b1_2k": 158.3,
+   "fp8_tok_s_b1_2k": null,
+   "pin_method": "kwarg",
+   "errors": "RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}"
+  }
+ ],
+ "kv_tokens_fp16": 2244176,
+ "kv_tokens_fp8": 4488464,
+ "versions": {
+  "vllm": "0.32.0",
+  "torch": "2.13.0+cu132",
+  "torch_cuda": "13.2",
+  "flashinfer-python": "0.7.0.post1",
+  "transformers": "5.19.0",
+  "nvidia-ml-py": "13.615.71",
+  "triton": "3.7.1",
+  "datasets": "5.1.0"
+ },
+ "gpu": {
+  "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "power.default_limit": "600.00 W",
+  "power.min_limit": "300.00 W",
+  "power.max_limit": "600.00 W",
+  "clocks.max.sm": "2430 MHz",
+  "memory.total": "97887 MiB"
+ },
+ "draft_spec": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "num_speculative_tokens": 2
+ },
+ "draft_check": {
+  "serve_b1": {
+   "tok_per_s": 173.5,
+   "metrics": {
+    "vllm:spec_decode_num_drafts": 661,
+    "vllm:spec_decode_num_draft_tokens": 1322,
+    "vllm:spec_decode_num_accepted_tokens": 759,
+    "vllm:spec_decode_num_accepted_tokens_per_pos": [
+     444,
+     315
+    ],
+    "vllm:prefix_cache_queries": 896,
+    "vllm:prefix_cache_hits": 176,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   }
+  },
+  "ctx_b4_8k_fill": {
+   "tok_per_s": 30173.1,
+   "metrics": {
+    "vllm:spec_decode_num_drafts": 0,
+    "vllm:spec_decode_num_draft_tokens": 0,
+    "vllm:spec_decode_num_accepted_tokens": 0,
+    "vllm:spec_decode_num_accepted_tokens_per_pos": [
+     0,
+     0
+    ],
+    "vllm:prefix_cache_queries": 32768,
+    "vllm:prefix_cache_hits": 0,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   }
+  },
+  "ctx_b4_8k": {
+   "tok_per_s": 325.9,
+   "metrics": {
+    "vllm:spec_decode_num_drafts": 912,
+    "vllm:spec_decode_num_draft_tokens": 1824,
+    "vllm:spec_decode_num_accepted_tokens": 1128,
+    "vllm:spec_decode_num_accepted_tokens_per_pos": [
+     636,
+     492
+    ],
+    "vllm:prefix_cache_queries": 131072,
+    "vllm:prefix_cache_hits": 130816,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   }
+  }
+ },
+ "ngram_ok": true,
+ "ngram_check": {
+  "serve_b1": {
+   "tok_per_s": 183.6,
+   "metrics": {
+    "vllm:spec_decode_num_drafts": 1288,
+    "vllm:spec_decode_num_draft_tokens": 5152,
+    "vllm:spec_decode_num_accepted_tokens": 128,
+    "vllm:spec_decode_num_accepted_tokens_per_pos": [
+     74,
+     33,
+     11,
+     10
+    ],
+    "vllm:prefix_cache_queries": 896,
+    "vllm:prefix_cache_hits": 176,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   }
+  },
+  "ctx_b4_8k_fill": {
+   "tok_per_s": 36776.7,
+   "metrics": {
+    "vllm:spec_decode_num_drafts": 0,
+    "vllm:spec_decode_num_draft_tokens": 0,
+    "vllm:spec_decode_num_accepted_tokens": 0,
+    "vllm:spec_decode_num_accepted_tokens_per_pos": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "vllm:prefix_cache_queries": 32768,
+    "vllm:prefix_cache_hits": 0,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   }
+  },
+  "ctx_b4_8k": {
+   "tok_per_s": 263.4,
+   "metrics": {
+    "vllm:spec_decode_num_drafts": 1568,
+    "vllm:spec_decode_num_draft_tokens": 6272,
+    "vllm:spec_decode_num_accepted_tokens": 476,
+    "vllm:spec_decode_num_accepted_tokens_per_pos": [
+     216,
+     120,
+     78,
+     62
+    ],
+    "vllm:prefix_cache_queries": 131072,
+    "vllm:prefix_cache_hits": 130816,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   }
+  }
+ }
+}

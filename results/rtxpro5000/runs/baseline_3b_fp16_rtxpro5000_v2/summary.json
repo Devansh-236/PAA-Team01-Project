@@ -1,0 +1,342 @@
+{
+ "run_id": "baseline_3b_fp16_rtxpro5000_v2",
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "dtype": "float16",
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell",
+ "power_limit_W": 300.0,
+ "vllm_version": "0.31.0",
+ "engine_setup": "default",
+ "repeats_used": [
+  "repeat_01",
+  "repeat_02",
+  "repeat_03",
+  "repeat_04",
+  "repeat_05"
+ ],
+ "true_idle_W": 7.17,
+ "power_source": "instant",
+ "phases": {
+  "idle_loaded": {
+   "steady_W": {
+    "mean": 40.486,
+    "ci95": 5.953634,
+    "n": 5
+   },
+   "peak_W": {
+    "mean": 283.242,
+    "ci95": 21.927869,
+    "n": 5
+   },
+   "avg_W_energy": {
+    "mean": 71.222,
+    "ci95": 1.040848,
+    "n": 5
+   },
+   "sm_MHz": {
+    "mean": 1483.48,
+    "ci95": 34.35533,
+    "n": 5
+   },
+   "mem_MHz": {
+    "mean": 7906.84,
+    "ci95": 91.128203,
+    "n": 5
+   },
+   "temp_C": {
+    "mean": 56.84,
+    "ci95": 11.491299,
+    "n": 5
+   }
+  },
+  "prefill_2k": {
+   "steady_W": {
+    "mean": 300.026,
+    "ci95": 0.115996,
+    "n": 5
+   },
+   "peak_W": {
+    "mean": 312.122,
+    "ci95": 1.473279,
+    "n": 5
+   },
+   "avg_W_energy": {
+    "mean": 207.052,
+    "ci95": 0.321153,
+    "n": 5
+   },
+   "J_per_token": {
+    "mean": 0.007214,
+    "ci95": 5.5e-05,
+    "n": 5
+   },
+   "tok_per_s": {
+    "mean": 28702.82,
+    "ci95": 206.934972,
+    "n": 5
+   },
+   "call_s_mean": {
+    "mean": 1.14166,
+    "ci95": 0.008181,
+    "n": 5
+   },
+   "sm_MHz": {
+    "mean": 1910.4,
+    "ci95": 16.679348,
+    "n": 5
+   },
+   "mem_MHz": {
+    "mean": 13365.0,
+    "ci95": 0.0,
+    "n": 5
+   },
+   "temp_C": {
+    "mean": 80.88,
+    "ci95": 3.466556,
+    "n": 5
+   },
+   "throttle_frac": {
+    "SwPowerCap": 1.0
+   }
+  },
+  "decode_b1": {
+   "steady_W": {
+    "mean": 299.758,
+    "ci95": 0.670701,
+    "n": 5
+   },
+   "peak_W": {
+    "mean": 304.982,
+    "ci95": 1.983537,
+    "n": 5
+   },
+   "avg_W_energy": {
+    "mean": 209.024,
+    "ci95": 1.436311,
+    "n": 5
+   },
+   "J_per_token": {
+    "mean": 1.298852,
+    "ci95": 0.010189,
+    "n": 5
+   },
+   "tok_per_s": {
+    "mean": 160.92,
+    "ci95": 0.386652,
+    "n": 5
+   },
+   "tpot_ms": {
+    "mean": 6.2138,
+    "ci95": 0.015366,
+    "n": 5
+   },
+   "call_s_mean": {
+    "mean": 1.59076,
+    "ci95": 0.004013,
+    "n": 5
+   },
+   "sm_MHz": {
+    "mean": 2457.9,
+    "ci95": 31.190062,
+    "n": 5
+   },
+   "mem_MHz": {
+    "mean": 13365.0,
+    "ci95": 0.0,
+    "n": 5
+   },
+   "temp_C": {
+    "mean": 76.92,
+    "ci95": 3.793483,
+    "n": 5
+   },
+   "throttle_frac": {
+    "SwPowerCap": 1.0
+   }
+  },
+  "decode_b4": {
+   "steady_W": {
+    "mean": 270.182,
+    "ci95": 16.497652,
+    "n": 5
+   },
+   "peak_W": {
+    "mean": 278.552,
+    "ci95": 12.769737,
+    "n": 5
+   },
+   "avg_W_energy": {
+    "mean": 192.462,
+    "ci95": 10.043599,
+    "n": 5
+   },
+   "J_per_token": {
+    "mean": 0.326136,
+    "ci95": 0.017354,
+    "n": 5
+   },
+   "tok_per_s": {
+    "mean": 590.14,
+    "ci95": 1.77664,
+    "n": 5
+   },
+   "tpot_ms": {
+    "mean": 6.778,
+    "ci95": 0.020324,
+    "n": 5
+   },
+   "call_s_mean": {
+    "mean": 1.73518,
+    "ci95": 0.005265,
+    "n": 5
+   },
+   "sm_MHz": {
+    "mean": 2560.28,
+    "ci95": 9.250122,
+    "n": 5
+   },
+   "mem_MHz": {
+    "mean": 13365.0,
+    "ci95": 0.0,
+    "n": 5
+   },
+   "temp_C": {
+    "mean": 73.26,
+    "ci95": 11.781038,
+    "n": 5
+   }
+  },
+  "decode_b16": {
+   "steady_W": {
+    "mean": 298.888,
+    "ci95": 2.368457,
+    "n": 5
+   },
+   "peak_W": {
+    "mean": 302.228,
+    "ci95": 0.24633,
+    "n": 5
+   },
+   "avg_W_energy": {
+    "mean": 208.672,
+    "ci95": 1.66297,
+    "n": 5
+   },
+   "J_per_token": {
+    "mean": 0.089374,
+    "ci95": 0.000823,
+    "n": 5
+   },
+   "tok_per_s": {
+    "mean": 2334.84,
+    "ci95": 3.0086,
+    "n": 5
+   },
+   "tpot_ms": {
+    "mean": 6.8528,
+    "ci95": 0.008574,
+    "n": 5
+   },
+   "call_s_mean": {
+    "mean": 1.75428,
+    "ci95": 0.002239,
+    "n": 5
+   },
+   "sm_MHz": {
+    "mean": 2521.62,
+    "ci95": 13.536921,
+    "n": 5
+   },
+   "mem_MHz": {
+    "mean": 13365.0,
+    "ci95": 0.0,
+    "n": 5
+   },
+   "temp_C": {
+    "mean": 78.7,
+    "ci95": 2.658301,
+    "n": 5
+   },
+   "throttle_frac": {
+    "SwPowerCap": 0.94
+   }
+  },
+  "decode_b64": {
+   "steady_W": {
+    "mean": 300.204,
+    "ci95": 0.340849,
+    "n": 5
+   },
+   "peak_W": {
+    "mean": 308.2,
+    "ci95": 5.341525,
+    "n": 5
+   },
+   "avg_W_energy": {
+    "mean": 213.7,
+    "ci95": 4.259935,
+    "n": 5
+   },
+   "J_per_token": {
+    "mean": 0.026114,
+    "ci95": 0.000565,
+    "n": 5
+   },
+   "tok_per_s": {
+    "mean": 8183.54,
+    "ci95": 23.416444,
+    "n": 5
+   },
+   "tpot_ms": {
+    "mean": 7.8206,
+    "ci95": 0.022218,
+    "n": 5
+   },
+   "call_s_mean": {
+    "mean": 2.00204,
+    "ci95": 0.005729,
+    "n": 5
+   },
+   "sm_MHz": {
+    "mean": 2437.64,
+    "ci95": 27.331634,
+    "n": 5
+   },
+   "mem_MHz": {
+    "mean": 13365.0,
+    "ci95": 0.0,
+    "n": 5
+   },
+   "temp_C": {
+    "mean": 78.92,
+    "ci95": 3.183819,
+    "n": 5
+   },
+   "throttle_frac": {
+    "SwPowerCap": 1.0
+   }
+  }
+ },
+ "prefill_over_decode_power": {
+  "prefill_2k/decode_b1": {
+   "mean": 1.000897,
+   "ci95": 0.002223,
+   "n": 5
+  },
+  "prefill_2k/decode_b4": {
+   "mean": 1.112754,
+   "ci95": 0.072418,
+   "n": 5
+  },
+  "prefill_2k/decode_b16": {
+   "mean": 1.00384,
+   "ci95": 0.007819,
+   "n": 5
+  },
+  "prefill_2k/decode_b64": {
+   "mean": 0.999408,
+   "ci95": 0.001504,
+   "n": 5
+  }
+ },
+ "other_gpu_pids_seen": []
+}

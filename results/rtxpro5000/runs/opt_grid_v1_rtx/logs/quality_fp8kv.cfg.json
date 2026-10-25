@@ -1,0 +1,21 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "engine": {
+  "attention_backend": "TRITON_ATTN",
+  "kv_cache_dtype": "fp8"
+ },
+ "seed": 7,
+ "warmup": true,
+ "gap_s": 0,
+ "phases": [
+  {
+   "name": "ppl_wikitext2",
+   "kind": "ppl",
+   "text_path": "/data/cs3406/team01/cache/wikitext2_test.txt",
+   "chunk": 1024,
+   "max_tokens": 65536,
+   "batch": 8,
+   "secs": 0
+  }
+ ]
+}

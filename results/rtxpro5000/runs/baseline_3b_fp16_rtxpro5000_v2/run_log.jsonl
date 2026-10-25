@@ -1,0 +1,47 @@
+{"unit": "install", "event": "ok", "minutes": 16.5, "ts": "2026-10-16 02:48:47"}
+{"unit": "download", "event": "ok", "minutes": 0.0, "ts": "2026-10-16 02:49:15"}
+{"unit": "sensor", "event": "ok", "ts": "2026-10-16 02:50:32"}
+{"unit": "engine", "event": "failed", "ts": "2026-10-16 02:51:30"}
+{"unit": "status", "event": "report", "repeats": 0, "core_left_min": 72, "optional_left_min": 152, "ts": "2026-10-16 02:51:30"}
+{"unit": "install", "event": "ok", "minutes": 0.2, "ts": "2026-10-16 02:52:58"}
+{"unit": "engine", "event": "ok", "ts": "2026-10-16 02:55:18"}
+{"unit": "repeat_01", "event": "ok", "minutes": 7.3, "ts": "2026-10-16 03:02:39"}
+{"unit": "repeat_02", "event": "ok", "minutes": 7.3, "ts": "2026-10-16 03:10:00"}
+{"unit": "repeat_03", "event": "ok", "minutes": 7.4, "ts": "2026-10-16 03:17:23"}
+{"unit": "repeat_04", "event": "ok", "minutes": 7.4, "ts": "2026-10-16 03:24:45"}
+{"unit": "repeat_05", "event": "ok", "minutes": 7.4, "ts": "2026-10-16 03:32:07"}
+{"unit": "quality_fp16", "event": "ok", "error": null, "ts": "2026-10-16 03:32:28"}
+{"unit": "sweep_clk3090_r1", "event": "ok", "minutes": 2.5, "ts": "2026-10-16 03:35:01"}
+{"unit": "sweep_cap255_r1", "event": "ok", "minutes": 2.5, "ts": "2026-10-16 03:37:32"}
+{"unit": "sweep_cap300_r1", "event": "ok", "minutes": 2.5, "ts": "2026-10-16 03:40:04"}
+{"unit": "sweep_clk2317_r1", "event": "ok", "minutes": 2.5, "ts": "2026-10-16 03:45:32"}
+{"unit": "sweep_cap250_r1", "event": "ok", "minutes": 2.5, "ts": "2026-10-16 03:48:05"}
+{"unit": "sweep_clk1545_r1", "event": "ok", "minutes": 2.6, "ts": "2026-10-16 03:50:40"}
+{"unit": "sweep_cap300_r2", "event": "ok", "minutes": 2.5, "ts": "2026-10-16 03:53:12"}
+{"unit": "sweep_clk3090_r2", "event": "ok", "minutes": 2.5, "ts": "2026-10-16 03:55:45"}
+{"unit": "sweep_clk1545_r2", "event": "ok", "minutes": 2.6, "ts": "2026-10-16 03:58:19"}
+{"unit": "sweep_cap255_r2", "event": "ok", "minutes": 2.5, "ts": "2026-10-16 04:00:52"}
+{"unit": "sweep_cap250_r2", "event": "ok", "minutes": 2.5, "ts": "2026-10-16 04:03:24"}
+{"unit": "sweep_clk2317_r2", "event": "ok", "minutes": 2.6, "ts": "2026-10-16 04:05:59"}
+{"unit": "sweep_clk2317_r3", "event": "ok", "minutes": 2.7, "ts": "2026-10-16 04:08:42"}
+{"unit": "sweep_cap300_r3", "event": "ok", "minutes": 2.8, "ts": "2026-10-16 04:11:29"}
+{"unit": "sweep_clk3090_r3", "event": "ok", "minutes": 2.8, "ts": "2026-10-16 04:14:19"}
+{"unit": "sweep_cap250_r3", "event": "ok", "minutes": 2.6, "ts": "2026-10-16 04:16:56"}
+{"unit": "sweep_clk1545_r3", "event": "ok", "minutes": 2.6, "ts": "2026-10-16 04:19:34"}
+{"unit": "sweep_cap255_r3", "event": "ok", "minutes": 2.6, "ts": "2026-10-16 04:22:09"}
+{"unit": "nsys", "event": "ok", "ts": "2026-10-16 04:23:31"}
+{"unit": "ncu", "event": "ok", "error": null, "ts": "2026-10-16 05:03:34"}
+{"unit": "look_fp8kv", "event": "failed", "error": "RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}", "ts": "2026-10-16 05:04:06"}
+{"unit": "look_draft", "event": "ok", "error": null, "ts": "2026-10-16 05:06:50"}
+{"unit": "look_ngram", "event": "ok", "error": null, "ts": "2026-10-16 05:08:14"}
+{"unit": "status", "event": "report", "repeats": 5, "core_left_min": 0, "optional_left_min": 0, "ts": "2026-10-16 05:08:14"}
+{"unit": "sweep_clk2055_r1", "event": "ok", "minutes": 2.5, "ts": "2026-10-16 12:55:59"}
+{"unit": "sweep_clk1297_r1", "event": "ok", "minutes": 2.6, "ts": "2026-10-16 12:58:33"}
+{"unit": "sweep_clk1800_r1", "event": "ok", "minutes": 2.5, "ts": "2026-10-16 13:01:05"}
+{"unit": "sweep_clk2055_r2", "event": "ok", "minutes": 2.5, "ts": "2026-10-16 13:03:35"}
+{"unit": "sweep_clk1800_r2", "event": "ok", "minutes": 2.5, "ts": "2026-10-16 13:06:07"}
+{"unit": "sweep_clk1297_r2", "event": "ok", "minutes": 2.6, "ts": "2026-10-16 13:08:41"}
+{"unit": "sweep_clk2055_r3", "event": "ok", "minutes": 2.5, "ts": "2026-10-16 13:11:11"}
+{"unit": "sweep_clk1800_r3", "event": "ok", "minutes": 2.5, "ts": "2026-10-16 13:13:44"}
+{"unit": "sweep_clk1297_r3", "event": "ok", "minutes": 2.6, "ts": "2026-10-16 13:16:18"}
+{"unit": "status", "event": "report", "repeats": 5, "core_left_min": 0, "optional_left_min": 0, "ts": "2026-10-16 13:16:18"}

@@ -1,0 +1,44 @@
+{
+ "host": "node13",
+ "time": "2026-10-16 03:44:36",
+ "gpu_index": 0,
+ "gpu": {
+  "name": "NVIDIA L40S",
+  "driver_version": "610.57.04",
+  "compute_cap": "8.9",
+  "memory.total": "46068 MiB",
+  "power.limit": "350.00 W",
+  "power.default_limit": "350.00 W",
+  "power.min_limit": "100.00 W",
+  "power.max_limit": "350.00 W",
+  "persistence_mode": "Enabled",
+  "clocks.max.sm": "2520 MHz",
+  "clocks.max.mem": "9001 MHz",
+  "temperature.gpu": "37",
+  "pstate": "P8"
+ },
+ "driver_cuda": null,
+ "gpu_processes": [],
+ "profiling_admin_only": "RmProfilingAdminOnly: 0",
+ "sudo_nopasswd": false,
+ "disk_free_GB": 39.0,
+ "hf_reachable": true,
+ "kernel_python": "3.10.12",
+ "nvml": true,
+ "pypi_reachable": true,
+ "slurm": {
+  "SLURM_JOB_ID": "45329",
+  "SLURM_JOB_NODELIST": "node13",
+  "SLURM_CPUS_PER_TASK": "8",
+  "SLURM_MEM_PER_NODE": null,
+  "SLURM_MEM_PER_CPU": "8000",
+  "CUDA_VISIBLE_DEVICES": "0"
+ },
+ "cpus_usable": 8,
+ "gpus_visible": [
+  "GPU 0: NVIDIA L40S (UUID: GPU-57be09b6-395c-8b67-e191-d3906b3c8fc6)"
+ ],
+ "power_limit_W": 350.0,
+ "default_power_limit_W": 350.0,
+ "warnings": []
+}

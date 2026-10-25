@@ -1,0 +1,11 @@
+{
+ "unit": "quality_awq_fp16kv",
+ "status": "ok",
+ "finished": "2026-10-16 07:05:25",
+ "model": "Qwen/Qwen2.5-3B-Instruct-AWQ",
+ "kv": "fp16kv",
+ "ppl": 10.3796,
+ "ppl_tokens": 65472,
+ "error": null,
+ "error_lines": null
+}

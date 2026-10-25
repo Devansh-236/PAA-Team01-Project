@@ -1,0 +1,10 @@
+{
+ "unit": "ncu",
+ "status": "ok",
+ "finished": "2026-10-16 05:03:34",
+ "report": "/data/cs3406/team01/paa-project/runs/baseline_3b_fp16_rtxpro5000_v2/profiles/ncu_baseline.ncu-rep",
+ "kernels_profiled": 129,
+ "counter_permission_error": false,
+ "error": null,
+ "error_lines": []
+}

@@ -1,0 +1,78 @@
+\begin{thebibliography}{8}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chung et~al.(2024)Chung, Gu, Jang, Meng, Bansal, and
+  Chowdhury]{chung2024perseus}
+Jae-Won Chung, Yile Gu, Insu Jang, Luoxi Meng, Nikhil Bansal, and Mosharaf
+  Chowdhury.
+\newblock Reducing energy bloat in large model training.
+\newblock In \emph{Proceedings of the ACM SIGOPS 30th Symposium on Operating
+  Systems Principles (SOSP '24)}, Austin, TX, USA, 2024. ACM.
+\newblock \doi{10.1145/3694715.3695970}.
+
+\bibitem[Frantar et~al.(2023)Frantar, Ashkboos, Hoefler, and
+  Alistarh]{frantar2023gptq}
+Elias Frantar, Saleh Ashkboos, Torsten Hoefler, and Dan Alistarh.
+\newblock {GPTQ}: Accurate post-training quantization for generative
+  pre-trained transformers.
+\newblock In \emph{Proceedings of the 11th International Conference on Learning
+  Representations (ICLR '23)}, 2023.
+
+\bibitem[Kwon et~al.(2023)Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang,
+  and Stoica]{kwon2023vllm}
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody~Hao Yu,
+  Joseph Gonzalez, Hao Zhang, and Ion Stoica.
+\newblock Efficient memory management for large language model serving with
+  {PagedAttention}.
+\newblock In \emph{Proceedings of the 29th Symposium on Operating Systems
+  Principles (SOSP '23)}, pages 611--626, 2023.
+
+\bibitem[Leviathan et~al.(2023)Leviathan, Kalman, and
+  Matias]{leviathan2023speculative}
+Yaniv Leviathan, Matan Kalman, and Yossi Matias.
+\newblock Fast inference from transformers via speculative decoding.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine
+  Learning (ICML '23)}, volume 202 of \emph{PMLR}, pages 19274--19286, 2023.
+
+\bibitem[Lin et~al.(2024)Lin, Tang, Tang, Yang, Chen, Wang, Xiao, Dang, Gan,
+  and Han]{lin2024awq}
+Ji~Lin, Jiaming Tang, Haotian Tang, Shang Yang, Wei-Ming Chen, Wei-Chen Wang,
+  Guangxuan Xiao, Xingyu Dang, Chuang Gan, and Song Han.
+\newblock {AWQ}: Activation-aware weight quantization for on-device {LLM}
+  compression and acceleration.
+\newblock In \emph{Proceedings of Machine Learning and Systems (MLSys '24)},
+  volume~6, pages 87--100, 2024.
+
+\bibitem[Patel et~al.(2024{\natexlab{a}})Patel, Choukse, Zhang, Goiri, Warrier,
+  Mahalingam, and Bianchini]{patel2024polca}
+Pratyush Patel, Esha Choukse, Chaojie Zhang, {\'I}{\~n}igo Goiri, Brijesh
+  Warrier, Nithish Mahalingam, and Ricardo Bianchini.
+\newblock Characterizing power management opportunities for {LLMs} in the
+  cloud.
+\newblock In \emph{Proceedings of the 29th ACM International Conference on
+  Architectural Support for Programming Languages and Operating Systems, Volume
+  3 (ASPLOS '24)}, pages 207--222, La Jolla, CA, USA, 2024{\natexlab{a}}. ACM.
+\newblock \doi{10.1145/3620666.3651329}.
+
+\bibitem[Patel et~al.(2024{\natexlab{b}})Patel, Choukse, Zhang, Shah, Goiri,
+  Maleki, and Bianchini]{patel2024splitwise}
+Pratyush Patel, Esha Choukse, Chaojie Zhang, Aashaka Shah, {\'I}{\~n}igo Goiri,
+  Saeed Maleki, and Ricardo Bianchini.
+\newblock Splitwise: Efficient generative {LLM} inference using phase
+  splitting.
+\newblock In \emph{Proceedings of the 51st Annual International Symposium on
+  Computer Architecture (ISCA '24)}, 2024{\natexlab{b}}.
+
+\bibitem[You et~al.(2023)You, Chung, and Chowdhury]{you2023zeus}
+Jie You, Jae-Won Chung, and Mosharaf Chowdhury.
+\newblock Zeus: Understanding and optimizing {GPU} energy consumption of {DNN}
+  training.
+\newblock In \emph{20th USENIX Symposium on Networked Systems Design and
+  Implementation (NSDI '23)}, pages 119--139, Boston, MA, 2023. USENIX
+  Association.
+
+\end{thebibliography}

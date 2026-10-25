@@ -1,0 +1,31 @@
+{"unit": "workload", "event": "ok", "ts": "2026-10-16 05:21:53"}
+{"unit": "quality_fp16kv", "event": "ok", "error": null, "ts": "2026-10-16 05:23:07"}
+{"unit": "quality_fp8kv", "event": "ok", "error": null, "ts": "2026-10-16 05:25:21"}
+{"unit": "backend_check", "event": "ok", "ts": "2026-10-16 05:26:59"}
+{"unit": "default__draft_fp8kv__r1", "event": "ok", "minutes": 6.3, "ts": "2026-10-16 05:33:14"}
+{"unit": "default__none_fp16kv__r1", "event": "ok", "minutes": 4.8, "ts": "2026-10-16 05:38:04"}
+{"unit": "default__draft_fp16kv__r1", "event": "ok", "minutes": 6.0, "ts": "2026-10-16 05:44:05"}
+{"unit": "default__none_fp8kv__r1", "event": "ok", "minutes": 4.8, "ts": "2026-10-16 05:48:55"}
+{"unit": "default__ngram_fp8kv__r1", "event": "ok", "minutes": 5.1, "ts": "2026-10-16 05:54:03"}
+{"unit": "default__ngram_fp16kv__r1", "event": "ok", "minutes": 5.3, "ts": "2026-10-16 05:59:19"}
+{"unit": "default__ngram_fp16kv__r2", "event": "ok", "minutes": 5.1, "ts": "2026-10-16 06:04:25"}
+{"unit": "default__draft_fp8kv__r2", "event": "ok", "minutes": 5.4, "ts": "2026-10-16 06:09:51"}
+{"unit": "default__draft_fp16kv__r2", "event": "ok", "minutes": 5.4, "ts": "2026-10-16 06:15:18"}
+{"unit": "default__none_fp16kv__r2", "event": "ok", "minutes": 4.9, "ts": "2026-10-16 06:20:09"}
+{"unit": "default__ngram_fp8kv__r2", "event": "ok", "minutes": 5.1, "ts": "2026-10-16 06:25:13"}
+{"unit": "default__none_fp8kv__r2", "event": "ok", "minutes": 4.7, "ts": "2026-10-16 06:29:57"}
+{"unit": "default__none_fp16kv__r3", "event": "ok", "minutes": 4.9, "ts": "2026-10-16 06:34:53"}
+{"unit": "default__draft_fp8kv__r3", "event": "ok", "minutes": 5.5, "ts": "2026-10-16 06:40:24"}
+{"unit": "default__ngram_fp16kv__r3", "event": "ok", "minutes": 5.1, "ts": "2026-10-16 06:45:30"}
+{"unit": "default__none_fp8kv__r3", "event": "ok", "minutes": 4.8, "ts": "2026-10-16 06:50:19"}
+{"unit": "default__ngram_fp8kv__r3", "event": "ok", "minutes": 5.2, "ts": "2026-10-16 06:55:31"}
+{"unit": "default__draft_fp16kv__r3", "event": "ok", "minutes": 5.4, "ts": "2026-10-16 07:00:56"}
+{"unit": "download_awq", "event": "ok", "error": null, "ts": "2026-10-16 07:04:02"}
+{"unit": "quality_awq_fp16kv", "event": "ok", "error": null, "ts": "2026-10-16 07:05:25"}
+{"unit": "quality_awq_fp8kv", "event": "ok", "error": null, "ts": "2026-10-16 07:06:38"}
+{"unit": "default__awq_fp16kv__r1", "event": "ok", "minutes": 3.9, "ts": "2026-10-16 07:10:30"}
+{"unit": "default__awq_fp8kv__r1", "event": "ok", "minutes": 4.0, "ts": "2026-10-16 07:14:29"}
+{"unit": "default__awq_fp16kv__r2", "event": "ok", "minutes": 3.9, "ts": "2026-10-16 07:18:22"}
+{"unit": "default__awq_fp8kv__r2", "event": "ok", "minutes": 4.0, "ts": "2026-10-16 07:22:21"}
+{"unit": "default__awq_fp16kv__r3", "event": "ok", "minutes": 3.8, "ts": "2026-10-16 07:26:11"}
+{"unit": "default__awq_fp8kv__r3", "event": "ok", "minutes": 3.9, "ts": "2026-10-16 07:30:05"}

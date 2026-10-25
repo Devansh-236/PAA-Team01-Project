@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+# Nsight Systems export DB: 1.2 GB, regenerable from the .nsys-rep
+*.sqlite
+# captured the run's environment, which includes a credential
+results/rtxpro5000/runs/baseline_3b_fp16_rtxpro5000_v2/profiles/nsys_baseline.nsys-rep
+# temp files left by interrupted syncs
+*.json.probe

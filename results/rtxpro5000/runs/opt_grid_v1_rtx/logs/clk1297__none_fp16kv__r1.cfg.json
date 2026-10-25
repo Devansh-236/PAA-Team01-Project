@@ -1,0 +1,61 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "engine": {
+  "attention_backend": "TRITON_ATTN"
+ },
+ "seed": 11,
+ "warmup": true,
+ "gap_s": 10,
+ "phases": [
+  {
+   "name": "thermal_warmup",
+   "kind": "decode",
+   "batch": 16,
+   "decode_len": 256,
+   "secs": 45,
+   "metrics": false
+  },
+  {
+   "name": "idle_loaded",
+   "kind": "idle",
+   "secs": 10,
+   "metrics": false
+  },
+  {
+   "name": "serve_b16",
+   "kind": "serve",
+   "prompts_path": "/data/cs3406/team01/paa-project/runs/opt_grid_v1_rtx/workload/serve_prompts.json",
+   "n": 128,
+   "batch": 16,
+   "max_tokens": 256,
+   "metrics": false
+  },
+  {
+   "name": "longctx_b16",
+   "kind": "serve",
+   "prompts_path": "/data/cs3406/team01/paa-project/runs/opt_grid_v1_rtx/workload/longctx_prompts.json",
+   "n": 64,
+   "batch": 16,
+   "max_tokens": 256,
+   "metrics": false
+  },
+  {
+   "name": "serve_b1",
+   "kind": "serve",
+   "prompts_path": "/data/cs3406/team01/paa-project/runs/opt_grid_v1_rtx/workload/serve_prompts.json",
+   "n": 32,
+   "batch": 1,
+   "max_tokens": 256,
+   "keep_outputs": 32,
+   "metrics": false
+  },
+  {
+   "name": "prefill_2k",
+   "kind": "prefill",
+   "batch": 16,
+   "prompt_len": 2048,
+   "secs": 20,
+   "metrics": false
+  }
+ ]
+}

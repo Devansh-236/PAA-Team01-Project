@@ -1,0 +1,12 @@
+2026-10-25 21:09:11Z ===== stage 3 start =====
+2026-10-25 21:13:56Z   r1_ngram_fp16kv: ok=True in 285 s backend=TRITON_ATTN kv=2293360 
+2026-10-25 21:18:50Z   r1_draft_fp16kv: ok=True in 294 s backend=TRITON_ATTN kv=1704384 
+2026-10-25 21:23:30Z   r1_none_fp16kv: ok=True in 280 s backend=TRITON_ATTN kv=2299952 
+2026-10-25 21:28:22Z   r1_draft_fp8kv: ok=True in 293 s backend=TRITON_ATTN kv=3408848 
+2026-10-25 21:33:01Z   r1_none_fp8kv: ok=True in 279 s backend=TRITON_ATTN kv=4600032 
+2026-10-25 21:37:49Z   r1_ngram_fp8kv: ok=True in 288 s backend=TRITON_ATTN kv=4586832 
+2026-10-25 21:42:26Z   r2_none_fp8kv: ok=True in 277 s backend=TRITON_ATTN kv=4600032 
+2026-10-25 21:47:13Z   r2_ngram_fp16kv: ok=True in 287 s backend=TRITON_ATTN kv=2293360 
+2026-10-25 21:51:53Z   r2_none_fp16kv: ok=True in 280 s backend=TRITON_ATTN kv=2299952 
+2026-10-25 21:56:45Z   r2_draft_fp16kv: ok=True in 292 s backend=TRITON_ATTN kv=1704384 
+2026-10-25 21:56:45Z ===== stage 3 DONE in 47.6 min: 18 units ok, 0 failed =====

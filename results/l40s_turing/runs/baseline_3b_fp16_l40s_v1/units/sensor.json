@@ -1,0 +1,23 @@
+{
+ "unit": "sensor",
+ "status": "ok",
+ "finished": "2026-10-16 02:06:15",
+ "true_idle_W": 33.11,
+ "true_idle_sm_MHz": 210.0,
+ "true_idle_temp_C": 30.0,
+ "other_gpu_processes": [],
+ "load_W": 349.12,
+ "load_peak_W": 403.49,
+ "load_sm_MHz": 1225.4,
+ "load_temp_C": 47.8,
+ "load_throttle": {
+  "SwPowerCap": 1.0
+ },
+ "load_W_from_energy": 348.03,
+ "power_W_update_ms": 105.3,
+ "power_inst_W_update_ms": 105.4,
+ "energy_J_update_ms": 105.3,
+ "rise_10_90_s_power_W": 0.803,
+ "rise_10_90_s_power_inst_W": 0.069,
+ "power_source_used": "instant"
+}

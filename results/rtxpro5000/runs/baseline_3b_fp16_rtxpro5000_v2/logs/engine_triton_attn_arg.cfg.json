@@ -1,0 +1,24 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "engine": {
+  "attention_backend": "TRITON_ATTN"
+ },
+ "warmup": true,
+ "gap_s": 0,
+ "phases": [
+  {
+   "name": "decode_b16",
+   "kind": "decode",
+   "batch": 16,
+   "decode_len": 64,
+   "secs": 5
+  },
+  {
+   "name": "prefill_1k",
+   "kind": "prefill",
+   "batch": 4,
+   "prompt_len": 1024,
+   "secs": 3
+  }
+ ]
+}

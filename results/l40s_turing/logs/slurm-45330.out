@@ -1,0 +1,10 @@
+==========================================
+SLURM_JOB_ID = 45330
+SLURM_NODELIST = node13
+SLURM_JOB_GPUS = 0
+==========================================
+job 45330 on node13 | CUDA_VISIBLE_DEVICES=0 | Fri Oct 16 05:20:34 AM IST 2026
+GPU 0: NVIDIA L40S (UUID: GPU-57be09b6-395c-8b67-e191-d3906b3c8fc6)
+[NbConvertApp] Converting notebook /home/cs3.406-a/team01_PAA/optimizations_grid.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+slurmstepd: error: *** JOB 45330 ON node13 CANCELLED AT 2026-10-16T05:23:53 ***

@@ -1,0 +1,20 @@
+{"unit": "install", "event": "ok", "minutes": 24.7, "ts": "2026-10-16 01:50:57"}
+{"unit": "download", "event": "ok", "minutes": 14.0, "ts": "2026-10-16 02:04:56"}
+{"unit": "sensor", "event": "ok", "ts": "2026-10-16 02:06:15"}
+{"unit": "engine", "event": "ok", "ts": "2026-10-16 02:09:56"}
+{"unit": "status", "event": "report", "repeats": 0, "core_left_min": 0, "optional_left_min": 0, "ts": "2026-10-16 02:09:56"}
+{"unit": "repeat_01", "event": "ok", "minutes": 7.9, "ts": "2026-10-16 02:18:11"}
+{"unit": "repeat_02", "event": "ok", "minutes": 8.0, "ts": "2026-10-16 02:26:09"}
+{"unit": "repeat_03", "event": "ok", "minutes": 8.0, "ts": "2026-10-16 02:34:07"}
+{"unit": "repeat_04", "event": "ok", "minutes": 8.0, "ts": "2026-10-16 02:42:05"}
+{"unit": "repeat_05", "event": "ok", "minutes": 8.0, "ts": "2026-10-16 02:50:04"}
+{"unit": "nsys", "event": "ok", "ts": "2026-10-16 02:52:26"}
+{"unit": "ncu", "event": "ok", "error": null, "ts": "2026-10-16 03:32:31"}
+{"unit": "look_fp8kv", "event": "ok", "error": null, "ts": "2026-10-16 03:34:31"}
+{"unit": "look_draft", "event": "ok", "error": null, "ts": "2026-10-16 03:36:59"}
+{"unit": "look_ngram", "event": "ok", "error": null, "ts": "2026-10-16 03:39:25"}
+{"unit": "status", "event": "report", "repeats": 5, "core_left_min": 0, "optional_left_min": 0, "ts": "2026-10-16 03:39:25"}
+{"unit": "look_fp8kv", "event": "ok", "error": null, "ts": "2026-10-16 03:46:00"}
+{"unit": "look_draft", "event": "ok", "error": null, "ts": "2026-10-16 03:47:48"}
+{"unit": "look_ngram", "event": "ok", "error": null, "ts": "2026-10-16 03:49:32"}
+{"unit": "status", "event": "report", "repeats": 5, "core_left_min": 0, "optional_left_min": 0, "ts": "2026-10-16 03:49:32"}

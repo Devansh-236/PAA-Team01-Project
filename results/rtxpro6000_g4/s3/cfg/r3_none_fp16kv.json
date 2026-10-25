@@ -1,0 +1,68 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "attention_backend": "TRITON_ATTN",
+ "max_model_len": 32768,
+ "gpu_mem": 0.92,
+ "prefix_caching": true,
+ "long_ids_path": "/content/out/workload/long_ids.json",
+ "warmup": true,
+ "engine": {},
+ "gap_s": 10,
+ "seed": 3,
+ "phases": [
+  {
+   "name": "thermal_warmup",
+   "kind": "decode",
+   "batch": 16,
+   "decode_len": 256,
+   "secs": 45
+  },
+  {
+   "name": "idle_loaded",
+   "kind": "idle",
+   "secs": 10
+  },
+  {
+   "name": "prefill_2k",
+   "kind": "prefill",
+   "batch": 16,
+   "prompt_len": 2048,
+   "secs": 20
+  },
+  {
+   "name": "serve_b16",
+   "kind": "serve",
+   "prompts_path": "/content/out/workload/serve_prompts.json",
+   "n": 128,
+   "batch": 16,
+   "max_tokens": 256
+  },
+  {
+   "name": "ctx_b16_16k",
+   "kind": "ctx",
+   "batch": 16,
+   "ctx": 16000,
+   "decode_len": 256,
+   "secs": 15,
+   "seed": 403
+  },
+  {
+   "name": "ctx_b4_32k",
+   "kind": "ctx",
+   "batch": 4,
+   "ctx": 32000,
+   "decode_len": 256,
+   "secs": 15,
+   "seed": 303
+  },
+  {
+   "name": "serve_b1",
+   "kind": "serve",
+   "prompts_path": "/content/out/workload/serve_prompts.json",
+   "n": 32,
+   "batch": 1,
+   "max_tokens": 256,
+   "keep_outputs": 32
+  }
+ ]
+}

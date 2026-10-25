@@ -1,0 +1,47 @@
+{
+ "unit": "engine",
+ "status": "ok",
+ "finished": "2026-10-16 02:55:18",
+ "label": "default",
+ "engine": {},
+ "env": {},
+ "load_s": 124.2,
+ "kv_cache_tokens": 957792,
+ "vllm_version": "0.31.0",
+ "smoke_text": " Paris\nQ: What is the capital of France?\nA: Paris\nYou are an AI assistant. User will you",
+ "attempts": [
+  {
+   "label": "default",
+   "ok": true,
+   "error": null,
+   "error_lines": null
+  }
+ ],
+ "check_phases": {
+  "decode_b16": {
+   "dur": 5.329,
+   "tok_per_s": 2305.9,
+   "tpot_ms": 6.939,
+   "steady_W": 257.3,
+   "peak_W": 313.7,
+   "J_per_token": 0.080743,
+   "sm_MHz": 2560.9,
+   "temp_C": 41.6,
+   "throttle": {},
+   "enforced_limit_W": 300.0
+  },
+  "prefill_1k": {
+   "dur": 3.12,
+   "tok_per_s": 30194.9,
+   "steady_W": 303.1,
+   "peak_W": 313.54,
+   "J_per_token": 0.006841,
+   "sm_MHz": 2024.6,
+   "temp_C": 47.7,
+   "throttle": {
+    "SwPowerCap": 1.0
+   },
+   "enforced_limit_W": 300.0
+  }
+ }
+}
