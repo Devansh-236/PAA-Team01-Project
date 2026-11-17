@@ -1,0 +1,44 @@
+{
+ "note": "Offline headroom estimate: per-type J ratios (vs stock) multiplied from measured ratios; edits = E4 at 1545 MHz; chat = Eval 1 stage 3 x Eval 1 1545 MHz decode factor; long context = 16k x 16 FlashInfer (E3/E3b) x Eval 1 long-context 1545 MHz factor. Weights are shares of baseline energy.",
+ "types": {
+  "edit": {
+   "lookup": 0.30382129253099205,
+   "draft": 0.4741247505901659
+  },
+  "chat_b1": {
+   "lookup": 0.7982141704286595,
+   "draft": 0.6740993621891702
+  },
+  "chat_b16": {
+   "lookup": 1.0993596815306288,
+   "draft": 0.7769165275609601
+  },
+  "long_ctx": {
+   "lookup": 0.6814948905149474,
+   "draft": 0.6408867887449204
+  }
+ },
+ "mixes": [
+  {
+   "mix": "Edit-heavy 70 / 10 / 10 / 10",
+   "oracle": 0.42186517262119955,
+   "fixed_lookup": 0.470581779019118,
+   "fixed_draft": 0.5410775932626213,
+   "gain": 0.1035242089046956
+  },
+  {
+   "mix": "Coding assistant 50 / 15 / 15 / 20",
+   "oracle": 0.49774038747699967,
+   "fixed_lookup": 0.5728457021623787,
+   "fixed_draft": 0.5828921165065866,
+   "gain": 0.13110915278210422
+  },
+  {
+   "mix": "Even 25 / 25 / 25 / 25",
+   "oracle": 0.5989309927565107,
+   "fixed_lookup": 0.720722508751307,
+   "fixed_draft": 0.6415068572713042,
+   "gain": 0.06636852596695997
+  }
+ ]
+}

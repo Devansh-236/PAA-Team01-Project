@@ -154,11 +154,11 @@ Before building a policy, we checked whether choosing levers per request type ca
 
 | Mix | Per-type oracle | Fixed n-gram + 1545 | Fixed draft + 1545 | Oracle gain over best fixed |
 |---|---|---|---|---|
-| Edit-heavy 70 / 10 / 10 / 10 | 0.42 | 0.47 | 0.54 | 11% |
-| Coding assistant 50 / 15 / 15 / 20 | 0.50 | 0.58 | 0.58 | 13% |
-| Even 25 / 25 / 25 / 25 | 0.60 | 0.73 | 0.64 | 7% |
+| Edit-heavy 70 / 10 / 10 / 10 | 0.42 | 0.47 | 0.54 | 10% |
+| Coding assistant 50 / 15 / 15 / 20 | 0.50 | 0.57 | 0.58 | 13% |
+| Even 25 / 25 / 25 / 25 | 0.60 | 0.72 | 0.64 | 7% |
 
-The oracle beats the best fixed setup by 7–13%, and **which fixed setup is best flips with the mix**: n-gram wins when edits dominate, draft when chat does. A fixed choice is therefore a bet on the traffic. Choosing per request type also **avoids backfires**: n-gram on low-overlap chat at batch 16 (≈ 1.12×) and speculation on Triton at long context (1.15–1.83×). Most cells are estimated by multiplying measured ratios; only the edit and long-context FP8 rows are fully measured.
+The oracle beats the best fixed setup by 7–13% (recomputed in `docs/eval2/a8_headroom.json`), and **which fixed setup is best flips with the mix**: n-gram wins when edits dominate, draft when chat does. A fixed choice is therefore a bet on the traffic. Choosing per request type also **avoids backfires**: n-gram on low-overlap chat at batch 16 (≈ 1.12×) and speculation on Triton at long context (1.15–1.83×). Most cells are estimated by multiplying measured ratios; only the edit and long-context FP8 rows are fully measured.
 
 ### Proposed implementation, Option A: a lever-selection policy ("joule governor")
 

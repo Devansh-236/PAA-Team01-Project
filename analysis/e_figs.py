@@ -135,14 +135,15 @@ def model_vs_measured():
     fig, ax = plt.subplots(figsize=(5.6, 5.0))
     ax.plot([0.2, 0.7], [0.2, 0.7], color=MUTED, linestyle=(0, (4, 3)), linewidth=1.2)
     ax.text(0.655, 0.665, "model = measured", color=MUTED, fontsize=fs(9), ha="center", va="bottom", rotation=45)
-    for cell, lab, lev, off in (("draft2_fp16kv", "draft k=2", "draft", (-6, 10)), ("draft4_fp16kv", "draft k=4", "draft", (-8, -18)),
+    for cell, lab, lev, off in (("draft2_fp16kv", "draft k=2", "draft", (10, -4)), ("draft4_fp16kv", "draft k=4", "draft", (-8, -18)),
                                 ("ngram4_fp16kv", "lookup k=4", "ngram", (10, -4)), ("ngram8_fp16kv", "lookup k=8", "ngram", (10, -4))):
         d = e2(cell, "edit_b1", "J_ratio")
         x = e2(cell, "edit_b1", "model_J")
         ax.errorbar([x], [m(d)], yerr=[ci(d)], fmt="o", color=C[lev], markersize=9, mec="#fcfcfb", mew=1.5, ecolor=C[lev], capsize=2, zorder=3)
         err = round((m(d) / x - 1) * 100)
         ax.annotate(f"{lab}  ({'exact' if err == 0 else f'{err:+d}%'})", (x, m(d)), xytext=off, textcoords="offset points", color=INK2,
-                    fontsize=fs(10), ha="right" if lev == "draft" else "left", va="center" if lev == "ngram" else "baseline")
+                    fontsize=fs(10), ha="left" if (lev == "ngram" or cell == "draft2_fp16kv") else "right",
+                    va="center" if (lev == "ngram" or cell == "draft2_fp16kv") else "baseline")
     ax.set_xlim(0.2, 0.7); ax.set_ylim(0.2, 0.7); ax.set_aspect("equal")
     ax.set_xlabel("model: step cost ÷ tokens accepted per step")
     ax.set_ylabel("measured J/token (× no speculation)")
@@ -159,7 +160,7 @@ def flips():
     base = passed("s5d/r1_none_fp16kv/edit_b1")
     rows = [("lookup k=8", "s5d/r1_ngram8_fp16kv/edit_b1", "ngram"), ("lookup k=4", "s5d/r1_ngram4_fp16kv/edit_b1", "ngram"),
             ("draft k=2", "s5d/r1_draft2_fp16kv/edit_b1", "draft"), ("draft k=4", "s5d/r1_draft4_fp16kv/edit_b1", "draft"),
-            ("1545 MHz clock", "s5f/r1_none_clk1545/edit_b1", "clock"), ("FP8 KV", "s5d/r1_none_fp8kv/edit_b1", "fp8"),
+            ("1800 MHz clock", "s5f/r1_none_clk1800/edit_b1", "clock"), ("FP8 KV", "s5d/r1_none_fp8kv/edit_b1", "fp8"),
             ("FP8 KV + lookup k=4", "s5d/r1_ngram4_fp8kv/edit_b1", "fp8")]
     fig, ax = plt.subplots(figsize=(8.6, 3.9))
     ys = list(range(len(rows)))[::-1]

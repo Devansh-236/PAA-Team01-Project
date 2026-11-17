@@ -131,6 +131,8 @@ def plane_longctx(ax=None, T=DARK, compact=False):
     if own:
         theme(T); fig, ax = plt.subplots(figsize=(11.9, 3.95)); fig.subplots_adjust(left=0.08, right=0.98, top=0.97, bottom=0.15)
     map_axes(ax, T, xlim=(0.5, 2.0), ylim=(0.5, 1.3), iso_labels=not compact)
+    if not compact:
+        ax.text(0.03, 0.86, "16k context × batch 16", transform=ax.transAxes, ha="left", va="top", color=T["ink"], fontsize=12, fontweight="bold")
     base(ax, T, None if compact else "plain decoding, same backend")
     for be, sp, lab, col, lw, off in (("TRITON_ATTN", "draft2", "Triton attention", T["draft"], 3.2, (8, -18)),
                                       ("FLASHINFER", "draft2", "FlashInfer", T["draft"], 3.2, (10, -6)),
