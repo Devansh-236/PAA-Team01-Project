@@ -201,7 +201,7 @@ def longctx_stack():
 
 # ------------------------------------------------------------------ long context: kernel
 def longctx_kernel():
-    fig, axes = plt.subplots(1, 2, figsize=(5.87, 1.6), sharey=True); fig.subplots_adjust(left=0.10, right=0.99, top=0.86, bottom=0.2, wspace=0.06)
+    fig, axes = plt.subplots(1, 2, figsize=(5.87, 1.35), sharey=True); fig.subplots_adjust(left=0.10, right=0.99, top=0.84, bottom=0.22, wspace=0.06)
     for ax, ph, t in ((axes[0], "ctx_b16_16k", "16k-token context, 16 requests"), (axes[1], "ctx_b4_32k", "32k-token context, 4 requests (wide spread)")):
         ax.axhspan(1, 3.0, color=RED, alpha=0.06, zorder=0)
         for i, (sp, lab, col) in enumerate((("draft2", "draft model", DRAFT), ("ngram4", "prompt lookup", LOOKUP))):
@@ -224,7 +224,7 @@ def longctx_kernel():
 def kernel_time():
     rows = [("Triton, no speculation", "none_TRITON_ATTN"), ("Triton, draft model", "draft2_TRITON_ATTN"), ("FlashInfer, draft model", "draft2_FLASHINFER")]
     cls = [("attention", "attention", DRAFT, BG), ("gemm", "matrix multiplications", LOOKUP, BG), ("other", "other", QUIET, INK), ("norm", "", GRID, INK)]
-    fig, ax = plt.subplots(figsize=(5.87, 1.55)); fig.subplots_adjust(left=0.23, right=0.98, top=0.78, bottom=0.24)
+    fig, ax = plt.subplots(figsize=(5.87, 1.3)); fig.subplots_adjust(left=0.23, right=0.98, top=0.76, bottom=0.28)
     for r, (lab, key) in enumerate(rows):
         y = len(rows) - 1 - r; left = 0
         bc = S["prof"]["nsys"][key]["by_class_pct"]
@@ -267,6 +267,31 @@ def combine():
     ax.text(3.45, 0.18, "better: lower and to the right", ha="right", fontsize=BASE - 1.5, color=MUTED)
     ax.axhline(1, color=GRID, lw=0.8); ax.axvline(1, color=GRID, lw=0.8)
     save(fig, "combine")
+
+
+# ------------------------------------------------------------------ clock as bars (energy per token, speed printed on each bar)
+def combine_bars():
+    e2 = lambda c: (m(S["e2"][c]["edit_b1"]["J_ratio"]), m(S["e2"][c]["edit_b1"]["speed_ratio"]))
+    e4 = lambda sp, clk: (m(S["e4"][sp][clk]["J_ratio_vs_600"]), m(S["e4"][sp][clk]["speed_vs_600"]))
+    groups = [("Plain decoding", QUIET, [(1.0, 1.0), e4("none", "clk1800"), e4("none", "clk1545")]),
+              ("Prompt lookup, k = 4", LOOKUP, [e2("ngram4_fp16kv"), e4("ngram4", "clk1800"), e4("ngram4", "clk1545")]),
+              ("Draft model, k = 2", DRAFT, [e2("draft2_fp16kv"), e4("draft2", "clk1800"), e4("draft2", "clk1545")])]
+    clocks = ["default\nclock", "1800\nMHz", "1545\nMHz"]
+    alphas = [1.0, 0.62, 0.35]
+    fig, ax = plt.subplots(figsize=(3.45, 2.75)); fig.subplots_adjust(left=0.17, right=0.99, top=0.95, bottom=0.30)
+    for g, (gname, col, vals) in enumerate(groups):
+        for j, (J, spd) in enumerate(vals):
+            x = g * 3.6 + j
+            ax.bar(x, J, width=0.86, color=col, alpha=alphas[j], edgecolor=col, linewidth=0.6)
+            ax.text(x, J + 0.02, f"{J:.2f}×", ha="center", va="bottom", fontsize=BASE - 1, color=INK, fontweight="bold")
+            ax.text(x, -0.03, clocks[j], ha="center", va="top", fontsize=BASE - 2.5, color=INK2)
+            ax.text(x, -0.19, f"{spd:.1f}×", ha="center", va="top", fontsize=BASE - 2, color=INK)
+        ax.text(g * 3.6 + 1, -0.30, gname, ha="center", va="top", fontsize=BASE - 1, color=INK, fontweight="bold")
+    ax.text(-0.65, -0.19, "speed", ha="right", va="top", fontsize=BASE - 2.5, color=INK2)
+    ax.axhline(1, color=INK2, lw=0.8, linestyle=(0, (3, 2)))
+    ax.set_xticks([]); ax.set_xlim(-0.6, 9.8); ax.set_ylim(0, 1.15)
+    ax.set_ylabel("energy per token (× plain decoding)")
+    save(fig, "combine_bars")
 
 
 # ------------------------------------------------------------------ prediction scorecard
@@ -317,4 +342,4 @@ def trace():
 
 if __name__ == "__main__":
     eval1_recap(); model_swap(); energy_per_edit(); energy_per_edit(bounds=True); breakeven(); same_tests()
-    longctx_stack(); longctx_kernel(); kernel_time(); combine(); prediction_strip(); trace()
+    longctx_stack(); longctx_kernel(); kernel_time(); combine(); combine_bars(); prediction_strip(); trace()

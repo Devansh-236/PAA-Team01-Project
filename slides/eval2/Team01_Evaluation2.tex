@@ -246,9 +246,9 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 \fig{energy_per_edit.pdf}
 \vspace{-0.1cm}
 \why{
-\item \textbf{Edits copy their input.} The edited file repeats most of the original, so prompt lookup's guesses are usually right: 3.2 tokens per step ($k = 4$) and 4.4 ($k = 8$), at a step cost of only 1.07.
-\item \textbf{The draft model guesses well too (97\% kept), but its steps cost 1.8--2.6 ordinary steps}, so it saves less (0.60$\times$).
-\item \textbf{FP8 saves nothing}: a 550-token edit's KV cache is 0.3\% of the bytes read. \textbf{With 16 requests} weight reads are shared, so savings shrink but stack: 544 $\rightarrow$ 102 $\rightarrow$ 38.5\,J.
+\item \textbf{An edited file is mostly the original file again.} Prompt lookup guesses by copying from the prompt, so its guesses are usually right: one big-model step gives 3--4 tokens instead of 1.
+\item \textbf{The draft model must compute its guesses.} Running the small model every step costs extra, so it saves less (0.60$\times$).
+\item \textbf{FP8 has nothing to shrink}: for a short edit the KV cache is tiny next to the weights. \textbf{With 16 requests} each token is already cheaper, so savings shrink, but they still add up: 544 $\rightarrow$ 102 $\rightarrow$ 38.5\,J.
 }
 \note{60 s. GPU energy per edit. Plain decoding 544 J; prompt lookup with k = 8: 148 J, 3.7 times less. The reason: an edited file mostly repeats the original, so copying from the prompt guesses right, 4.4 tokens per step at almost no extra cost. The draft model guesses well too, but every step pays for running the small model. FP8 does nothing because a short edit's KV cache is tiny. With 16 requests at once the savings shrink but still stack with batching.}
 \end{frame}
@@ -292,9 +292,9 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 \fig{longctx_kernel.pdf}
 \vspace{-0.05cm}
 \why{
-\item \textbf{Checking guesses sends several tokens per request to attention at once.} Triton's attention kernel handles that case slowly at long context, so speculation costs energy (1.15$\times$ to 2.2$\times$).
-\item \textbf{FlashInfer handles it efficiently}, so the same speculation saves energy (0.72--0.90$\times$).
-\item \textbf{Without speculation both kernels cost the same} (1.00), so Eval 1's penalty came from the kernel, not from speculation.
+\item \textbf{Checking guesses sends several tokens per request to attention at once}; Triton handles that slowly at long context, so speculation costs energy.
+\item \textbf{FlashInfer handles it efficiently}, so the same speculation saves (0.72--0.90$\times$). Without speculation both kernels cost the same (1.00): Eval 1's penalty was the kernel.
+\item \textbf{Prompt lookup costs more than the draft model}: these prompts are plain code, not an edit, so the answer copies little. Lookup keeps only 18--25\% of its guesses (draft: 78--82\%), yet still pays to check 4 guesses per step against the long context.
 }
 \note{60 s. Ask first: at 16k context, does a draft model save energy or cost it? On Triton it costs, 1.15 times; on FlashInfer it saves, 0.75. Without speculation the two kernels cost the same, so the difference is only in how they handle the verification step, which sends several tokens per request to attention. Eval 1's long-context penalty was the kernel.}
 \end{frame}
@@ -304,10 +304,15 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 \fig{kernel_time.pdf}
 \vspace{0.05cm}
 \why{
-\item \textbf{With a draft model on Triton, attention takes 90.5\% of all GPU time}, up from 41\% without speculation: the verification case is the slow path.
-\item \textbf{FlashInfer's attention takes 34.5\%} with the same draft model, less than Triton without speculation.
-\item Otherwise matrix multiplications dominate, and they are memory-bound (76--86\% of peak bandwidth, $\le$ 25\% of compute), as the bytes model assumes.
+\item \textbf{With a draft model on Triton, attention takes 90.5\% of GPU time} (41\% without speculation); FlashInfer's takes 34.5\%.
 }
+\vspace{-0.1cm}
+\begin{block}{What this tells us}\footnotesize\vspace{-0.12cm}
+\begin{itemize}\setlength\itemsep{0.5pt}
+\item \textbf{The penalty sits in one kernel, not in speculation itself.} The fix is choosing the kernel, not dropping speculation; for Eval 3 this becomes a rule: never speculate on Triton at long context.
+\item \textbf{At long context, attention (reading the KV cache) is a big share of the work} even on FlashInfer, so shrinking the KV cache should pay off: the next slide.
+\end{itemize}\vspace{-0.05cm}
+\end{block}
 \note{45 s. Nsight Systems at 32k context with four requests. Without speculation, attention is 41 percent of GPU time on Triton. Add the draft model and it takes 90.5 percent. FlashInfer with the same draft model spends 34.5 percent. And the matrix multiplications read memory near peak bandwidth while using little compute, which is exactly what the bytes model assumes.}
 \end{frame}
 
@@ -328,7 +333,7 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 \begin{frame}[label=res-clock]{Locking the clock, alone and with speculation}
 \begin{columns}[T]
 \begin{column}{0.58\textwidth}
-\includegraphics[scale=1]{combine.pdf}
+\includegraphics[scale=1]{combine_bars.pdf}
 \end{column}
 \begin{column}{0.40\textwidth}
 \why{
@@ -379,7 +384,6 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 \textbf{\color{bad}Open}\\[-0.05cm]{\scriptsize\color{muted}not measured yet}
 \footnotesize
 \begin{itemize}\setlength\itemsep{2pt}
-\item CPU energy (prompt lookup's guessing runs on the CPU)
 \item Diff-style edits instead of whole-file rewrites
 \item FP8 effect on tests at long context; a second model size or GPU
 \item Predicting acceptance before running
@@ -433,26 +437,14 @@ Long context & FlashInfer + draft (+ FP8) + clock: 0.50--0.64$\times$ & \color{b
 \end{tikzpicture}
 \vspace{0.15cm}
 
-\begin{columns}[T]
-\begin{column}{0.49\textwidth}\footnotesize
-\textbf{Evaluation (the Eval 3 ``baseline vs proposed'')}
-\begin{itemize}\setlength\itemsep{0pt}
-\item Mixed traffic: code edits, chat, long-context edits.
-\item Compare: stock vLLM, best single fixed setting, our policy, and a per-type oracle; same total load; 3+ repeats.
-\item Report energy per request, latency, and tests passed.
-\end{itemize}
-\end{column}
-\begin{column}{0.49\textwidth}\footnotesize
-\textbf{Experiments that close today's gaps}
-\begin{itemize}\setlength\itemsep{0pt}
-\item Prompt lookup $k = 8$ + clock (estimated 0.24$\times$)
-\item CPU energy (RAPL) for prompt lookup
-\item Diff-style edits; FP8 with 16-bit boundary layers on tests
-\item Live demo: energy meter, stock vs policy on 10 edits
-\end{itemize}
-\end{column}
-\end{columns}
-\note{50 s. The policy predicts the energy of each combination from our models, chooses the cheapest that meets latency and quality rules, runs it, and corrects itself from measured acceptance. We will compare it with stock vLLM, the best fixed setting and an oracle on mixed traffic at the same load, and close the open questions from Eval 2.}
+\begin{block}{Evaluation: baseline vs proposed}\footnotesize\vspace{-0.1cm}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Traffic}: a mix of code edits, chat and long-context edits.
+\item \textbf{Compared}: stock vLLM, the best single fixed setting, our policy, and a per-type oracle (the best possible choice per request type), at the same total load, 3+ repeats.
+\item \textbf{Reported}: energy per request, latency, and tests passed.
+\end{itemize}\vspace{-0.05cm}
+\end{block}
+\note{50 s. The policy predicts the energy of each combination from our models, chooses the cheapest that meets latency and quality rules, runs it, and corrects itself from measured acceptance. We will compare it with stock vLLM, the best fixed setting and an oracle on mixed traffic at the same load.}
 \end{frame}
 
 % =====================================================================================================  19. SUMMARY
@@ -751,6 +743,7 @@ Decode memory-bound, prefill compute-bound & Fernandez et al.\ 2025 (arXiv:2504.
 Draft speculation saves 34--41\%; less at batch 16 & Same paper & up to 29\% saving at small batch; +26\% energy at batch 128 & Consistent direction; our acceptance is higher\\
 Speed-up is not energy saving & Dutta et al., EACL Findings 2026 (arXiv:2602.09113) & saving tracks speed-up ``more or less linearly'', slope per model; best 2.5$\times$ on HumanEval & Consistent; we add the cause and a test check\\
 }
+\vspace{0.1cm}{\scriptsize\color{ink2}POLCA, Splitwise and Dutta et al.\ were re-checked against the full PDF text (2026-11-17); the other rows rest on our reading of the papers. EAGLE/Medusa acceptance and ML.ENERGY per-token numbers were not verified and are not used.}
 \end{frame}
 \begin{frame}{A17 \quad Comparison with published work (2 of 3)}
 \littable{
@@ -765,10 +758,13 @@ Default FP8 KV: $\times$1.24 perplexity at 32k, $-$7 edits & KVTuner, Li et al.\
 \littable{
 4 boundary layers carry FP8's error & Same paper & sensitivity concentrated in a few layers (mid-stack for Llama-3.1-8B) & Agrees on concentration, not on which layers\\
 FP8 energy follows bytes moved & KIVI, Liu et al., ICML 2024 (arXiv:2402.02750) & 2-bit KV: 2.6$\times$ less memory, 2.35--3.47$\times$ throughput & Not comparable: memory, not energy\\
-A cap doesn't cut decode energy here & Samsi et al.\ 2023, From Words to Watts (arXiv:2310.03003) & A100, batch 64: 250 $\rightarrow$ 175\,W cap saves 23\% energy & Apparent contradiction: their cap binds, ours doesn't\\
+A cap doesn't cut decode energy here & Samsi et al.\ 2023, From Words to Watts (arXiv:2310.03003) & A100, batch 64: 250 $\rightarrow$ 175\,W cap saves 23\% energy & Apparent contradiction: their cap binds, ours doesn't (see below)\\
 Eval 3 policy idea & TurboSpec (arXiv:2406.14066); DynamoLLM, HPCA 2025 (arXiv:2408.00741) & speculation length for goodput; instances and frequency for energy & Prior art to position against\\
 }
-\vspace{0.15cm}{\scriptsize\color{ink2}POLCA, Splitwise and Dutta et al.\ were re-checked against the full PDF text on 2026-11-17; the other rows rest on our reading of abstracts and papers. EAGLE/Medusa acceptance and ML.ENERGY per-token numbers were not verified and are not used.}
+\vspace{0.1cm}
+\begin{block}{Why the power-cap result seems to contradict Samsi et al.}\scriptsize
+A cap saves energy only if the GPU would otherwise draw \emph{more} than the cap: it is then forced to a lower clock and voltage. Samsi et al.\ ran a 65B model at batch 64, near the A100's power limit, so their 175\,W cap binds. Our 3B model decoding one request draws about 285\,W of 600\,W, and the lowest settable cap is 300\,W, so our cap never acts. Forcing a lower clock directly gives their kind of saving (0.84--0.86$\times$): same physics, different operating point.
+\end{block}
 \end{frame}
 
 % ---------------- A19 threats
