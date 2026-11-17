@@ -1,0 +1,28 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "attention_backend": "FLASHINFER",
+ "max_model_len": 32768,
+ "gpu_mem": 0.92,
+ "prefix_caching": true,
+ "long_ids_path": "/content/out/workload/code_long_ids.json",
+ "warmup": true,
+ "engine": {
+  "speculative_config": {
+   "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+   "num_speculative_tokens": 2
+  }
+ },
+ "phases": [
+  {
+   "name": "ctx_b4_32k",
+   "kind": "ctx",
+   "batch": 4,
+   "ctx": 32000,
+   "decode_len": 256,
+   "secs": 8,
+   "seed": 8600
+  }
+ ],
+ "nvtx": true,
+ "gap_s": 2
+}

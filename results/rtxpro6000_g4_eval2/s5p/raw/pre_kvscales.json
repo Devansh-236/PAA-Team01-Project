@@ -1,0 +1,21 @@
+{
+ "ok": false,
+ "phases": [],
+ "events": {
+  "load_start": 1794870756.607192
+ },
+ "pid": 5012,
+ "vllm_version": "0.32.0",
+ "error": "TypeError: EngineArgs.__init__() got an unexpected keyword argument 'calculate_kv_scales'",
+ "traceback": "Traceback (most recent call last):\n  File \"/content/paa/probe.py\", line 87, in main\n    llm = LLM(**k2)\n          ^^^^^^^^^\n  File \"/content/env/lib/python3.12/site-packages/vllm/entrypoints/llm.py\", line 296, in __init__\n    engine_args = EngineArgs(\n                  ^^^^^^^^^^^\nTypeError: EngineArgs.__init__() got an unexpected keyword argument 'calculate_kv_scales'\n",
+ "rc": 0,
+ "wall_s": 5,
+ "name": "pre_kvscales",
+ "cfg_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "applied": {
+  "setting": null
+ },
+ "restored": null,
+ "other_gpu_pids": [],
+ "error_lines": []
+}

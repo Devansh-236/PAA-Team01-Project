@@ -1,0 +1,53 @@
+{
+ "budget_W": 100000,
+ "nameplate": {
+  "gpus": 166.66666666666666,
+  "tok": 31633.333333333332
+ },
+ "rows": [
+  {
+   "config": "Stock FP16 (600 W)",
+   "p99_W": 298.068,
+   "steady_W": 282.115,
+   "tok_s_per_gpu": 189.8,
+   "gpus_per_100kW": 335.4939141403975,
+   "tok_s_per_100kW": 63676.74490384745,
+   "n": 2,
+   "gpus_vs_nameplate": 2.0129634848423854,
+   "tok_vs_nameplate": 2.0129634848423854
+  },
+  {
+   "config": "Clock 1545 MHz",
+   "p99_W": 199.47,
+   "steady_W": 193.905,
+   "tok_s_per_gpu": 155.95,
+   "gpus_per_100kW": 501.3285205795358,
+   "tok_s_per_100kW": 78182.1827843786,
+   "n": 2,
+   "gpus_vs_nameplate": 3.007971123477215,
+   "tok_vs_nameplate": 2.471512627535678
+  },
+  {
+   "config": "Draft + FP8",
+   "p99_W": 250.222,
+   "steady_W": 217.34,
+   "tok_s_per_gpu": 185.85,
+   "gpus_per_100kW": 399.64511513775767,
+   "tok_s_per_100kW": 74274.04464835225,
+   "n": 2,
+   "gpus_vs_nameplate": 2.3978706908265464,
+   "tok_vs_nameplate": 2.347967691728733
+  },
+  {
+   "config": "Draft + FP8 + 1545 MHz",
+   "p99_W": 171.1735,
+   "steady_W": 159.20499999999998,
+   "tok_s_per_gpu": 183.55,
+   "gpus_per_100kW": 584.2025780859772,
+   "tok_s_per_100kW": 107230.38320768111,
+   "n": 2,
+   "gpus_vs_nameplate": 3.505215468515863,
+   "tok_vs_nameplate": 3.38979082848307
+  }
+ ]
+}

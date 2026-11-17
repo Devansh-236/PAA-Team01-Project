@@ -1,0 +1,82 @@
+{
+ "ok": true,
+ "phases": [
+  {
+   "name": "decode_b1",
+   "kind": "decode",
+   "batch": 1,
+   "decode_len": 3,
+   "output_tokens": 3,
+   "calls": 1,
+   "call_s_mean": 471.3568,
+   "call_s_p50": 471.3568,
+   "call_s_p90": 471.3568,
+   "tpot_ms": 157118.938,
+   "t_start": 1794885717.1100976,
+   "t_end": 1794886188.4670029,
+   "dur": 471.357,
+   "metrics_delta": {
+    "vllm:prefix_cache_queries": 0,
+    "vllm:prefix_cache_hits": 0,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   },
+   "steady_W": 170.95,
+   "peak_W": 278.0,
+   "power_source": "instant",
+   "n_samples": 19186,
+   "energy_J": 78774.137,
+   "avg_W_energy": 167.12,
+   "J_per_token": 26258.045667,
+   "sm_MHz": 2287.0,
+   "mem_MHz": 12481.0,
+   "temp_C": 40.6,
+   "util_gpu": 26.0,
+   "mem_used_MB": 30818.5,
+   "enforced_limit_W": 600.0,
+   "throttle": {},
+   "tok_per_s": 0.0
+  }
+ ],
+ "events": {
+  "load_start": 1794885705.4362981,
+  "load_end": 1794885715.2071092,
+  "warm_end": 1794885717.1085513
+ },
+ "pid": 85821,
+ "vllm_version": "0.32.0",
+ "backend_pin_method": "kwarg",
+ "backend_pin_errors": [],
+ "engine_kwargs": {
+  "dtype": "float16",
+  "seed": 0,
+  "gpu_memory_utilization": 0.15,
+  "max_model_len": 4096,
+  "enable_prefix_caching": false,
+  "disable_log_stats": false,
+  "enforce_eager": true
+ },
+ "load_s": 9.8,
+ "kv_cache_dtype_effective": "auto",
+ "num_gpu_blocks": 11501,
+ "block_size": 16,
+ "smoke_text": " Paris\nYou are given a question and an answer. Your task is to determine if the answer is correct for the question",
+ "rc": 0,
+ "wall_s": 492,
+ "name": "ncu_decode_b1_none",
+ "cfg_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "applied": {
+  "setting": null
+ },
+ "restored": null,
+ "other_gpu_pids": [],
+ "attention_backend": "TRITON_ATTN",
+ "kv_cache_tokens": 184016,
+ "kernels_captured": true,
+ "clock_after_ncu": {
+  "max_sm_MHz_under_load": 2370,
+  "ok": true
+ }
+}

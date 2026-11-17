@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+# Dry-run stand-in for Nsight Compute: logs its argv, runs the wrapped command, writes a report / raw CSV.
+import json, os, subprocess, sys
+a = sys.argv[1:]
+with open(os.environ.get("FAKE_TOOL_LOG", "/tmp/fake_tool_log"), "a") as f:
+    f.write(json.dumps({"tool": "ncu", "argv": a, "mp": os.environ.get("VLLM_ENABLE_V1_MULTIPROCESSING")}) + "\n")
+if "--import" in a:
+    rng = os.environ.get("FAKE_NCU_RANGE", "decode_b1")
+    print('"ID","Kernel Name","thread Domain:Push/Pop_Range:PL_Type:PL_Value:CLR_Type:Color:Msg_Type:Msg","gpu__time_duration.sum","dram__throughput.avg.pct_of_peak_sustained_elapsed","sm__throughput.avg.pct_of_peak_sustained_elapsed"')
+    print('"","","","ns","%","%"')
+    print(f'"0","nvjet_gemm_kernel","<default domain>:{rng}:none","1000","80","15"')
+    print(f'"1","unified_attention_kernel","<default domain>:{rng}:none","200","60","10"')
+    sys.exit(0)
+if os.environ.get("FAKE_NCU_MODE") == "noprof":
+    print("==WARNING== No kernels were profiled.")
+else:
+    print('==PROF== Profiling "fake_kernel" - 0: 0%....50%....100% - 9 passes')
+i = next(i for i, x in enumerate(a) if os.path.basename(x).startswith("python"))
+rc = 0 if a[i + 1:i + 2] == ["-c"] else subprocess.call(a[i:])   # preflight torch one-liners: no torch on the dry-run host
+if "-o" in a:
+    open(a[a.index("-o") + 1] + ".ncu-rep", "w").write("fake")
+sys.exit(rc)

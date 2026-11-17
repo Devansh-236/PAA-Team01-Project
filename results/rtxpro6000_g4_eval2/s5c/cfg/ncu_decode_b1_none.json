@@ -1,0 +1,24 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "attention_backend": "TRITON_ATTN",
+ "max_model_len": 4096,
+ "gpu_mem": 0.15,
+ "prefix_caching": false,
+ "long_ids_path": "/content/out/workload/code_long_ids.json",
+ "warmup": true,
+ "engine": {
+  "enforce_eager": true
+ },
+ "phases": [
+  {
+   "name": "decode_b1",
+   "kind": "decode",
+   "batch": 1,
+   "decode_len": 3,
+   "secs": 0,
+   "max_calls": 1
+  }
+ ],
+ "nvtx": true,
+ "gap_s": 1
+}

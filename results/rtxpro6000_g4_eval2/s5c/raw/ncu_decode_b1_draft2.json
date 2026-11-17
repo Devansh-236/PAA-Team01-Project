@@ -1,0 +1,93 @@
+{
+ "ok": true,
+ "phases": [
+  {
+   "name": "decode_b1",
+   "kind": "decode",
+   "batch": 1,
+   "decode_len": 3,
+   "output_tokens": 3,
+   "calls": 1,
+   "call_s_mean": 475.3597,
+   "call_s_p50": 475.3597,
+   "call_s_p90": 475.3597,
+   "tpot_ms": 158453.245,
+   "t_start": 1794886723.5730045,
+   "t_end": 1794887198.9328296,
+   "dur": 475.36,
+   "metrics_delta": {
+    "vllm:spec_decode_num_drafts": 1,
+    "vllm:spec_decode_num_draft_tokens": 2,
+    "vllm:spec_decode_num_accepted_tokens": 2,
+    "vllm:spec_decode_num_accepted_tokens_per_pos": [
+     1,
+     1
+    ],
+    "vllm:prefix_cache_queries": 0,
+    "vllm:prefix_cache_hits": 0,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   },
+   "steady_W": 170.01,
+   "peak_W": 578.38,
+   "power_source": "instant",
+   "n_samples": 19196,
+   "energy_J": 79317.986,
+   "avg_W_energy": 166.86,
+   "J_per_token": 26439.328667,
+   "sm_MHz": 2287.0,
+   "mem_MHz": 12481.0,
+   "temp_C": 40.8,
+   "util_gpu": 25.7,
+   "mem_used_MB": 30806.2,
+   "enforced_limit_W": 600.0,
+   "throttle": {},
+   "tok_per_s": 0.0
+  }
+ ],
+ "events": {
+  "load_start": 1794886707.3512993,
+  "load_end": 1794886720.7299292,
+  "warm_end": 1794886723.571408
+ },
+ "pid": 112373,
+ "vllm_version": "0.32.0",
+ "backend_pin_method": "kwarg",
+ "backend_pin_errors": [],
+ "engine_kwargs": {
+  "dtype": "float16",
+  "seed": 0,
+  "gpu_memory_utilization": 0.15,
+  "max_model_len": 4096,
+  "enable_prefix_caching": false,
+  "disable_log_stats": false,
+  "speculative_config": {
+   "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+   "num_speculative_tokens": 2
+  },
+  "enforce_eager": true
+ },
+ "load_s": 13.4,
+ "kv_cache_dtype_effective": "auto",
+ "num_gpu_blocks": 7412,
+ "block_size": 16,
+ "smoke_text": " Paris\nYou are given a question and an answer. Your task is to determine if the answer is correct for the question",
+ "rc": 0,
+ "wall_s": 500,
+ "name": "ncu_decode_b1_draft2",
+ "cfg_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "applied": {
+  "setting": null
+ },
+ "restored": null,
+ "other_gpu_pids": [],
+ "attention_backend": "TRITON_ATTN",
+ "kv_cache_tokens": 118592,
+ "kernels_captured": true,
+ "clock_after_ncu": {
+  "max_sm_MHz_under_load": 2227,
+  "ok": true
+ }
+}

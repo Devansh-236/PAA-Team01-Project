@@ -1,0 +1,39 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+40.5,3502277955,36864,95005.4,90784.0,89184,1185348,66956.6,kernel_unified_attention
+25.7,2222710821,36720,60531.3,60480.0,60096,63744,226.4,nvjet_sm120_hsh_mma_128x8x64_5_32x8x64_tmaAB_alignCD4_bz_TNNN
+14.3,1240213870,36720,33774.9,33792.0,32608,36320,263.0,nvjet_sm120_hsh_mma_256x8x64_2_64x8x64_tmaAB_alignCD4_splitK_TNNN
+4.9,419952270,1024,410109.6,410017.0,409409,419233,604.7,nvjet_sm120_hsh_mma_64x16x128_4_16x8x128_tmaAB_alignCD4_bz_TNNN
+3.7,321340335,36720,8751.1,8768.0,8320,10528,211.7,void cutlass::Kernel2<cutlass_80_wmma_tensorop_s161616gemm_f16_32x32_128x1_tn_align8>(T1::Params)
+3.2,277176819,36720,7548.4,7520.0,7008,8512,226.5,nvjet_sm120_hsh_mma_128x8x64_5_32x8x64_tmaAB_alignCD4_splitK_TNNN
+1.6,139856908,36720,3808.7,3904.0,3392,4736,225.3,reduce_segments
+1.2,102879832,73728,1395.4,1536.0,1184,2208,184.4,"void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, float, __half, float, __half, (bool)0, float, __half, __half, (bool)1, (bool)0, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)"
+1.1,93512379,36864,2536.7,2528.0,2016,2944,71.8,triton_red_fused_fused_add_rms_norm_2
+1.0,83520230,36864,2265.6,2240.0,1760,2720,65.7,triton_red_fused_fused_add_rms_norm_0
+0.6,52639877,36720,1433.5,1408.0,1376,2048,69.2,"void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, float, __half, float, __half, (bool)0, __half, __half, __half, (bool)1, (bool)1, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)"
+0.5,46436436,36864,1259.7,1248.0,1024,1952,43.8,reshape_and_cache_kernel_flash
+0.5,45220076,35840,1261.7,1248.0,1216,1504,19.2,triton_poi_fused_3
+0.4,35269724,36864,956.8,960.0,896,1536,36.0,triton_poi_fused_mul_silu_slice_1
+0.2,19175259,1024,18725.8,18752.0,14176,19680,372.2,_gumbel_sample_kernel
+0.1,8864091,144,61556.2,61440.0,60897,63520,494.4,void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x64_32x6_tn_align8>(T1::Params)
+0.1,5233509,144,36343.8,36416.0,34784,37376,419.2,nvjet_sm120_hsh_mma_128x80x64_3_32x40x64_tmaAB_alignCD4_splitK_TNNN
+0.0,3878218,1024,3787.3,3776.0,3168,4128,98.1,_gather_block_tables_kernel
+0.0,3440073,1024,3359.4,3328.0,3232,3808,72.1,"void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, (int)4, (int)4>>(T3)"
+0.0,3278473,1024,3201.6,3200.0,2752,3680,84.8,triton_red_fused__to_copy_embedding_rms_norm_0
+0.0,2949770,1024,2880.6,2752.0,2656,3552,236.0,_post_update_kernel
+0.0,2738736,1024,2674.5,2656.0,2592,2848,27.6,_compute_slot_mappings_kernel
+0.0,2458115,1024,2400.5,2368.0,2080,2752,75.4,_combine_sampled_and_draft_tokens_kernel
+0.0,2305099,1024,2251.1,2240.0,2112,2528,59.5,"void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)"
+0.0,2287303,1024,2233.7,2208.0,2144,5056,100.7,_get_num_sampled_and_rejected_kernel
+0.0,2210853,1024,2159.0,2176.0,2016,2464,79.5,"void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)4>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)"
+0.0,1712132,2048,836.0,832.0,800,896,19.9,"void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>>(int, T2, T3)"
+0.0,1653226,1024,1614.5,1600.0,1504,1888,51.2,"void at::native::vectorized_gather_kernel<(int)16, long>(char *, char *, T2 *, int, long, long, long, long, bool)"
+0.0,1555205,1024,1518.8,1536.0,1344,1952,67.3,triton_poi_fused_1
+0.0,1515271,1024,1479.8,1472.0,1408,1760,44.7,"void at::native::_scatter_gather_elementwise_kernel<(int)128, (int)8, void at::native::_cuda_scatter_gather_internal_kernel<(bool)0, at::native::OpaqueType<(int)8>, long>::operator ()<at::native::TensorAssign>(at::TensorIterator &, long, long, long, const T1 &)::[lambda(int) (instance 1)]>(int, T3)"
+0.0,1329926,144,9235.6,9248.0,8928,11040,216.6,void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_tn_align8>(T1::Params)
+0.0,1245922,1024,1216.7,1216.0,1184,1312,21.4,_prepare_pos_seq_lens_kernel
+0.0,1226144,144,8514.9,8656.0,7520,9376,473.2,nvjet_sm120_hsh_mma_96x64x64_4_96x16x64_tmaAB_alignCD4_splitK_TNNN
+0.0,871619,1024,851.2,864.0,832,992,20.0,"void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<bool>, std::array<char *, (unsigned long)1>>(int, T2, T3)"
+0.0,813473,1024,794.4,800.0,736,832,19.1,"void <unnamed>::elementwise_kernel_with_index<int, at::native::arange_cuda_out(const c10::Scalar &, const c10::Scalar &, const c10::Scalar &, at::Tensor &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(long) (instance 1)]>(T1, T2, function_traits<T2>::result_type *)"
+0.0,399586,80,4994.8,3088.0,3008,39489,7780.7,_apply_write_kernel
+0.0,291296,144,2022.9,2016.0,1952,2240,55.4,"void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, __half, __half, float, __half, (bool)0, __half, __half, __half, (bool)1, (bool)1, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)"
+0.0,13120,4,3280.0,3280.0,3264,3296,18.5,_prepare_prefill_inputs_kernel

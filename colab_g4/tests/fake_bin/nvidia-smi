@@ -1,0 +1,13 @@
+#!/bin/bash
+# Dry-run stand-in for nvidia-smi: remembers a locked SM clock in $FAKE_GPU_STATE/clk (read by the fake pynvml).
+S=${FAKE_GPU_STATE:-/tmp/fake_gpu_state}; mkdir -p "$S"
+args="$*"
+case "$args" in
+  *-lgc*) c=$(echo "$args" | sed -E 's/.*-lgc ([0-9]+).*/\1/'); echo "$c" > "$S/clk"; echo "GPU clocks set to \"(gpuClkMin $c, gpuClkMax $c)\""; exit 0 ;;
+  *-rgc*) rm -f "$S/clk"; echo "All done."; exit 0 ;;
+  *-pl*) echo "Power limit set."; exit 0 ;;
+  *query-supported-clocks*) printf "2430 MHz\n2100 MHz\n1800 MHz\n1545 MHz\n1297 MHz\n"; exit 0 ;;
+  *enforced.power.limit*) echo "600.00 W, $(cat "$S/clk" 2>/dev/null || echo 2400) MHz"; exit 0 ;;
+  *clocks.sm*) echo "$(cat "$S/clk" 2>/dev/null || echo 2400) MHz, 2430 MHz"; exit 0 ;;
+  *) echo "fake nvidia-smi: $args"; exit 0 ;;
+esac

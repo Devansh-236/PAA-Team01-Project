@@ -1,0 +1,122 @@
+{
+ "ncu_prefill": {
+  "L40S": {
+   "prefill_1k": {
+    "other": {
+     "time_share": 0.072,
+     "dram_pct": 87.333,
+     "sm_pct": 24.257,
+     "kernels": 36
+    },
+    "norm": {
+     "time_share": 0.019,
+     "dram_pct": 84.879,
+     "sm_pct": 20.5,
+     "kernels": 22
+    },
+    "gemm": {
+     "time_share": 0.855,
+     "dram_pct": 17.045,
+     "sm_pct": 89.16,
+     "kernels": 43
+    },
+    "attention": {
+     "time_share": 0.054,
+     "dram_pct": 12.321,
+     "sm_pct": 47.099,
+     "kernels": 22
+    }
+   }
+  },
+  "RTX PRO 5000": {
+   "prefill_1k": {
+    "other": {
+     "time_share": 0.064,
+     "dram_pct": 84.806,
+     "sm_pct": 23.189,
+     "kernels": 37
+    },
+    "norm": {
+     "time_share": 0.019,
+     "dram_pct": 84.152,
+     "sm_pct": 22.798,
+     "kernels": 23
+    },
+    "gemm": {
+     "time_share": 0.865,
+     "dram_pct": 12.106,
+     "sm_pct": 89.068,
+     "kernels": 45
+    },
+    "attention": {
+     "time_share": 0.052,
+     "dram_pct": 12.087,
+     "sm_pct": 44.724,
+     "kernels": 24
+    }
+   }
+  }
+ },
+ "floor_split": {
+  "cap600": {
+   "W": 280.51,
+   "ms": 5.245,
+   "J": 1.468,
+   "floor": 0.46,
+   "idle_W": 87.697,
+   "dynamic": 1.008
+  },
+  "clk2100": {
+   "W": 258.007,
+   "ms": 5.368,
+   "J": 1.381,
+   "floor": 0.423,
+   "idle_W": 78.82,
+   "dynamic": 0.958
+  },
+  "clk1800": {
+   "W": 223.04,
+   "ms": 5.616,
+   "J": 1.251,
+   "floor": 0.376,
+   "idle_W": 66.96,
+   "dynamic": 0.875
+  },
+  "clk1545": {
+   "W": 193.633,
+   "ms": 6.39,
+   "J": 1.235,
+   "floor": 0.384,
+   "idle_W": 60.147,
+   "dynamic": 0.851
+  },
+  "clk1297": {
+   "W": 168.303,
+   "ms": 7.534,
+   "J": 1.264,
+   "floor": 0.414,
+   "idle_W": 54.947,
+   "dynamic": 0.85
+  }
+ },
+ "gpu_busy": {
+  "draft_fp16kv|ctx_b4_32k": 100.0,
+  "draft_fp16kv|serve_b1": 67.8,
+  "draft_fp16kv|serve_b16": 73.6,
+  "draft_fp8kv|ctx_b4_32k": 99.8,
+  "draft_fp8kv|serve_b1": 69.9,
+  "draft_fp8kv|serve_b16": 76.4,
+  "ngram_fp16kv|ctx_b4_32k": 98.9,
+  "ngram_fp16kv|serve_b1": 90.8,
+  "ngram_fp16kv|serve_b16": 89.5,
+  "ngram_fp8kv|ctx_b4_32k": 98.6,
+  "ngram_fp8kv|serve_b1": 90.6,
+  "ngram_fp8kv|serve_b16": 89.3,
+  "none_fp16kv|ctx_b4_32k": 99.0,
+  "none_fp16kv|serve_b1": 99.8,
+  "none_fp16kv|serve_b16": 99.8,
+  "none_fp8kv|ctx_b4_32k": 98.7,
+  "none_fp8kv|serve_b1": 99.8,
+  "none_fp8kv|serve_b16": 99.8
+ }
+}

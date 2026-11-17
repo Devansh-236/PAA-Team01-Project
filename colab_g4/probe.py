@@ -131,6 +131,11 @@ def main():
                 m["error"] = repr(e)[:300]
             return m
 
+        if cfg.get("calib_first"):
+            # calculate_kv_scales derives the FP8 scales from the first forward pass: make it real code, not a 12-token smoke prompt
+            first = get_long()[: int(cfg["calib_first"])]
+            llm.generate([TokensPrompt(prompt_token_ids=first)], SamplingParams(temperature=0.0, max_tokens=1), use_tqdm=False)
+            res["calib_first_tokens"] = len(first)
         o = llm.generate(["Q: What is the capital of France?\nA:"], SamplingParams(temperature=0.0, max_tokens=24), use_tqdm=False)
         res["smoke_text"] = o[0].outputs[0].text
         if cfg.get("warmup", True):
@@ -148,10 +153,32 @@ def main():
                 if time.time() >= t_end or (ph.get("max_calls") and len(lat) >= ph["max_calls"]):
                     return lat, n
 
+        nvtx = None
+        if cfg.get("nvtx"):   # named ranges let Nsight Compute filter kernels by phase (--nvtx-include <name>/)
+            try:
+                import torch
+                nvtx = torch.cuda.nvtx
+            except ImportError:
+                nvtx = None
+
         for ph in cfg["phases"]:
             kind, name = ph["kind"], ph["name"]
             info = {"name": name, "kind": kind}
             pool = None
+            eprompts = None
+            if kind == "edit":   # code-edit requests: [{"id", "prompt"}], natural-length greedy answers
+                with open(ph["prompts_path"]) as f:
+                    eprompts = json.load(f)[: ph["n"]]
+                if ph.get("fill_first"):
+                    # shared repository context: prefill it once (own phase) so the timed window reuses it from the prefix cache
+                    m0, ts = metrics(), time.time()
+                    o = llm.generate([eprompts[0]["prompt"]], SamplingParams(temperature=0.0, max_tokens=1), use_tqdm=False)
+                    te = time.time()
+                    res["phases"].append({"name": name + "_fill", "kind": "prefill_long", "batch": 1,
+                                          "prompt_tokens": len(o[0].prompt_token_ids), "t_start": ts, "t_end": te,
+                                          "dur": round(te - ts, 3), "metrics_delta": _diff(m0, metrics())})
+                    save()
+                    time.sleep(cfg.get("gap_s", 0) * SCALE)
             if kind == "prefill":   # build prompts before the timed window
                 pool = [[rand_prompt(ph["prompt_len"]) for _ in range(ph["batch"])] for _ in range(4)]
             if kind in ("ctx", "capacity"):
@@ -168,6 +195,8 @@ def main():
                                       "dur": round(te - ts, 3), "metrics_delta": _diff(m0, metrics())})
                 save()
                 time.sleep(cfg.get("gap_s", 0) * SCALE)
+            if nvtx:   # opened after the fill, so profilers filtering on this range see only the timed window
+                nvtx.range_push(name)
             m0 = metrics()
             ts = time.time()
             if kind == "idle":
@@ -261,7 +290,24 @@ def main():
                 info.update(batch=B, requests=len(sprompts), output_tokens=n, input_tokens=n_in, **_lat_stats(lat))
                 if texts:
                     info["outputs"] = texts[: ph["keep_outputs"]]
+            elif kind == "edit":
+                sp = SamplingParams(temperature=0.0, max_tokens=ph["max_tokens"])
+                B, lat, n, n_in, outs_by_id = ph["batch"], [], 0, 0, {}
+                for j in range(0, len(eprompts), B):
+                    chunk = eprompts[j:j + B]
+                    t = time.time()
+                    outs = llm.generate([e["prompt"] for e in chunk], sp, use_tqdm=False)
+                    lat.append(time.time() - t)
+                    n += sum(len(o.outputs[0].token_ids) for o in outs)
+                    n_in += sum(len(o.prompt_token_ids) for o in outs)
+                    if ph.get("keep_outputs"):
+                        outs_by_id.update({str(e["id"]): o.outputs[0].text for e, o in zip(chunk, outs)})
+                info.update(batch=B, requests=len(eprompts), output_tokens=n, input_tokens=n_in, **_lat_stats(lat))
+                if outs_by_id:
+                    info["outputs"] = outs_by_id
             te = time.time()
+            if nvtx:
+                nvtx.range_pop()
             info.update(t_start=ts, t_end=te, dur=round(te - ts, 3), metrics_delta=_diff(m0, metrics()))
             res["phases"].append(info)
             save()

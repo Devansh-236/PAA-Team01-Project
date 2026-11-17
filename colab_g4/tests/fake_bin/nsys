@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+# Dry-run stand-in for Nsight Systems: `profile` logs argv + env and runs the command; `stats` writes a kernel-summary CSV.
+import json, os, subprocess, sys
+a = sys.argv[1:]
+with open(os.environ.get("FAKE_TOOL_LOG", "/tmp/fake_tool_log"), "a") as f:
+    f.write(json.dumps({"tool": "nsys", "argv": a, "mp": os.environ.get("VLLM_ENABLE_V1_MULTIPROCESSING")}) + "\n")
+if a[0] == "profile":
+    i = next(i for i, x in enumerate(a) if os.path.basename(x).startswith("python"))
+    rc = 0 if a[i + 1:i + 2] == ["-c"] else subprocess.call(a[i:])   # preflight torch one-liners: no torch on the dry-run host
+    open(a[a.index("-o") + 1] + ".nsys-rep", "w").write("fake")
+    sys.exit(rc)
+if a[0] == "stats":
+    # real nsys appends "_nvtx=<range>" to the report name when --filter-nvtx is given
+    nv = "_nvtx=" + a[a.index("--filter-nvtx") + 1].rstrip("/") if "--filter-nvtx" in a else ""
+    out = a[a.index("--output") + 1] + "_cuda_gpu_kern_sum" + nv + ".csv"
+    with open(out, "w") as f:
+        if os.environ.get("FAKE_NSYS_EMPTY") != "1":
+            f.write("Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name\n")
+            f.write("70.0,700,10,70,70,70,70,0,unified_attention_kernel\n30.0,300,10,30,30,30,30,0,nvjet_gemm_kernel\n")
+    print("stats written", out)
+    sys.exit(0)

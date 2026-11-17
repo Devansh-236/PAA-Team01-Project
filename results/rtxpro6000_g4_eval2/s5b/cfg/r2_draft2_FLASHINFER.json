@@ -1,0 +1,49 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "attention_backend": "FLASHINFER",
+ "max_model_len": 32768,
+ "gpu_mem": 0.92,
+ "prefix_caching": true,
+ "long_ids_path": "/content/out/workload/code_long_ids.json",
+ "warmup": true,
+ "engine": {
+  "speculative_config": {
+   "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+   "num_speculative_tokens": 2
+  }
+ },
+ "phases": [
+  {
+   "name": "thermal_warmup",
+   "kind": "decode",
+   "batch": 16,
+   "decode_len": 256,
+   "secs": 45
+  },
+  {
+   "name": "idle_loaded",
+   "kind": "idle",
+   "secs": 10
+  },
+  {
+   "name": "ctx_b4_32k",
+   "kind": "ctx",
+   "batch": 4,
+   "ctx": 32000,
+   "decode_len": 256,
+   "secs": 15,
+   "seed": 8302
+  },
+  {
+   "name": "ctx_b16_16k",
+   "kind": "ctx",
+   "batch": 16,
+   "ctx": 16000,
+   "decode_len": 256,
+   "secs": 15,
+   "seed": 8402
+  }
+ ],
+ "gap_s": 8,
+ "seed": 2
+}

@@ -1,0 +1,36 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "attention_backend": "FLASHINFER",
+ "max_model_len": 32768,
+ "gpu_mem": 0.92,
+ "prefix_caching": true,
+ "long_ids_path": "/content/out/workload/code_long_ids.json",
+ "warmup": true,
+ "engine": {},
+ "phases": [
+  {
+   "name": "thermal_warmup",
+   "kind": "decode",
+   "batch": 16,
+   "decode_len": 256,
+   "secs": 45
+  },
+  {
+   "name": "idle_loaded",
+   "kind": "idle",
+   "secs": 10
+  },
+  {
+   "name": "edit_long_b4",
+   "kind": "edit",
+   "prompts_path": "/content/out/workload/edit_long_prompts.json",
+   "n": 32,
+   "batch": 4,
+   "max_tokens": 2048,
+   "keep_outputs": true,
+   "fill_first": true
+  }
+ ],
+ "gap_s": 8,
+ "seed": 1
+}

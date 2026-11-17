@@ -1,0 +1,75 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "attention_backend": "TRITON_ATTN",
+ "max_model_len": 32768,
+ "gpu_mem": 0.85,
+ "prefix_caching": false,
+ "long_ids_path": "/content/out/workload/code_long_ids.json",
+ "warmup": false,
+ "engine": {
+  "kv_cache_dtype": "fp8",
+  "max_num_batched_tokens": 4096
+ },
+ "phases": [
+  {
+   "name": "ppl_wikitext2",
+   "kind": "ppl",
+   "text_path": "/content/out/workload/wikitext2.txt",
+   "chunk": 1024,
+   "max_tokens": 65536,
+   "batch": 8,
+   "secs": 0
+  },
+  {
+   "name": "ppl_long_2048",
+   "kind": "ppl_long",
+   "window": 2048,
+   "anchors": [
+    215932,
+    399864,
+    583796,
+    767728,
+    951660,
+    1135592,
+    1319524,
+    1503456
+   ],
+   "tail": 1024,
+   "secs": 0
+  },
+  {
+   "name": "ppl_long_8192",
+   "kind": "ppl_long",
+   "window": 8192,
+   "anchors": [
+    215932,
+    399864,
+    583796,
+    767728,
+    951660,
+    1135592,
+    1319524,
+    1503456
+   ],
+   "tail": 1024,
+   "secs": 0
+  },
+  {
+   "name": "ppl_long_32000",
+   "kind": "ppl_long",
+   "window": 32000,
+   "anchors": [
+    215932,
+    399864,
+    583796,
+    767728,
+    951660,
+    1135592,
+    1319524,
+    1503456
+   ],
+   "tail": 1024,
+   "secs": 0
+  }
+ ]
+}

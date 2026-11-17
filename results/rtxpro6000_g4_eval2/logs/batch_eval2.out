@@ -1,0 +1,102 @@
+2026-11-16 23:08:20Z ===== stage 5p start =====
+2026-11-16 23:08:29Z workload: {"model_tokenizer": "Qwen/Qwen2.5-Coder-3B-Instruct", "edit": {"source": "nuprl/CanItEdit test", "n": 105, "prompt_tokens_median": 376, "prompt_tokens_max": 1677}, "code_long": {"source": "CPython stdlib /content/cache/uv-python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12", "files": 282, "tokens": 1503461}, "edit_long": {"n": 32, "context_tokens": 16000, "prompt_tokens_first": 16535}}
+2026-11-16 23:08:29Z versions: {"vllm": "0.32.0", "torch": "2.13.0+cu132", "torch_cuda": "13.2", "pinned_stack": true, "flashinfer-python": "0.7.0.post1", "transformers": "5.19.0", "nvidia-ml-py": "13.615.71", "triton": "3.7.1", "datasets": "5.2.0"}
+2026-11-16 23:08:39Z tools: ncu /usr/local/cuda/bin/ncu ok | nsys /usr/local/bin/nsys ok
+2026-11-16 23:10:43Z   pre_triton_draft2_v0: ok=True in 124 s backend=TRITON_ATTN kv=1703952 
+2026-11-16 23:12:32Z   pre_flashinfer_draft2: ok=True in 109 s backend=FLASHINFER kv=1695504 
+2026-11-16 23:12:37Z   pre_kvscales: ok=False in 5 s backend=None kv=None TypeError: EngineArgs.__init__() got an unexpected keyword argument 'calculate_kv_scales'
+2026-11-16 23:12:37Z preflight: draft {"model": "Qwen/Qwen2.5-Coder-0.5B-Instruct", "num_speculative_tokens": 2} | flashinfer+spec True | calculate_kv_scales False | ncu True | nsys True
+2026-11-16 23:12:37Z ===== stage 5p DONE in 4.3 min: 2 units ok, 1 failed =====
+2026-11-16 23:12:37Z ===== stage 5a start =====
+2026-11-16 23:16:17Z   r1_coder: ok=True in 219 s backend=TRITON_ATTN kv=2105856 
+2026-11-16 23:19:56Z   r1_qwen: ok=True in 219 s backend=TRITON_ATTN kv=2105856 
+2026-11-16 23:23:26Z   r2_qwen: ok=True in 210 s backend=TRITON_ATTN kv=2106320 
+2026-11-16 23:26:56Z   r2_coder: ok=True in 210 s backend=TRITON_ATTN kv=2106320 
+2026-11-16 23:30:26Z   r3_qwen: ok=True in 210 s backend=TRITON_ATTN kv=2106320 
+2026-11-16 23:33:56Z   r3_coder: ok=True in 210 s backend=TRITON_ATTN kv=2106320 
+2026-11-16 23:33:56Z ===== stage 5a DONE in 21.3 min: 6 units ok, 0 failed =====
+2026-11-16 23:33:57Z ===== stage 5b start =====
+2026-11-16 23:37:02Z   r1_ngram4_FLASHINFER: ok=True in 185 s backend=FLASHINFER kv=2281696 
+2026-11-16 23:40:05Z   r1_draft2_TRITON_ATTN: ok=True in 182 s backend=TRITON_ATTN kv=1704384 
+2026-11-16 23:43:01Z   r1_draft2_FLASHINFER: ok=True in 176 s backend=FLASHINFER kv=1695936 
+2026-11-16 23:46:11Z   r1_ngram4_TRITON_ATTN: ok=True in 190 s backend=TRITON_ATTN kv=2292896 
+2026-11-16 23:49:13Z   r1_none_TRITON_ATTN: ok=True in 182 s backend=TRITON_ATTN kv=2299504 
+2026-11-16 23:52:10Z   r1_none_FLASHINFER: ok=True in 177 s backend=FLASHINFER kv=2288288 
+2026-11-16 23:55:10Z   r2_ngram4_TRITON_ATTN: ok=True in 179 s backend=TRITON_ATTN kv=2293360 
+2026-11-16 23:57:58Z   r2_none_FLASHINFER: ok=True in 168 s backend=FLASHINFER kv=2288752 
+2026-11-17 00:00:52Z   r2_none_TRITON_ATTN: ok=True in 174 s backend=TRITON_ATTN kv=2299952 
+2026-11-17 00:03:57Z   r2_draft2_TRITON_ATTN: ok=True in 185 s backend=TRITON_ATTN kv=1704384 
+2026-11-17 00:06:53Z   r2_draft2_FLASHINFER: ok=True in 176 s backend=FLASHINFER kv=1695936 
+2026-11-17 00:09:41Z   r2_ngram4_FLASHINFER: ok=True in 169 s backend=FLASHINFER kv=2282144 
+2026-11-17 00:09:41Z ===== stage 5b DONE in 35.7 min: 12 units ok, 0 failed =====
+2026-11-17 00:09:41Z ===== stage 5d start =====
+2026-11-17 00:13:34Z   r1_ngram4_fp8kv: ok=True in 233 s backend=TRITON_ATTN kv=4585920 
+2026-11-17 00:19:41Z   r1_none_fp8kv: ok=True in 367 s backend=TRITON_ATTN kv=4599120 
+2026-11-17 00:22:59Z   r1_ngram8_fp16kv: ok=True in 198 s backend=TRITON_ATTN kv=2291104 
+2026-11-17 00:28:56Z   r1_none_fp16kv: ok=True in 357 s backend=TRITON_ATTN kv=2299952 
+2026-11-17 00:34:01Z   r1_draft2_fp16kv: ok=True in 305 s backend=TRITON_ATTN kv=1704384 
+2026-11-17 00:39:57Z   r1_draft4_fp16kv: ok=True in 356 s backend=TRITON_ATTN kv=1703584 
+2026-11-17 00:43:33Z   r1_ngram4_fp16kv: ok=True in 216 s backend=TRITON_ATTN kv=2293360 
+2026-11-17 00:46:42Z   r2_ngram8_fp16kv: ok=True in 189 s backend=TRITON_ATTN kv=2291568 
+2026-11-17 00:50:22Z   r2_ngram4_fp8kv: ok=True in 220 s backend=TRITON_ATTN kv=4586832 
+2026-11-17 00:56:19Z   r2_none_fp8kv: ok=True in 357 s backend=TRITON_ATTN kv=4600032 
+2026-11-17 01:02:00Z   r2_draft4_fp16kv: ok=True in 341 s backend=TRITON_ATTN kv=1704016 
+2026-11-17 01:07:08Z   r2_draft2_fp16kv: ok=True in 308 s backend=TRITON_ATTN kv=1704384 
+2026-11-17 01:10:44Z   r2_ngram4_fp16kv: ok=True in 216 s backend=TRITON_ATTN kv=2293360 
+2026-11-17 01:16:41Z   r2_none_fp16kv: ok=True in 357 s backend=TRITON_ATTN kv=2299952 
+2026-11-17 01:19:51Z   r3_ngram8_fp16kv: ok=True in 190 s backend=TRITON_ATTN kv=2291568 
+2026-11-17 01:25:49Z   r3_none_fp8kv: ok=True in 357 s backend=TRITON_ATTN kv=4600032 
+2026-11-17 01:31:30Z   r3_draft4_fp16kv: ok=True in 341 s backend=TRITON_ATTN kv=1704016 
+2026-11-17 01:37:27Z   r3_none_fp16kv: ok=True in 357 s backend=TRITON_ATTN kv=2299952 
+2026-11-17 01:41:07Z   r3_ngram4_fp8kv: ok=True in 220 s backend=TRITON_ATTN kv=4586832 
+2026-11-17 01:46:11Z   r3_draft2_fp16kv: ok=True in 304 s backend=TRITON_ATTN kv=1704384 
+2026-11-17 01:49:47Z   r3_ngram4_fp16kv: ok=True in 216 s backend=TRITON_ATTN kv=2293360 
+2026-11-17 01:49:47Z ===== stage 5d DONE in 100.1 min: 21 units ok, 0 failed =====
+2026-11-17 01:49:48Z ===== stage 5e start =====
+2026-11-17 01:49:48Z s5e backend: FLASHINFER | draft/none J ratio at ctx_b4_32k: 0.7218583369537691
+2026-11-17 01:52:19Z   r1_draft2: ok=True in 151 s backend=FLASHINFER kv=1695936 
+2026-11-17 01:54:54Z   r1_none: ok=True in 155 s backend=FLASHINFER kv=2288752 
+2026-11-17 01:57:01Z   r1_ngram4: ok=True in 127 s backend=FLASHINFER kv=2282144 
+2026-11-17 01:57:01Z ===== stage 5e DONE in 7.2 min: 3 units ok, 0 failed =====
+2026-11-17 01:57:01Z ===== stage 5f start =====
+2026-11-17 02:00:08Z   r1_ngram4_clk1545: ok=True in 187 s backend=TRITON_ATTN kv=2293360 
+2026-11-17 02:05:41Z   r1_none_clk1545: ok=True in 333 s backend=TRITON_ATTN kv=2299952 
+2026-11-17 02:10:03Z   r1_draft2_clk1545: ok=True in 262 s backend=TRITON_ATTN kv=1704384 
+2026-11-17 02:14:12Z   r1_draft2_clk1800: ok=True in 249 s backend=TRITON_ATTN kv=1704384 
+2026-11-17 02:17:06Z   r1_ngram4_clk1800: ok=True in 174 s backend=TRITON_ATTN kv=2293360 
+2026-11-17 02:22:09Z   r1_none_clk1800: ok=True in 303 s backend=TRITON_ATTN kv=2299952 
+2026-11-17 02:27:12Z   r2_none_clk1800: ok=True in 303 s backend=TRITON_ATTN kv=2299952 
+2026-11-17 02:31:21Z   r2_draft2_clk1800: ok=True in 249 s backend=TRITON_ATTN kv=1704384 
+2026-11-17 02:34:28Z   r2_ngram4_clk1545: ok=True in 187 s backend=TRITON_ATTN kv=2293360 
+2026-11-17 02:40:01Z   r2_none_clk1545: ok=True in 333 s backend=TRITON_ATTN kv=2299952 
+2026-11-17 02:44:24Z   r2_draft2_clk1545: ok=True in 263 s backend=TRITON_ATTN kv=1704384 
+2026-11-17 02:47:17Z   r2_ngram4_clk1800: ok=True in 174 s backend=TRITON_ATTN kv=2293360 
+2026-11-17 02:50:24Z   r3_ngram4_clk1545: ok=True in 187 s backend=TRITON_ATTN kv=2293360 
+2026-11-17 02:55:58Z   r3_none_clk1545: ok=True in 333 s backend=TRITON_ATTN kv=2299952 
+2026-11-17 02:58:51Z   r3_ngram4_clk1800: ok=True in 174 s backend=TRITON_ATTN kv=2293360 
+2026-11-17 03:03:12Z   r3_draft2_clk1545: ok=True in 261 s backend=TRITON_ATTN kv=1704384 
+2026-11-17 03:08:15Z   r3_none_clk1800: ok=True in 303 s backend=TRITON_ATTN kv=2299952 
+2026-11-17 03:12:25Z   r3_draft2_clk1800: ok=True in 249 s backend=TRITON_ATTN kv=1704384 
+2026-11-17 03:12:25Z ===== stage 5f DONE in 75.4 min: 18 units ok, 0 failed =====
+2026-11-17 03:12:25Z ===== stage 5g start =====
+2026-11-17 03:12:25Z SKIP s5g: calculate_kv_scales did not start in preflight (moved to the remaining-plan slide)
+2026-11-17 03:12:25Z ===== stage 5g DONE in 0.0 min: 0 units ok, 0 failed =====
+2026-11-17 03:12:25Z ===== stage 5t start =====
+2026-11-17 03:21:40Z pass rate: runnable 101 of 105 | s5d/r1_draft2_fp16kv/edit_b1: 38/101, s5d/r1_draft2_fp16kv/edit_b16: 38/101, s5d/r1_draft4_fp16kv/edit_b1: 38/101, s5d/r1_draft4_fp16kv/edit_b16: 39/101, s5d/r1_ngram4_fp16kv/edit_b1: 38/101, s5d/r1_ngram4_fp16kv/edit_b16: 39/101, s5d/r1_ngram4_fp8kv/edit_b1: 31/101, s5d/r1_ngram4_fp8kv/edit_b16: 28/101
+2026-11-17 03:21:40Z ===== stage 5t DONE in 9.3 min: 0 units ok, 0 failed =====
+2026-11-17 03:21:40Z ===== stage 5c start =====
+2026-11-17 03:29:52Z   ncu_decode_b1_none: ok=True in 492 s backend=TRITON_ATTN kv=184016 
+2026-11-17 03:30:01Z   ncu_decode_b1_none: kernels captured True | clock after {'max_sm_MHz_under_load': 2370, 'ok': True}
+2026-11-17 03:38:13Z   ncu_decode_b16_none: ok=True in 492 s backend=TRITON_ATTN kv=184016 
+2026-11-17 03:38:22Z   ncu_decode_b16_none: kernels captured True | clock after {'max_sm_MHz_under_load': 2347, 'ok': True}
+2026-11-17 03:46:42Z   ncu_decode_b1_draft2: ok=True in 500 s backend=TRITON_ATTN kv=118592 
+2026-11-17 03:46:51Z   ncu_decode_b1_draft2: kernels captured True | clock after {'max_sm_MHz_under_load': 2227, 'ok': True}
+2026-11-17 03:49:46Z   ncu_prefill_2k_none: ok=True in 175 s backend=TRITON_ATTN kv=184016 
+2026-11-17 03:49:54Z   ncu_prefill_2k_none: kernels captured True | clock after {'max_sm_MHz_under_load': 2377, 'ok': True}
+2026-11-17 03:50:44Z   nsys_none_TRITON_ATTN: ok=True in 50 s backend=TRITON_ATTN kv=2299952 
+2026-11-17 03:50:47Z   nsys_none_TRITON_ATTN: kernels captured True (filter --filter-nvtx ctx_b4_32k)
+2026-11-17 03:51:42Z   nsys_draft2_TRITON_ATTN: ok=True in 55 s backend=TRITON_ATTN kv=1704384 
+2026-11-17 03:51:44Z   nsys_draft2_TRITON_ATTN: kernels captured True (filter --filter-nvtx ctx_b4_32k)
+2026-11-17 03:52:37Z   nsys_draft2_FLASHINFER: ok=True in 53 s backend=FLASHINFER kv=1695936 
+2026-11-17 03:52:40Z   nsys_draft2_FLASHINFER: kernels captured True (filter --filter-nvtx ctx_b4_32k)
+2026-11-17 03:52:40Z ===== stage 5c DONE in 31.0 min: 7 units ok, 0 failed =====

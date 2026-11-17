@@ -18,7 +18,8 @@ os.environ.update(ENV_VARS)
 GPU_INDEX = 0
 SAMPLE_INTERVAL_S = 0.02
 STEADY_SKIP_S = 2.0
-DEADLINE = float(os.environ.get("PAA_DEADLINE", "0")) or None   # epoch seconds; units that would overrun it are skipped
+DEADLINE = float(os.environ.get("PAA_DEADLINE", "0")) or None
+TIMEOUT_SCALE = float(os.environ.get("PAA_TIMEOUT_SCALE", "1"))   # < 1 only in local dry-run tests   # epoch seconds; units that would overrun it are skipped
 for _d in (OUT, f"{OUT}/env", f"{OUT}/logs", f"{OUT}/markers", CACHE):
     os.makedirs(_d, exist_ok=True)
 
@@ -315,10 +316,11 @@ def wait_gpu_released(before, timeout=90):
     return False
 
 
-def run_probe(sd, name, cfg, timeout_s, setting=None, env_extra=None):
+def run_probe(sd, name, cfg, timeout_s, setting=None, env_extra=None, wrapper=None):
     """One fresh vLLM engine (probe.py) in its own process group while NVML samples power.
     Resumable: a unit whose raw result exists with ok=True is not re-run. The GPU setting (power cap / locked clock)
-    is applied before the engine starts and the defaults are restored afterwards, even on failure."""
+    is applied before the engine starts and the defaults are restored afterwards, even on failure.
+    wrapper: optional argv prefix (e.g. an ncu / nsys command line) that launches the probe process."""
     out = f"{sd}/raw/{name}.json"
     prev = load_json(out)
     if prev and prev.get("ok"):
@@ -338,10 +340,10 @@ def run_probe(sd, name, cfg, timeout_s, setting=None, env_extra=None):
     try:
         applied = apply_setting(setting)
         with Sampler() as s, open(log_path, "w") as lf:
-            p = subprocess.Popen([VPY, f"{CODE}/probe.py", cfg_path, tmp_out], stdout=lf, stderr=subprocess.STDOUT,
+            p = subprocess.Popen(list(wrapper or []) + [VPY, f"{CODE}/probe.py", cfg_path, tmp_out], stdout=lf, stderr=subprocess.STDOUT,
                                  env=env, start_new_session=True)
             try:
-                rc = p.wait(timeout=timeout_s)
+                rc = p.wait(timeout=timeout_s * TIMEOUT_SCALE)
             except subprocess.TimeoutExpired:
                 rc = -9
             finally:
@@ -355,7 +357,7 @@ def run_probe(sd, name, cfg, timeout_s, setting=None, env_extra=None):
         restored = restore_defaults() if setting else None
     foreign = sorted(pid for pid in s.pids - before if p is None or _pgid(pid) not in (None, p.pid))
     res = load_json(tmp_out) or {"ok": False, "error": "no result file (crashed or timed out)"}
-    res.update(rc=rc, wall_s=round(time.time() - t0), name=name, applied=applied, restored=restored,
+    res.update(rc=rc, wall_s=round(time.time() - t0), name=name, cfg_model=cfg.get("model"), applied=applied, restored=restored,
                other_gpu_pids=sorted(before) + foreign)
     with open(log_path, errors="replace") as f:
         logtxt = f.read()

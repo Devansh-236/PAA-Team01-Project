@@ -1,0 +1,11 @@
+pre-registered 2026-11-16T21:31:13Z (before the Eval 2 Colab run)
+05eef1957c1ab7b029e404d04dc7d6e8cb33a144dd4caf90e6b188bcf401f78b  docs/eval2/predictions.json
+431d13b9353e709708e360c2031f7520ed2bec1ae9cf73dead3a7c4785e59007  docs/eval2/predictions.md
+acb430804965cdf245fc1d949964caecfea023c0c91e7b66eafdb02606b026cd  docs/eval2/spec_energy_model.json
+d3aa7bb498c79b476d34bdccae5ecfb5715745df444d63f22859ac9dc55b75e1  analysis/derive_predictions.py
+
+addendum 2026-11-16T23:53:54Z (E3b + E5-lite added mid-run, before they ran; the 17 original predictions are unchanged)
+bf09ee296bdc379f59399aa4ceca5bb5625d09646624769bcf6e72346b6b4708  docs/eval2/predictions.json
+aca7db0ae00e3043082f6cde186040543c57c0e04269d3633fc7d9218d55827b  docs/eval2/predictions.md
+dcc917cc05581eab07b2cfadc3b3044028d2d4054f30b29844bf2a4f39250e86  docs/eval2/spec_energy_model.json
+9755949c41f3f8e074bcc02a3cbbcf5cd9976d62cadac3391602c4ef80130c5f  analysis/derive_predictions.py

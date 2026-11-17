@@ -1,0 +1,17 @@
+2026-11-17 03:55:47Z ===== stage 5h start =====
+2026-11-17 03:59:53Z   r1_draft2_fp8kv: ok=True in 246 s backend=FLASHINFER kv=3391008 
+2026-11-17 04:02:50Z   r1_draft2_fp16kv: ok=True in 177 s backend=FLASHINFER kv=1695936 
+2026-11-17 04:05:53Z   r1_draft2_fp8kv_clk1545: ok=True in 183 s backend=FLASHINFER kv=3391872 
+2026-11-17 04:08:51Z   r1_none_fp8kv: ok=True in 178 s backend=FLASHINFER kv=4576592 
+2026-11-17 04:11:40Z   r1_none_fp16kv: ok=True in 168 s backend=FLASHINFER kv=2288752 
+2026-11-17 04:14:36Z   r2_draft2_fp8kv: ok=True in 176 s backend=FLASHINFER kv=3391872 
+2026-11-17 04:17:40Z   r2_draft2_fp8kv_clk1545: ok=True in 184 s backend=FLASHINFER kv=3391872 
+2026-11-17 04:20:28Z   r2_none_fp16kv: ok=True in 168 s backend=FLASHINFER kv=2288752 
+2026-11-17 04:23:18Z   r2_none_fp8kv: ok=True in 169 s backend=FLASHINFER kv=4577504 
+2026-11-17 04:26:13Z   r2_draft2_fp16kv: ok=True in 175 s backend=FLASHINFER kv=1695936 
+2026-11-17 04:26:13Z ===== stage 5h DONE in 30.4 min: 10 units ok, 0 failed =====
+2026-11-17 04:26:13Z ===== stage 5i start =====
+2026-11-17 04:27:07Z   ppl_fp16kv: ok=True in 54 s backend=TRITON_ATTN kv=2124688 
+2026-11-17 04:28:00Z   ppl_fp8kv: ok=True in 53 s backend=TRITON_ATTN kv=4249504 
+2026-11-17 04:29:00Z   ppl_fp8skip: ok=True in 59 s backend=TRITON_ATTN kv=3824448 
+2026-11-17 04:29:00Z ===== stage 5i DONE in 2.8 min: 3 units ok, 0 failed =====

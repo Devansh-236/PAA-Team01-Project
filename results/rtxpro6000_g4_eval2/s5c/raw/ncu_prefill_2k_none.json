@@ -1,0 +1,81 @@
+{
+ "ok": true,
+ "phases": [
+  {
+   "name": "prefill_2k",
+   "kind": "prefill",
+   "batch": 4,
+   "prompt_len": 2048,
+   "prompt_tokens": 8192,
+   "calls": 1,
+   "call_s_mean": 154.9311,
+   "call_s_p50": 154.9311,
+   "call_s_p90": 154.9311,
+   "t_start": 1794887228.0912788,
+   "t_end": 1794887383.0224867,
+   "dur": 154.931,
+   "metrics_delta": {
+    "vllm:prefix_cache_queries": 0,
+    "vllm:prefix_cache_hits": 0,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   },
+   "steady_W": 176.16,
+   "peak_W": 314.35,
+   "power_source": "instant",
+   "n_samples": 6227,
+   "energy_J": 26699.877,
+   "avg_W_energy": 172.33,
+   "J_per_token": 3.259262,
+   "sm_MHz": 2287.2,
+   "mem_MHz": 12481.0,
+   "temp_C": 41.0,
+   "util_gpu": 23.7,
+   "mem_used_MB": 30472.8,
+   "enforced_limit_W": 600.0,
+   "throttle": {},
+   "tok_per_s": 52.9
+  }
+ ],
+ "events": {
+  "load_start": 1794887216.510051,
+  "load_end": 1794887226.201893,
+  "warm_end": 1794887228.0828464
+ },
+ "pid": 125681,
+ "vllm_version": "0.32.0",
+ "backend_pin_method": "kwarg",
+ "backend_pin_errors": [],
+ "engine_kwargs": {
+  "dtype": "float16",
+  "seed": 0,
+  "gpu_memory_utilization": 0.15,
+  "max_model_len": 4096,
+  "enable_prefix_caching": false,
+  "disable_log_stats": false,
+  "enforce_eager": true
+ },
+ "load_s": 9.7,
+ "kv_cache_dtype_effective": "auto",
+ "num_gpu_blocks": 11501,
+ "block_size": 16,
+ "smoke_text": " Paris\nYou are given a question and an answer. Your task is to determine if the answer is correct for the question",
+ "rc": 0,
+ "wall_s": 175,
+ "name": "ncu_prefill_2k_none",
+ "cfg_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "applied": {
+  "setting": null
+ },
+ "restored": null,
+ "other_gpu_pids": [],
+ "attention_backend": "TRITON_ATTN",
+ "kv_cache_tokens": 184016,
+ "kernels_captured": true,
+ "clock_after_ncu": {
+  "max_sm_MHz_under_load": 2377,
+  "ok": true
+ }
+}

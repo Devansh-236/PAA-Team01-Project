@@ -1,0 +1,195 @@
+[
+ {
+  "id": "E1-anchor-b1",
+  "experiment": "E1",
+  "metric": "e1.coder_vs_qwen.decode_b1_J.mean",
+  "op": "within",
+  "value": 1.0,
+  "tol": 0.03,
+  "why": "Coder-3B and Qwen2.5-3B have identical shapes, so each decode step moves the same 6.17 GB"
+ },
+ {
+  "id": "E1-asym",
+  "experiment": "E1",
+  "metric": "e1.coder.ratio_prefill_decode_b1.mean",
+  "op": "within",
+  "value": 2.096,
+  "tol": 0.15,
+  "why": "POLCA asymmetry is set by the cap and decode power, not the weights' values"
+ },
+ {
+  "id": "E2-ngram-accept",
+  "experiment": "E2",
+  "metric": "e2.ngram4_fp16kv.edit_b1.accept_rate.mean",
+  "op": ">=",
+  "value": 0.5,
+  "why": "an edited file copies most of its input, so prompt-lookup drafts hit (chat: 0.03)"
+ },
+ {
+  "id": "E2-ngram-J",
+  "experiment": "E2",
+  "metric": "e2.ngram4_fp16kv.edit_b1.J_ratio.mean",
+  "op": "<=",
+  "value": 0.6,
+  "why": "J = e_step/tokens-per-step = 1.07/tau; acceptance >= 0.5 at k=4 means >= 3 tokens/step -> model ~0.36; 0.6 leaves room for a costlier 5-token verify and bursty (all-or-nothing) acceptance"
+ },
+ {
+  "id": "E2-draft2-J",
+  "experiment": "E2",
+  "metric": "e2.draft2_fp16kv.edit_b1.J_ratio.mean",
+  "op": "<=",
+  "value": 0.831,
+  "why": "same per-step cost as on chat, alpha >= chat alpha 0.71 -> J <= 0.801 (+0.03 noise)"
+ },
+ {
+  "id": "E2-draft4-J",
+  "experiment": "E2",
+  "metric": "e2.draft4_fp16kv.edit_b1.J_ratio.mean",
+  "op": "<=",
+  "value": 0.932,
+  "why": "same per-step cost as on chat, alpha >= chat alpha 0.71 -> J <= 0.902 (+0.03 noise)"
+ },
+ {
+  "id": "E2-fp8-edit_b1",
+  "experiment": "E2",
+  "metric": "e2.none_fp8kv.edit_b1.J_ratio.mean",
+  "op": "within",
+  "value": 0.998,
+  "tol": 0.03,
+  "why": "bytes model: KV/weights = 0.003 at batch 1; FP8 halves only the KV bytes -> 0.998"
+ },
+ {
+  "id": "E2-fp8-edit_b16",
+  "experiment": "E2",
+  "metric": "e2.none_fp8kv.edit_b16.J_ratio.mean",
+  "op": "within",
+  "value": 0.975,
+  "tol": 0.03,
+  "why": "bytes model: KV/weights = 0.053 at batch 16; FP8 halves only the KV bytes -> 0.975"
+ },
+ {
+  "id": "E2-lossless",
+  "experiment": "E2",
+  "metric": "e2.ngram4_fp16kv.edit_b1.lossless.mean",
+  "op": ">=",
+  "value": 0.8,
+  "why": "greedy speculation with FP16 KV is lossless up to numerics (chat: 0.84)"
+ },
+ {
+  "id": "E3-triton-reproduces",
+  "experiment": "E3",
+  "metric": "e3.TRITON_ATTN.draft2.ctx_b4_32k.J_ratio.mean",
+  "op": ">=",
+  "value": 1.5,
+  "why": "Eval 1: 2.04x on Triton at 32k x 4; the kernel is the same, only the text changes"
+ },
+ {
+  "id": "E3-flashinfer-fixes",
+  "experiment": "E3",
+  "metric": "e3.FLASHINFER.draft2.ctx_b4_32k.J_ratio.mean",
+  "op": "<=",
+  "value": 1.0,
+  "why": "hypothesis: the slowdown is Triton's multi-query (verify) attention path, which FlashInfer does not share"
+ },
+ {
+  "id": "E4-draft2-clk1545",
+  "experiment": "E4",
+  "metric": "e4.draft2.clk1545.J_ratio_vs_600.mean",
+  "op": "<=",
+  "value": 0.724,
+  "why": "clock cuts power, speculation cuts steps: J multiplies -> 0.80 x 0.841 = 0.674 (+0.05)"
+ },
+ {
+  "id": "E4-draft2-clk1800",
+  "experiment": "E4",
+  "metric": "e4.draft2.clk1800.J_ratio_vs_600.mean",
+  "op": "<=",
+  "value": 0.732,
+  "why": "clock cuts power, speculation cuts steps: J multiplies -> 0.80 x 0.852 = 0.682 (+0.05)"
+ },
+ {
+  "id": "E4-ngram4-clk1545",
+  "experiment": "E4",
+  "metric": "e4.ngram4.clk1545.J_ratio_vs_600.mean",
+  "op": "<=",
+  "value": 0.513,
+  "why": "clock cuts power, speculation cuts steps: J multiplies -> 0.55 x 0.841 = 0.463 (+0.05)"
+ },
+ {
+  "id": "E4-ngram4-clk1800",
+  "experiment": "E4",
+  "metric": "e4.ngram4.clk1800.J_ratio_vs_600.mean",
+  "op": "<=",
+  "value": 0.518,
+  "why": "clock cuts power, speculation cuts steps: J multiplies -> 0.55 x 0.852 = 0.468 (+0.05)"
+ },
+ {
+  "id": "E5-fp8-default-32k",
+  "experiment": "E5",
+  "metric": "e5.fp8kv.ratio_vs_fp16.ppl_long_32000",
+  "op": ">=",
+  "value": 1.1,
+  "why": "Eval 1 measured x1.24 at 32k on books with default (unit) scales"
+ },
+ {
+  "id": "E5-fp8calc-32k",
+  "experiment": "E5",
+  "metric": "e5.fp8calc.ratio_vs_fp16.ppl_long_32000",
+  "op": "<=",
+  "value": 1.03,
+  "why": "computed per-tensor scales use FP8's range instead of clipping/flushing -> near-FP16 quality"
+ },
+ {
+  "id": "E3b-fp8-ctx_b4_32k",
+  "experiment": "E3b",
+  "metric": "e3b.none_fp8kv.ctx_b4_32k.J_ratio.mean",
+  "op": "within",
+  "value": 0.783,
+  "tol": 0.06,
+  "why": "bytes model on FlashInfer: KV/weights = 0.76; FP8 halves only the KV bytes -> 0.783 (Eval 1 Triton: 0.80 / 0.715)"
+ },
+ {
+  "id": "E3b-stack-ctx_b4_32k",
+  "experiment": "E3b",
+  "metric": "e3b.draft2_fp8kv.ctx_b4_32k.stack_error",
+  "op": "within",
+  "value": 0.0,
+  "tol": 0.1,
+  "why": "speculation cuts steps, FP8 cuts bytes per step: J ratios multiply (draft x FP8) to within 10%"
+ },
+ {
+  "id": "E3b-fp8-ctx_b16_16k",
+  "experiment": "E3b",
+  "metric": "e3b.none_fp8kv.ctx_b16_16k.J_ratio.mean",
+  "op": "within",
+  "value": 0.698,
+  "tol": 0.06,
+  "why": "bytes model on FlashInfer: KV/weights = 1.53; FP8 halves only the KV bytes -> 0.698 (Eval 1 Triton: 0.80 / 0.715)"
+ },
+ {
+  "id": "E3b-stack-ctx_b16_16k",
+  "experiment": "E3b",
+  "metric": "e3b.draft2_fp8kv.ctx_b16_16k.stack_error",
+  "op": "within",
+  "value": 0.0,
+  "tol": 0.1,
+  "why": "speculation cuts steps, FP8 cuts bytes per step: J ratios multiply (draft x FP8) to within 10%"
+ },
+ {
+  "id": "E3b-clock-ctx_b16_16k",
+  "experiment": "E3b",
+  "metric": "e3b.draft2_fp8kv_clk1545.ctx_b16_16k.stack_error",
+  "op": "within",
+  "value": 0.0,
+  "tol": 0.1,
+  "why": "a locked clock cuts power independently: x0.823 (Eval 1 long-context factor) to within 10%"
+ },
+ {
+  "id": "E5lite-skip-32k",
+  "experiment": "E5-lite",
+  "metric": "e5.skip_recovered.ppl_long_32000",
+  "op": ">=",
+  "value": 0.5,
+  "why": "H1: FP8's long-context error is concentrated in the boundary layers -> keeping 4/36 in FP16 removes >= half the excess (H0, error spread evenly: ~4/36 = 0.11)"
+ }
+]

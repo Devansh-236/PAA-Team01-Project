@@ -1,0 +1,133 @@
+{
+ "ok": true,
+ "phases": [
+  {
+   "name": "ctx_b4_32k_fill",
+   "kind": "prefill_long",
+   "batch": 4,
+   "ctx": 32000,
+   "prompt_tokens": 128000,
+   "t_start": 1794887473.0198615,
+   "t_end": 1794887482.153115,
+   "dur": 9.133,
+   "metrics_delta": {
+    "vllm:spec_decode_num_drafts": 0,
+    "vllm:spec_decode_num_draft_tokens": 0,
+    "vllm:spec_decode_num_accepted_tokens": 0,
+    "vllm:spec_decode_num_accepted_tokens_per_pos": [
+     0,
+     0
+    ],
+    "vllm:prefix_cache_queries": 128000,
+    "vllm:prefix_cache_hits": 0,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   },
+   "steady_W": 600.19,
+   "peak_W": 636.97,
+   "power_source": "instant",
+   "n_samples": 397,
+   "energy_J": 5447.125,
+   "avg_W_energy": 596.41,
+   "J_per_token": 0.042556,
+   "sm_MHz": 2348.5,
+   "mem_MHz": 12481.0,
+   "temp_C": 57.8,
+   "util_gpu": 100.0,
+   "mem_used_MB": 91329.0,
+   "enforced_limit_W": 600.0,
+   "throttle": {
+    "SwPowerCap": 1.0
+   },
+   "tok_per_s": 14015.1
+  },
+  {
+   "name": "ctx_b4_32k",
+   "kind": "ctx",
+   "batch": 4,
+   "ctx": 32000,
+   "decode_len": 256,
+   "output_tokens": 1024,
+   "calls": 1,
+   "call_s_mean": 9.2868,
+   "call_s_p50": 9.2868,
+   "call_s_p90": 9.2868,
+   "tpot_ms": 36.277,
+   "t_start": 1794887484.1557462,
+   "t_end": 1794887493.44266,
+   "dur": 9.287,
+   "metrics_delta": {
+    "vllm:spec_decode_num_drafts": 409,
+    "vllm:spec_decode_num_draft_tokens": 818,
+    "vllm:spec_decode_num_accepted_tokens": 614,
+    "vllm:spec_decode_num_accepted_tokens_per_pos": [
+     322,
+     292
+    ],
+    "vllm:prefix_cache_queries": 128000,
+    "vllm:prefix_cache_hits": 127936,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   },
+   "steady_W": 151.28,
+   "peak_W": 169.65,
+   "power_source": "instant",
+   "n_samples": 406,
+   "energy_J": 1416.263,
+   "avg_W_energy": 152.5,
+   "J_per_token": 1.383069,
+   "sm_MHz": 2422.0,
+   "mem_MHz": 12481.0,
+   "temp_C": 44.9,
+   "util_gpu": 99.9,
+   "mem_used_MB": 91329.0,
+   "enforced_limit_W": 600.0,
+   "throttle": {},
+   "tok_per_s": 110.3
+  }
+ ],
+ "events": {
+  "load_start": 1794887452.3666813,
+  "load_end": 1794887472.442624,
+  "warm_end": 1794887472.96008
+ },
+ "pid": 131026,
+ "vllm_version": "0.32.0",
+ "backend_pin_method": "kwarg",
+ "backend_pin_errors": [],
+ "engine_kwargs": {
+  "dtype": "float16",
+  "seed": 0,
+  "gpu_memory_utilization": 0.92,
+  "max_model_len": 32768,
+  "enable_prefix_caching": true,
+  "disable_log_stats": false,
+  "speculative_config": {
+   "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+   "num_speculative_tokens": 2
+  }
+ },
+ "load_s": 20.1,
+ "kv_cache_dtype_effective": "auto",
+ "num_gpu_blocks": 106524,
+ "block_size": 16,
+ "smoke_text": " Paris\nYou are given a question and an answer. Your task is to determine if the answer is correct for the question",
+ "rc": 0,
+ "wall_s": 55,
+ "name": "nsys_draft2_TRITON_ATTN",
+ "cfg_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "applied": {
+  "setting": null
+ },
+ "restored": null,
+ "other_gpu_pids": [],
+ "attention_backend": "TRITON_ATTN",
+ "kv_cache_tokens": 1704384,
+ "kernels_captured": true,
+ "nsys_filter": "--filter-nvtx ctx_b4_32k",
+ "nsys_stats_out": "Generating SQLite file /content/out/s5c/profiles/nsys_draft2_TRITON_ATTN.sqlite from /content/out/s5c/profiles/nsys_draft2_TRITON_ATTN.nsys-rep\nProcessing [/content/out/s5c/profiles/nsys_draft2_TRITON_ATTN.sqlite] with [/opt/nvidia/nsight-compute/2025.3.1/host/target-linux-x64/reports/cuda_gpu_kern_sum.py](nvtx=ctx_b4_32k) to [/content/out/s5c/profiles/nsys_draft2_TRITON_ATTN_cuda_gpu_kern_sum_nvtx=ctx_b4_32k.csv]... PROCESSED"
+}
