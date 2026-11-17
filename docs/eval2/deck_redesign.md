@@ -121,8 +121,8 @@ Tags (I, R, C, P) follow the plan; cues are speaker notes.
 
 ### 9. Mechanism (light, 45 s, R)
 - Headline: "Where the time went: one attention kernel".
-- Visual: `e7_kernel_time`, three 100% bars. Attention in ink, matrix multiplies and other in greys. Only attention is labelled: "41%", "90%", "8%".
-- Statement: "With a draft model, Triton's attention takes 90% of GPU time; FlashInfer's takes 8%."
+- Visual: `e7_kernel_time`, three 100% bars. Attention in ink, matrix multiplies and other in greys. Only attention is labelled: "41%", "90%", "35%".
+- Statement: "With a draft model, Triton's attention takes 90% of GPU time; FlashInfer's takes 35%."
 - LIMITS: "Nsight Systems, 32k context × batch 4. We have not confirmed which Triton code path ran, nor profiled FlashInfer without speculation." Cue: Eval 1's "busy at half power" now has a cause.
 
 ### 10. Trade-offs (dark, 60 s, C)

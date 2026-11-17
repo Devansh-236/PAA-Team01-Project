@@ -119,9 +119,9 @@ def plane_teach():
     T = DARK; theme(T)
     fig, ax = plt.subplots(figsize=(11.9, 3.95)); fig.subplots_adjust(left=0.08, right=0.98, top=0.97, bottom=0.15)
     map_axes(ax, T); base(ax, T)
-    c = E4("none", "clk1545")
+    c = E4("none", "clk1800")
     arrow(ax, (1, 1), c, T["clock"])
-    ax.annotate(f"lock the clock: {c[1] / c[0]:.2f}× energy", c, xytext=(-10, -18), textcoords="offset points", ha="right",
+    ax.annotate(f"lock the clock at 1800 MHz: {c[1] / c[0]:.2f}× energy", c, xytext=(12, -6), textcoords="offset points", ha="left",
                 color=T["ink"], fontsize=13, fontweight="bold")
     save(fig, "map_teach")
 
@@ -158,8 +158,8 @@ def plane_stack(ax=None, T=DARK, compact=False):
         theme(T); fig, ax = plt.subplots(figsize=(11.9, 3.95)); fig.subplots_adjust(left=0.08, right=0.98, top=0.97, bottom=0.15)
     map_axes(ax, T, xlim=(0.6, 3.0), ylim=(0.45, 1.15), iso_labels=not compact)
     base(ax, T, None if compact else "plain decoding")
-    L, D, K = E2("ngram4_fp16kv"), E2("draft2_fp16kv"), E4("none", "clk1545")
-    LK, DK = E4("ngram4", "clk1545"), E4("draft2", "clk1545")
+    L, D, K = E2("ngram4_fp16kv"), E2("draft2_fp16kv"), E4("none", "clk1800")
+    LK, DK = E4("ngram4", "clk1800"), E4("draft2", "clk1800")
     arrow(ax, (1, 1), L, T["lookup"]); arrow(ax, (1, 1), D, T["draft"]); arrow(ax, (1, 1), K, T["clock"])
     for tip in (L, D):                                    # clock arrow copied onto each tip: multiplication = addition in log space
         arrow(ax, tip, (tip[0] * K[0], tip[1] * K[1]), T["clock"], lw=1.6, dashed=True, z=4)
@@ -167,10 +167,10 @@ def plane_stack(ax=None, T=DARK, compact=False):
     if not compact:
         ax.annotate("lookup k=4", L, xytext=(8, 4), textcoords="offset points", color=T["ink2"], fontsize=11)
         ax.annotate("draft k=2", D, xytext=(8, 2), textcoords="offset points", ha="left", color=T["ink2"], fontsize=11)
-        ax.annotate("clock 1545 MHz", K, xytext=(-8, -4), textcoords="offset points", ha="right", color=T["ink2"], fontsize=11)
-        ax.annotate(f"lands on it:\n{LK[1] / LK[0]:.2f}× energy, {LK[0]:.2f}× speed", LK, xytext=(10, -30), textcoords="offset points",
+        ax.annotate("clock 1800 MHz", K, xytext=(-8, -4), textcoords="offset points", ha="right", color=T["ink2"], fontsize=11)
+        ax.annotate(f"lands on it:\n{LK[1] / LK[0]:.2f}× energy, {LK[0]:.2f}× speed", LK, xytext=(-12, -30), textcoords="offset points", ha="right",
                     color=T["ink"], fontsize=13, fontweight="bold")
-        pred = m(S["e4"]["draft2"]["clk1545"]["predicted"]) if isinstance(S["e4"]["draft2"]["clk1545"]["predicted"], dict) else S["e4"]["draft2"]["clk1545"]["predicted"]
+        pred = m(S["e4"]["draft2"]["clk1800"]["predicted"])
         gain = 1 - (DK[1] / DK[0]) / pred
         ax.annotate(f"{gain:.0%} less energy than\nthe arrows add up to", DK, xytext=(-12, -28), textcoords="offset points", ha="right",
                     color=T["ink"], fontsize=13, fontweight="bold")
@@ -292,7 +292,7 @@ def same_tests():
     b = per("s5d/r1_none_fp16kv/edit_b1")
     ids = sorted(b, key=lambda i: (b[i] != "pass", int(i)))
     rows = [("plain decoding", "s5d/r1_none_fp16kv/edit_b1"), ("prompt lookup, k = 8", "s5d/r1_ngram8_fp16kv/edit_b1"),
-            ("draft model, k = 2", "s5d/r1_draft2_fp16kv/edit_b1"), ("clock locked at 1545 MHz", "s5f/r1_none_clk1545/edit_b1"),
+            ("draft model, k = 2", "s5d/r1_draft2_fp16kv/edit_b1"), ("clock locked at 1800 MHz", "s5f/r1_none_clk1800/edit_b1"),
             ("FP8 KV cache", "s5d/r1_none_fp8kv/edit_b1")]
     fig, ax = plt.subplots(figsize=(11.9, 2.9)); fig.subplots_adjust(left=0.20, right=0.91, top=0.86, bottom=0.04)
     n = len(rows)
@@ -327,7 +327,7 @@ def kernel_time():
             v = bc.get(k, 0)
             ax.barh(y, v, left=left, height=0.62, color=col, edgecolor=T["bg"], linewidth=1.5)
             if k == "attention":
-                ax.text(left + v + 1 if v < 15 else left + v / 2, y, f"{v:.0f}%", ha="left" if v < 15 else "center", va="center",
+                ax.text(left + v + 1 if v < 15 else left + v / 2, y, f"{v:.1f}%", ha="left" if v < 15 else "center", va="center",
                         color=T["ink"] if v < 15 else T["bg"], fontsize=15, fontweight="bold")
             left += v
         ax.text(-1.5, y, lab, ha="right", va="center", color=T["ink"], fontsize=13)

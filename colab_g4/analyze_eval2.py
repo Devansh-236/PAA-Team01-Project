@@ -338,7 +338,7 @@ if ef:
 # ---------------- profiling ----------------
 def kclass(name):
     n = name.lower()
-    if any(s in n for s in ("attn", "attention", "flash", "paged", "unified")):
+    if any(s in n for s in ("attn", "attention", "flash", "paged", "unified", "kernel_mha")):   # kernel_mha: TRT-LLM XQA attention in FlashInfer
         return "attention"
     if any(s in n for s in ("gemm", "cutlass", "nvjet", "xmma", "matmul", "sm90", "sm100", "sm120")):
         return "gemm"

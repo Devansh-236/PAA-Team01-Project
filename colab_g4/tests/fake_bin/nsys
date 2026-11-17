@@ -16,6 +16,8 @@ if a[0] == "stats":
     with open(out, "w") as f:
         if os.environ.get("FAKE_NSYS_EMPTY") != "1":
             f.write("Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name\n")
-            f.write("70.0,700,10,70,70,70,70,0,unified_attention_kernel\n30.0,300,10,30,30,30,30,0,nvjet_gemm_kernel\n")
+            f.write("60.0,600,10,60,60,60,60,0,unified_attention_kernel\n30.0,300,10,30,30,30,30,0,nvjet_gemm_kernel\n")
+            # FlashInfer's TRT-LLM XQA decode-attention kernel has no 'attn' in its name
+            f.write('10.0,100,10,10,10,10,10,0,"kernel_mha(unsigned int, const Vec<__half, (unsigned int)128> *, KVCacheList<(bool)1>)"\n')
     print("stats written", out)
     sys.exit(0)

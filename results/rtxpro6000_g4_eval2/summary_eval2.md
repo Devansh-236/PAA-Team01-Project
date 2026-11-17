@@ -120,7 +120,7 @@ Nsight Compute: time share, time-weighted DRAM and SM throughput (% of peak) per
 | prefill_2k_none | prefill_2k | other | 0.08 | 89 | 17 | 95 |
 | prefill_2k_none | prefill_2k | norm | 0.02 | 90 | 17 | 73 |
 
-Nsight Systems draft2_FLASHINFER: by class gemm 59.5%, other 30.3%, attention 8.0%, norm 1.9%
+Nsight Systems draft2_FLASHINFER: by class gemm 59.5%, attention 34.5%, other 3.8%, norm 1.9%
 
 Nsight Systems draft2_TRITON_ATTN: by class attention 90.5%, gemm 8.0%, other 0.7%, norm 0.4%
 

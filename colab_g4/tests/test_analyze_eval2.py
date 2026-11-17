@@ -60,6 +60,9 @@ class AnalyzeEval2(unittest.TestCase):
         self.assertEqual(sorted(self.S["prof"]["nsys"]), ["draft2_FLASHINFER", "draft2_TRITON_ATTN", "none_TRITON_ATTN"])
         self.assertIn("attention", self.S["prof"]["nsys"]["draft2_TRITON_ATTN"]["by_class_pct"])
 
+    def test_xqa_kernel_mha_counts_as_attention(self):
+        self.assertAlmostEqual(self.S["prof"]["nsys"]["draft2_FLASHINFER"]["by_class_pct"]["attention"], 70.0, places=3)
+
     def test_e3b_rows_have_stacking_prediction_and_stock_reference(self):
         row = self.S["e3b"]["draft2_fp8kv"]["ctx_b4_32k"]
         for k in ("J_ratio", "J_vs_stock", "speed_vs_stock", "predicted", "stack_error"):

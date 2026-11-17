@@ -120,7 +120,7 @@ s = slide(true, "The map", "Energy per token is power divided by speed", "Talk")
 img(s, DECKFIG("map_teach.png"), MX, 1.6, CW, "Log-log map of power against speed with parallel equal-energy lines and one clock arrow");
 statement(s, "A lever is a setting that moves the point.", 5.65);
 limits(s, "Both axes are ratios to plain decoding on log scales, so equal-energy lines are parallel and stacked levers add tip to tail.", 6.25, 0.5);
-s.addNotes("55 s. Right is faster, down is fewer watts. Energy per token is power over speed, so every dashed line is one price: same energy, three quarters, half, a quarter. Above the first line a setting costs more. Locking the SM clock at 1545 MHz moves the point down and a little left; it ends below the line: 13 percent less energy. Every finding today is one more arrow on this map.");
+s.addNotes("55 s. Right is faster, down is fewer watts. Energy per token is power over speed, so every dashed line is one price: same energy, three quarters, half, a quarter. Above the first line a setting costs more. Locking the SM clock at 1800 MHz moves the point down and a little left; it ends below the line: 14 percent less energy for 7 percent less speed. Going lower, to 1545 MHz, saves no more energy and is slower. Every finding today is one more arrow on this map.");
 
 // 4 ---- predictions
 s = slide(false, "Written first", "We wrote the numbers down before we ran", "Talk");
@@ -164,16 +164,16 @@ s.addNotes("65 s. Ask the room first: at 16k context, does a draft model save en
 // 9 ---- mechanism
 s = slide(false, "Finding 2 · mechanism", "Where the time went: one attention kernel", "Talk");
 img(s, DECKFIG("e7_kernel_time_single.png"), MX, 1.75, CW, "Share of GPU kernel time spent in attention for three long-context configurations");
-statement(s, "With a draft model, Triton's attention takes 90% of GPU time; FlashInfer's takes 8%.", 4.95);
+statement(s, "With a draft model, Triton's attention takes 90.5% of GPU time; FlashInfer's takes 34.5%.", 4.95);
 limits(s, "Nsight Systems, 32k context × batch 4. We have not confirmed which Triton code path ran, nor profiled FlashInfer without speculation. Decode matrix multiplies run at 76–86% of peak memory bandwidth and ≤ 25% of compute (backup A8).", 6.05, 0.7);
-s.addNotes("45 s. Nsight Systems, kernel time by class. Without speculation, attention is 41 percent on Triton. Add a draft model and Triton's attention takes 90 percent of the GPU. FlashInfer with the same draft model: 8 percent. Eval 1's 'busy at half power' now has a cause. In the Eval 3 policy this becomes a rule: never speculate on Triton at long context.");
+s.addNotes("45 s. Nsight Systems, kernel time by class. Without speculation, attention is 41 percent on Triton. Add a draft model and Triton's attention takes 90 percent of the GPU. FlashInfer with the same draft model: 35 percent, less than Triton without speculation. Eval 1's 'busy at half power' now has a cause. In the Eval 3 policy this becomes a rule: never speculate on Triton at long context.");
 
 // 10 ---- trade-offs
 s = slide(true, "Trade-offs", "Levers stack: on this map, arrows add", "Talk");
 img(s, DECKFIG("map_stack.png"), MX, 1.6, CW, "Short-edit map: lookup, draft and clock arrows, with the clock arrow copied onto each tip and the measured stacks");
 statement(s, "Lookup and a locked clock multiply to within 2%.", 5.65);
-limits(s, "Short edits, one request at a time, n = 3. Dashed arrows are arithmetic, not registered predictions. Long context has its own baseline (n = 2): draft + FP8 + clock reaches 0.50×, FP8's quality there is untested, and draft × FP8 at 16k missed its stacking test.", 6.15, 0.75);
-s.addNotes("60 s. Because the map is logarithmic, stacking two levers is adding two arrows. Copy the clock arrow onto the lookup tip: the measured stack lands on it, 0.30 times the energy at nearly twice the speed. Copy it onto the draft tip: the measured point lands 9 percent better. Draft steps wait on kernel launches, which the clock doesn't slow.");
+limits(s, "Short edits, one request at a time, n = 3, clock at 1800 MHz (1545 MHz saves no more for plain decoding or lookup, and is slower). Dashed arrows are arithmetic, not registered predictions. Long context has its own baseline (n = 2): draft + FP8 + clock reaches 0.50×, FP8's quality there is untested, and draft × FP8 at 16k missed its stacking test.", 6.15, 0.75);
+s.addNotes("60 s. Because the map is logarithmic, stacking two levers is adding two arrows. Copy the clock arrow onto the lookup tip: the measured stack lands on it, 0.30 times the energy at 2.2 times the speed. Copy it onto the draft tip: the measured point lands 7 percent better. Our explanation, not yet tested: draft steps wait on kernel launches, which the clock doesn't slow.");
 
 // 11 ---- what remains
 s = slide(false, "What remains", "What is established, and what is not yet", "Talk");
@@ -359,7 +359,8 @@ const lit = [
 [[0, 5], [5, 10], [10, 14]].forEach(([a, b], k) => {
   s = slide(false, `Backup · A${10 + k}`, `How does this compare with published work? (${k + 1} of 3)`, "Appendix"); back(s, 12);
   table(s, ["Our finding", "Published work", "Their claim", "Verdict"], lit.slice(a, b), { colW: [3.0, 3.25, 3.35, 2.33], align: ["left", "left", "left", "left"] });
-  if (k === 2) limits(s, "Rows 1, 2 and 5 were re-checked against the full PDF text on 2026-11-17; each presenter should open the papers they cite. EAGLE/Medusa acceptance and ML.ENERGY per-token numbers were not verified and are not used.", 6.0, 0.6);
+  if (k === 2) limits(s, "POLCA, Splitwise and Dutta et al. were re-checked against the full PDF text on 2026-11-17; the other rows rest on our reading of abstracts and papers. EAGLE/Medusa acceptance and ML.ENERGY per-token numbers were not verified and are not used.", 6.0, 0.6);
+  s.addNotes("Before presenting, each presenter should open the papers they cite on these three slides.");
 });
 
 // A13 threats
