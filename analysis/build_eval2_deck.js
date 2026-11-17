@@ -24,6 +24,8 @@ const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE";
 pres.title = "Team01 Evaluation 2: Joules per code edit";
 pres.author = "Team01";
+pres.subject = "Programming AI Accelerators, Evaluation 2";
+pres.company = "Team01";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 const C = pres.SchemeColor;
 
@@ -75,21 +77,30 @@ function card(slide, x, y, w, h, name) {
 function text(slide, t, o) { slide.addText(t, Object.assign({ isTextBox: true, fontSize: 15, color: C.text1, valign: "top", margin: 0 }, o)); }
 // The research motif: every result slide carries the same "predicted -> measured" card in the same place.
 function predCard(slide, x, y, w, rows, name) {
-  const RH = 1.2, h = 0.6 + rows.length * RH;
+  const rh = (r) => (r.note ? 1.45 : 1.2);
+  const h = 0.6 + rows.reduce((a, r) => a + rh(r), 0);
   card(slide, x, y, w, h, name);
   text(slide, "WRITTEN BEFORE THE RUN", { x: x + 0.25, y: y + 0.2, w: w - 0.5, h: 0.3, fontSize: 11, bold: true, color: C.accent6, charSpacing: 1 });
+  let yy = y + 0.6;
   rows.forEach((r, i) => {
-    const yy = y + 0.6 + i * RH, held = r.verdict === "held", half = (w - 0.5) / 2;
-    text(slide, r.what, { x: x + 0.25, y: yy, w: w - 1.45, h: 0.3, fontSize: 12, color: C.accent5 });
-    slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + w - 1.15, y: yy + 0.01, w: 0.9, h: 0.27, rectRadius: 0.06,
-      fill: { color: held ? C.accent3 : C.accent2 }, line: { type: "none" }, objectName: `${name}_chip${i}` });
-    text(slide, held ? "✓ held" : "✗ missed", { x: x + w - 1.15, y: yy + 0.01, w: 0.9, h: 0.27, fontSize: 11, bold: true, color: C.background1, align: "center", valign: "middle" });
+    const half = (w - 0.5) / 2, test = r.kind === "test", ok = r.verdict === "held";
+    const chip = test ? (ok ? "✓ test held" : "✗ test missed") : "bound met";
+    text(slide, r.what, { x: x + 0.25, y: yy, w: w - 1.65, h: 0.3, fontSize: 12, color: C.accent5 });
+    slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + w - 1.4, y: yy + 0.01, w: 1.15, h: 0.27, rectRadius: 0.06,
+      fill: { color: test ? (ok ? C.accent3 : C.accent2) : C.background1 }, line: test ? { type: "none" } : { color: C.accent6, width: 1 }, objectName: `${name}_chip${i}` });
+    text(slide, chip, { x: x + w - 1.4, y: yy + 0.01, w: 1.15, h: 0.27, fontSize: 11, bold: true, color: test ? C.background1 : C.accent5, align: "center", valign: "middle" });
     [["predicted", r.pred], ["measured", r.meas]].forEach(([lab, v], k) => {
       text(slide, lab, { x: x + 0.25 + k * half, y: yy + 0.36, w: half, h: 0.25, fontSize: 11, color: C.accent6 });
       text(slide, v, { x: x + 0.25 + k * half, y: yy + 0.6, w: half, h: 0.4, fontSize: 18, bold: true, color: C.text1, fontFace: THEME.headFontFace });
     });
+    if (r.note) text(slide, r.note, { x: x + 0.25, y: yy + 1.02, w: w - 0.5, h: 0.3, fontSize: 11, color: C.accent2 });
+    yy += rh(r);
   });
   return h;
+}
+function takeaway(slide, main, sub, y) {
+  text(slide, main, { x: MX, y, w: 12.1, h: 0.5, fontSize: 18, bold: true, color: C.text1 });
+  if (sub) text(slide, sub, { x: MX, y: y + 0.55, w: 12.1, h: 0.75, fontSize: 14, color: C.accent5 });
 }
 function bullets(slide, items, o) {
   slide.addText(items.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < items.length - 1, paraSpaceAfter: 6 } })),
@@ -154,7 +165,7 @@ text(s, [
   { text: "Attention backend: ", options: { bold: true } }, { text: "a guard. Same cost without speculation.", options: { breakLine: true } },
   { text: "Batch size: ", options: { bold: true } }, { text: "the operating point and the largest effect; compare levers at a fixed batch.", options: {} },
 ], { x: 8.85, y: 5.4, w: 3.75, h: 1.3, fontSize: 13, color: C.text1 });
-s.addNotes("50 s. Teach the plane once; it returns on slides 10 and 12. x is speed, y is power, both relative to plain decoding. Energy per token is power over speed, so lines of equal energy are rays from the origin. A lever is a setting that moves the point: speculation moves it right, clock locking moves it down, FP8 only moves it right at long context. The red arrow is what happened in Eval 1 at long context: speculation on the wrong attention kernel moves the point left, so it costs energy. The backend is a guard, not a lever. Batch size is the operating point; it is the biggest effect in the data, so we always compare levers at a fixed batch.");
+s.addNotes("50 s. Teach the plane once; it returns on slides 10 and 12. x is speed, y is power, both relative to plain decoding. Energy per token is power over speed, so lines of equal energy are rays from the origin. A lever is a setting that moves the point: speculation moves it right, clock locking moves it down, FP8 only moves it right at long context. The orange arrow is what happened in Eval 1 at long context: speculation on the wrong attention kernel moves the point left, so it costs energy. The backend is a guard, not a lever. Batch size is the operating point; it is the biggest effect in the data, so we always compare levers at a fixed batch.");
 
 // 4 ---- predictions first
 s = add("CONTENT", "Talk");
@@ -175,8 +186,9 @@ tests.forEach(([l, ok], i) => {
   text(s, ok ? "✓" : "✗", { x: x + 0.38, y: 4.05, w: 0.5, h: 0.5, fontSize: 18, bold: true, align: "center", valign: "middle", color: ok ? C.background1 : C.accent2 });
   text(s, l, { x, y: 4.62, w: 1.26, h: 0.5, fontSize: 11, align: "center", color: C.accent5 });
 });
+text(s, "← added mid-run, from Eval 1 data only →", { x: MX + 4 * 1.36, y: 5.0, w: 5 * 1.36, h: 0.25, fontSize: 11, align: "center", color: C.accent6 });
 text(s, [{ text: "7 held, 2 missed. ", options: { bold: true } }, { text: "The other 14 predictions were one-sided bounds (13 held, 1 untestable); they are in the backup, not counted as tests.", options: {} }],
-  { x: MX, y: 5.3, w: 12.1, h: 0.45, fontSize: 15 });
+  { x: MX, y: 5.4, w: 12.1, h: 0.45, fontSize: 15 });
 text(s, "Honest limits: checksummed and timestamped before the run but committed after it (self-attested); 6 predictions added mid-run from Eval 1 data only. All listed in docs/eval2/ERRATA.md.",
   { x: MX, y: 5.9, w: 12.1, h: 0.7, fontSize: 13, color: C.accent5 });
 s.addNotes("40 s. Say the weaknesses first; it buys trust for the rest. Two models: energy follows bytes moved, and speculation energy is step cost over tokens accepted per step. Of 23 predictions, only 9 are sharp tests with a tolerance; 7 held and 2 missed. The rest were loose bounds, so we don't count them. The predictions were checksummed before the run but committed after, so this is self-attested.");
@@ -185,12 +197,8 @@ s.addNotes("40 s. Say the weaknesses first; it buys trust for the rest. Two mode
 s = add("CONTENT", "Talk");
 s.addText("Finding 1: speculation cuts the energy of a code edit up to 3.7×", { placeholder: "title" });
 fig(s, "e3_j_per_edit.png", MX, 1.5, 8.4, 3.3, "Bar chart of GPU energy per code edit by configuration at batch 1 and batch 16");
-predCard(s, 9.3, 1.45, 3.45, [{ what: "n-gram k=4 J/token", pred: "≤ 0.60×", meas: "0.36×", verdict: "held" }, { what: "n-gram acceptance", pred: "≥ 0.5", meas: "0.56", verdict: "held" }], "pc5");
-bullets(s, [
-  "Edits copy their input, so prompt lookup guesses long runs for free: 3.2–4.4 tokens accepted per step.",
-  "Savings shrink at batch 16, as predicted, but batching and speculation stack: 544 J → 102 J (batch 16) → 38.5 J.",
-  "Caveat we state ourselves: CanItEdit asks for whole-file rewrites, the best case for lookup.",
-], { x: MX, y: 5.05, w: 12.1, h: 1.7 });
+predCard(s, 9.3, 1.45, 3.45, [{ what: "n-gram k=4 J/token", pred: "≤ 0.60×", meas: "0.36×", verdict: "held", kind: "bound" }, { what: "n-gram acceptance", pred: "≥ 0.5", meas: "0.56", verdict: "held", kind: "bound" }], "pc5");
+takeaway(s, "Edits copy their input, so prompt lookup guesses long runs for free.", "Best case for lookup: CanItEdit asks for whole-file rewrites. Batching and speculation stack: 544 J → 102 J at batch 16 → 38.5 J with n-gram k=8.", 5.25);
 s.addNotes("65 s. Bars are GPU energy per edit, three repeats. Prompt lookup with k=8 takes an edit from 544 to 148 J. Why: the output of an edit copies most of the input file, so lookup proposes long runs that get accepted. At batch 16 the savings shrink, as we predicted, because batching already shares the weight reads, but the two still stack: 102 J batched, 38.5 J batched with lookup. Say the caveat: whole-file rewrites are the best case for lookup.");
 
 // 6 ---- model
@@ -204,47 +212,34 @@ text(s, "Break-even: speculation pays when tokens accepted per step exceed the s
   text(s, a, { x: 6.55 + i * 2.0, y: 2.9, w: 1.9, h: 0.35, fontSize: 13, color: C.accent5 });
 });
 bullets(s, [
-  "Exact for draft k=2, where the step cost was calibrated (Eval 1, chat): 0.603 vs 0.603.",
-  "7–11% low as the verify pass widens: checking 5–9 tokens costs more than one plain step.",
-  "Draft k=4 is slower than k=2 (1.08× vs 1.29×) but no worse in energy: it runs at 0.63× power.",
-  "Limit: the model takes measured acceptance as input; it does not predict acceptance.",
-], { x: 6.3, y: 3.8, w: 6.45, h: 2.9 });
+  "Exact where it was calibrated (draft k=2); 7–11% low as the verify pass widens.",
+  "Limit: it takes measured acceptance as input; it does not predict acceptance.",
+], { x: 6.3, y: 3.85, w: 6.45, h: 1.6, fontSize: 16 });
+text(s, "Draft k=4 is slower than k=2 (1.08× vs 1.29×) yet no worse in energy: speed and energy optimise differently.", { x: 6.3, y: 5.5, w: 6.45, h: 0.9, fontSize: 14, color: C.accent5 });
 s.addNotes("60 s. The model is one line: energy ratio equals step cost over tokens accepted per step. The step cost comes from Eval 1 chat data. Given the measured acceptance it reproduces draft k=2 exactly, and it is 7 to 11 percent low for wider verification, because a verify step that checks 5 to 9 tokens costs more than the constant we calibrated. Draft k=4 is the speed-versus-energy lesson: slower than k=2, yet no worse in energy, because it runs at lower power. Be clear: the model needs acceptance as an input.");
 
 // 7 ---- quality
 s = add("CONTENT", "Talk");
 s.addText("Faster and cheaper with the same answers; FP8 is the exception", { placeholder: "title" });
 fig(s, "e5_paired_flips.png", MX, 1.5, 8.4, 3.6, "Paired per-problem changes in passing tests versus plain decoding");
-predCard(s, 9.3, 1.45, 3.45, [{ what: "speculation, pass rate", pred: "unchanged", meas: "38 = 38", verdict: "held" }, { what: "FP8 J/token, batch 1", pred: "1.00 ± 0.03", meas: "0.996", verdict: "held" }], "pc7");
-bullets(s, [
-  "Speculation and clock locking: the same 38 of 101 problems pass, at batch 1 and batch 16.",
-  "FP8 KV: 9 lost, 2 gained at batch 1 (sign test p ≈ 0.07); 11 lost, 2 gained at batch 16 (p ≈ 0.02).",
-  "At 550 tokens of context FP8 saves no energy (0.996×), so here it is all cost and no gain.",
-], { x: MX, y: 5.3, w: 12.1, h: 1.5 });
-s.addNotes("55 s. Every output was run against its tests. 38 of 101 pass with plain decoding, and it is the same 38 with any speculation setting or a locked clock: those levers are free. FP8 KV with vLLM's default scales loses 9 and gains 2 at batch 1, and 11 versus 2 at batch 16, p about 0.02 on a paired sign test. And at this short context FP8 saved no energy at all, exactly as the bytes model said: the KV cache is under 1% of the bytes moved.");
+predCard(s, 9.3, 1.45, 3.45, [{ what: "FP8 J/token, batch 1", pred: "1.00 ± 0.03", meas: "0.996", verdict: "held", kind: "test" }, { what: "FP8 J/token, batch 16", pred: "0.975 ± 0.03", meas: "1.006", verdict: "missed", kind: "test" }], "pc7");
+takeaway(s, "At batch 1, speculation and a locked clock leave the same 38 of 101 edits passing.", "FP8 KV: 9 lost, 2 gained (sign test p ≈ 0.07); 11 lost, 2 gained at batch 16 (p ≈ 0.02); and no energy saved at this context. At batch 16, speculation stays within one problem.", 5.25);
+s.addNotes("55 s. Every output was run against its tests. At batch 1, 38 of 101 pass with plain decoding, and it is the same 38 with any speculation setting or a locked clock: those levers are free. At batch 16 the baseline passes 39 and speculation stays within one problem. FP8 KV with vLLM's default scales loses 9 and gains 2 at batch 1, and 11 versus 2 at batch 16, p about 0.02 on a paired sign test. And at this short context FP8 saved no energy at all, exactly as the bytes model said: the KV cache is under 1% of the bytes moved.");
 
 // 8 ---- Triton vs FlashInfer
 s = add("CONTENT", "Talk");
 s.addText("Finding 2: the long-context penalty was the kernel, not speculation", { placeholder: "title" });
 fig(s, "e6_triton_vs_flashinfer.png", MX, 1.5, 8.4, 3.4, "Bars of energy per token with speculation on Triton vs FlashInfer at long context");
-predCard(s, 9.3, 1.45, 3.45, [{ what: "Triton, draft, 32k×4", pred: "≥ 1.5×", meas: "1.83×", verdict: "held" }, { what: "FlashInfer, draft, 32k×4", pred: "≤ 1.0×", meas: "0.72×", verdict: "held" }], "pc8");
-bullets(s, [
-  "Same model, same prompts, same 16k × 16 load: a draft model costs 1.15× on Triton and saves on FlashInfer (0.76×).",
-  "Without speculation the two backends cost the same (1.00), so the kernel only matters for the verify step.",
-  "We pinned Triton in Eval 1 and 2 to keep the backend fixed across FP16 and FP8; vLLM's own default here was not measured.",
-], { x: MX, y: 5.1, w: 12.1, h: 1.7 });
-s.addNotes("65 s. Ask the room first: at 16k context, does a draft model save or cost energy? Question: is the Eval 1 long-context penalty a property of speculation? Hypothesis: speculation's verify step sends several queries per sequence to the attention kernel, and Triton's path for that case is slow. Prediction: on FlashInfer the penalty disappears. It did: 1.15 versus 0.76 at 16k by 16, where the intervals are tight. 32k by 4 has only two repeats and wide intervals; it's the inset. Say why Triton: we pinned it in Eval 1 because vLLM silently switched backends between FP16 and FP8.");
+predCard(s, 9.3, 1.45, 3.45, [{ what: "FlashInfer, draft, 32k×4", pred: "≤ 1.0×", meas: "0.72×", verdict: "held", kind: "bound" }, { what: "Triton, draft, 32k×4", pred: "≥ 1.5×", meas: "1.83×", verdict: "held", kind: "bound", note: "design draft said ≥ 2×; interval ±0.82 (n = 2)" }], "pc8");
+takeaway(s, "At 16k × 16, a draft model costs 1.15× on Triton and saves on FlashInfer (0.75×).", "Without speculation the two backends cost the same (1.00). All cells n = 2. We pinned Triton in Eval 1 and 2 to keep the backend fixed across FP16 and FP8; vLLM's own default here was not measured.", 5.25);
+s.addNotes("65 s. Ask the room first: at 16k context, does a draft model save or cost energy? Question: is the Eval 1 long-context penalty a property of speculation? Hypothesis: speculation's verify step sends several queries per sequence to the attention kernel, and Triton's path for that case is slow. Prediction: on FlashInfer the penalty disappears. It did: 1.15 versus 0.75 at 16k by 16, where the intervals are tighter. Every cell here has two repeats; at 32k by 4 the intervals are wide. Say why Triton: we pinned it in Eval 1 because vLLM silently switched backends between FP16 and FP8.");
 
 // 9 ---- mechanism
 s = add("CONTENT", "Talk");
 s.addText("Mechanism: where the GPU time went", { placeholder: "title" });
 fig(s, "e7_kernel_time.png", MX, 1.5, 8.4, 2.9, "Stacked bars of GPU kernel time by class for three long-context configurations");
 fig(s, "e8_ncu_bound.png", 9.3, 1.4, 3.45, 3.4, "GEMM kernels memory vs compute throughput for decode and prefill");
-bullets(s, [
-  "With a draft model, Triton's attention kernel takes 90% of GPU time (41% without speculation); FlashInfer's takes 8%.",
-  "Which code path Triton takes for the 3-token verify queries is the next thing we read; that is the Eval 3 kernel question.",
-  "Decode GEMMs run at 76–86% of peak memory bandwidth and 4–25% of compute; prefill is the reverse (15% / 87%). Predicted (P1), now measured directly.",
-], { x: MX, y: 5.0, w: 12.1, h: 1.8 });
+takeaway(s, "With a draft model, Triton's attention takes 90% of GPU time; FlashInfer's takes 8%.", "Right: decode GEMMs use 76–86% of memory bandwidth and at most 25% of compute; prefill is the reverse (predicted, now measured per kernel). Which path Triton takes for verify queries is the Eval 3 question.", 5.25);
 s.addNotes("55 s. Nsight Systems at 32k by 4. Without speculation, attention is 41 percent of kernel time on Triton. Add a draft model and it jumps to 90 percent. FlashInfer with the same draft model spends 8 percent in attention. On the right, Nsight Compute counters for the matrix multiplies: decode reads memory at 76 to 86 percent of peak while compute sits at 4 to 25 percent; prefill is the opposite. Eval 1 inferred this from power; now it's measured per kernel.");
 
 // 10 ---- trade-offs
@@ -254,7 +249,7 @@ fig(s, "e2_plane_all.png", MX, 1.4, 7.7, 5.4, "Every measured configuration plac
 const tradeoffs = [
   ["n-gram × clock", "multiply within 2%: 0.30× energy at 1.95× speed (n = 3)"],
   ["draft × clock", "7–9% better than multiplying: draft steps are limited by kernel launches, not the clock"],
-  ["long context", "draft + FP8 + 1545 MHz: 0.50× energy at 1.2× speed vs the Eval 1 setup (n = 2)"],
+  ["long context", "draft + FP8 + 1545 MHz: 0.50× energy at 1.2× speed (n = 2); FP8 quality at long context is untested"],
   ["one miss", "draft × FP8 at 16k: +14% off multiplicative (n = 2, noisy acceptance)"],
 ];
 tradeoffs.forEach(([a, b], i) => {
@@ -338,7 +333,7 @@ const th = (t) => ({ text: t, options: { bold: true, color: C.accent5, fill: { c
 s.addTable([hdr.map(th), ...rowsE2.map((r) => r.map((t, j) => ({ text: t, options: { bold: j === 0 } })))],
   { x: MX, y: 1.55, w: 12.1, colW: [2.4, 1.3, 1.3, 1.25, 1.25, 1.4, 1.7, 1.5], fontSize: 14, fontFace: THEME.bodyFontFace, color: C.text1,
     border: { type: "solid", pt: 0.75, color: "E6E5E1" }, rowH: 0.48, valign: "middle", margin: 0.08 });
-text(s, "Repeat-to-repeat 95% intervals are under ±0.02 for every J/token ratio except draft k=4 at batch 16 (±0.019). Batch-16 pass rates: 38–39 for FP16 cells, 29–30 for FP8, 27–28 for FP8 + n-gram. Clock-locked cells (E4): 38/101.",
+text(s, "All J/token 95% intervals are within ±0.02 (largest: draft k=4 at batch 16, ±0.019). Batch-16 pass rates: 38–39 for FP16 cells, 29–30 for FP8, 27–28 for FP8 + n-gram. Clock-locked cells (E4): 38/101.",
   { x: MX, y: 5.6, w: 12.1, h: 0.9, fontSize: 13, color: C.accent5 });
 
 // A3 long context + FP8 quality
@@ -409,7 +404,7 @@ const litHdr = ["Our finding", "Published work", "Their claim", "Verdict"].map(t
   s.addText(`${id} · Comparison with published work (${k + 1} of 3)`, { placeholder: "title" });
   s.addTable([litHdr, ...lit.slice(a, b).map((r) => r.map((t, j) => ({ text: t, options: { bold: j === 3 } })))],
     { x: MX, y: 1.5, w: 12.1, colW: [3.0, 3.2, 3.4, 2.5], fontSize: 12, color: C.text1, border: { type: "solid", pt: 0.75, color: "E6E5E1" }, valign: "middle", margin: 0.08 });
-  if (k === 2) text(s, "Rows 1, 2 and 5 were re-checked against the full PDF text; the rest were read by our reviewer on 2026-11-17. EAGLE/Medusa acceptance figures and ML.ENERGY per-token numbers were not verified and are not used.",
+  if (k === 2) text(s, "Rows 1, 2 and 5 were re-checked against the full PDF text on 2026-11-17; each presenter should open the papers they cite. EAGLE/Medusa acceptance figures and ML.ENERGY per-token numbers were not verified and are not used.",
     { x: MX, y: 5.9, w: 12.1, h: 0.7, fontSize: 12, color: C.accent5 });
 });
 
@@ -419,7 +414,7 @@ s.addText("A9 · Threats to validity, and how we answer them", { placeholder: "t
 const threats = [
   ["Best-case workload", "Whole-file rewrites favour lookup. On chat, n-gram acceptance was 3% and it cost energy. Diff-style edits are on the Eval 3 list."],
   ["GPU energy only", "The n-gram proposer runs on the CPU. The GPU saves 396 J per edit; a CPU core at tens of watts for a shorter run can't close that. RAPL is on the Eval 3 list."],
-  ["Thin cells", "E3 32k × 4, E3b and E2b have n = 1–2; the headline uses 16k × 16 where intervals are tight."],
+  ["Thin cells", "All E3 and E3b cells are n = 2 and E2b is n = 1; the headline uses 16k × 16, where the intervals are tighter."],
   ["What ± means", "Repeat noise on one deterministic workload. Quality uses a paired sign test over problems, never pooled repeats."],
   ["One GPU, one model, unmodified vLLM", "The models are in bytes and steps, so they make testable predictions for other sizes; untested so far."],
   ["Uncalibrated FP8", "vLLM 0.32 removed on-the-fly scale calculation; calibrated scales are the first FP8 test for Eval 3."],
