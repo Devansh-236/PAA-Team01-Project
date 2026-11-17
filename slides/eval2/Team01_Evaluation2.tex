@@ -1,10 +1,10 @@
 % Team01 -- Evaluation 2 talk (Beamer).  Build:  cd slides/eval2 && tectonic Team01_Evaluation2.tex
-% Speaker notes: build Team01_Evaluation2_notes.tex (same slides, each with its notes on the right half).
+% Speaker notes: build Team01_Evaluation2_notes.tex (same slides, each talk slide followed by its notes page; scripts match Team01_Evaluation2_speaker_notes.md).
 % Figures: python3 analysis/beamer_figs.py (figures/eval2/beamer/*.pdf); appendix also uses figures from analysis/e_figs.py and analysis/deck_figs.py.
 % Every number comes from results/rtxpro6000_g4_eval2/summary_eval2.json, s5t/passrate.json, docs/eval2/*.json or results/rtxpro6000_g4/summary.json.
 \newif\ifnotes \notesfalse \ifdefined\withnotes\notestrue\fi
 \documentclass[aspectratio=169,10pt]{beamer}
-\ifnotes\setbeameroption{show notes on second screen=right}\fi
+\ifnotes\setbeameroption{show notes}\fi
 \usepackage{fontspec}
 \setsansfont{Arial}
 \newfontfamily\headfont{Georgia}
@@ -59,7 +59,7 @@
 {\small Devansh Varshney \textperiodcentered{} Aryan Chaudhary \textperiodcentered{} Paarth Jindal\par}
 \vspace{0.1cm}
 {\scriptsize\color{muted}Team01 \textperiodcentered{} Programming AI Accelerators \textperiodcentered{} Evaluation 2 \textperiodcentered{} github.com/Devansh-236/PAA-Team01-Project\par}
-\note{20 s. Team and topic: the GPU energy of generating code edits with a language model, and which serving settings reduce it without changing whether the code works.}
+\note{15 s. We're Team 01: Devansh, Aryan and Paarth. Our question is simple: how much GPU energy does a language model spend to edit code, and which serving settings cut that energy without breaking the code?}
 \end{frame}}
 
 % =====================================================================================================  1. PURPOSE
@@ -91,7 +91,7 @@
 \end{tikzpicture}
 \end{column}
 \end{columns}
-\note{40 s. An LLM reads the prompt once (prefill) and then writes the answer one token at a time (decode). Each decode step reads every weight of the model from memory to produce a single token, so decode is limited by memory, not arithmetic, and it is where almost all the energy goes: 1.5 J per token against 0.012 J for prefill. Our metric is energy per generated token, which is power divided by speed. Datacenters are power-limited, so this is the number that matters.}
+\note{40 s. A language model answers in two phases. Prefill reads the whole prompt in one pass. That's a lot of arithmetic, so it's limited by compute. Decode then writes the answer one token at a time. Every single step re-reads all 6 GB of the model's weights from memory to produce one token, so decode is limited by memory. Decode is where the energy goes: about 1.5 joules per token, against 0.012 for prefill. Our metric is energy per generated token, which is just power divided by speed. For code edits we also report joules per edit. Why it matters: AI datacenters are limited by power. Fewer joules per token means more answers per watt.}
 \end{frame}
 
 % =====================================================================================================  2. LEVERS
@@ -112,7 +112,7 @@
 \vspace{0.15cm}
 
 {\scriptsize\color{ink2}\textbf{Operating point, not a lever:} \emph{batch} = requests processed together; \emph{context} = tokens the model has already seen. Both change how much each lever can save, so we always compare levers at the same batch and context. \emph{Acceptance} = share of guessed tokens the big model keeps.}
-\note{50 s. These are the knobs we can turn without retraining the model. Power cap and clock control the hardware; FP8 KV changes how the attention memory is stored; speculative decoding guesses several tokens and verifies them in one big-model step, either with a small draft model or by copying from the prompt; the attention kernel is which piece of GPU code does attention. Batch and context are the operating point: they decide how much a lever can save.}
+\note{45 s. These are the settings we can change without retraining the model. Five of them: Power cap: the most power the GPU may draw. It only does anything if the GPU actually reaches it. Locked SM clock: fixes the GPU core frequency lower than its normal boost. Less power per step, but slower steps. FP8 KV cache: the KV cache is the model's memory of every earlier token, read on every step. FP8 stores it in 8 bits instead of 16, so each step reads fewer bytes. Speculative decoding: guess the next few tokens cheaply, then the big model checks all of them in one step and keeps those it agrees with. Two ways to guess: a small draft model; prompt lookup, which copies from the prompt. The output doesn't change, because the big model checks everything. Attention kernel: which piece of GPU code computes attention, Triton or FlashInfer. Batch (requests together) and context (tokens already seen) aren't levers. They're the operating point, and they decide how much a lever can save. "Acceptance" means the share of guesses the big model keeps.}
 \end{frame}
 
 % =====================================================================================================  3. EVAL 1
@@ -130,7 +130,7 @@
 \end{itemize}
 \end{column}
 \end{columns}
-\note{45 s. Eval 1 measured each lever on chat prompts. Caps do nothing for decode because decode never reaches them; a locked clock saves 16 percent. FP8 only saves at long context. Speculation helped one request at a time, prompt lookup was useless on chat because answers do not copy the prompt, and at long context speculation doubled the energy, which we suspected was the attention kernel. The best combination was 0.58, on only two repeats.}
+\note{40 s. In Eval 1 we measured each lever on chat prompts with Qwen2.5-3B on the RTX PRO 6000. Power cap: did nothing for decode, because decode only draws about 286 of 600 watts and never reaches the cap. Locked clock: did work, 0.84×. FP8: saved only when the KV cache was large: nothing at 2k context, 0.63× at 32k. Speculation: helped one request at a time (0.80×). But prompt lookup was useless on chat, because chat answers don't copy the prompt. Long context: speculation doubled the energy, and we suspected the attention kernel. Best combination: 0.58×, but only on two repeats.}
 \end{frame}
 
 % =====================================================================================================  4. EVAL 2 PLAN + GOAL
@@ -163,7 +163,7 @@
 \end{block}
 \end{column}
 \end{columns}
-\note{45 s. Eval 1 left seven questions, and Eval 2 was built to answer them: move to code edits with tests, try prompt lookup where outputs copy inputs, vary the number of guessed tokens, settle Triton versus FlashInfer, test FP8 at long context and its quality, combine levers with a locked clock, and profile. Our goal: the fewest joules per code edit without changing which edits pass, and an explanation for every result.}
+\note{35 s. Eval 1 left open questions, and Eval 2 was built to answer them: Move to code edits with tests, which is what coding assistants actually run. Try prompt lookup where the output copies the input. Vary how many tokens we guess. Settle whether the long-context penalty is speculation or the kernel. Test FP8 at long context, and its quality. Combine levers with a locked clock. Profile the kernels. Our goal: the fewest joules per code edit without changing which edits pass their tests, and an explanation for every result.}
 \end{frame}
 
 % =====================================================================================================  5. MODEL + DATASET SWAP
@@ -186,7 +186,7 @@ Coder-3B $\div$ Qwen2.5-3B decode energy: \textbf{0.999 $\pm$ 0.010} (1 request)
 \end{block}
 \end{column}
 \end{columns}
-\note{45 s. We switched to a coding model and a code-editing dataset with tests. The danger is that Eval 1 no longer applies. The two models have identical shapes, so each step reads the same bytes and should cost the same energy; we measured both side by side: 1.448 against 1.450 joules per token, a ratio of 0.999, and the same power split between prefill and decode. So Eval 1 carries over, and every new result is measured against plain decoding on the new workload.}
+\note{35 s. What changed: Model: Qwen2.5-Coder-3B, a model trained for code, with a 0.5B Coder draft model. Dataset: CanItEdit, 105 code edits, each with hidden tests. For long context we used real Python source code. The risk: Eval 1's results might no longer apply. The check: the two models have exactly the same architecture, so every step reads the same 6 GB and should cost the same. We ran both in the same session, alternating, three repeats. Decode energy: 1.448 against 1.450 joules per token, a ratio of 0.999. Power split between prefill and decode: identical. So Eval 1 carries over. Every new number is measured against plain decoding on the new workload.}
 \end{frame}
 
 % =====================================================================================================  6. TWO MODELS
@@ -215,7 +215,7 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 \end{columns}
 \vspace{0.15cm}
 {\footnotesize\color{ink2}From these two models we wrote \textbf{23 numeric predictions before the GPU run}; a script grades them afterwards. The scorecard comes at the end.}
-\note{40 s. Two models do all the explaining. One: a decode step's energy follows the bytes it reads, weights plus KV cache, so FP8, which halves only the KV part, can only help when the KV cache is big. Two: a speculative step costs more than an ordinary one but can produce several tokens, so the energy ratio is step cost divided by tokens per step; the costs come from Eval 1. We used these to write 23 predictions before the run.}
+\note{40 s. Two models do all the explaining. One: energy follows bytes moved. Each decode step reads the weights plus the KV cache. Eval 1 measured about 291 picojoules per byte, with an almost perfect fit. FP8 halves only the KV part, so it can only help when the KV cache is a big share of the bytes: long context or many requests. Two: speculation. A speculative step costs more than an ordinary step but can produce several tokens. The energy ratio is simply step cost divided by tokens per step. We calibrated the step costs on Eval 1: prompt lookup: 1.07, because its guessing runs on the CPU; draft model: 1.77 with two guesses, 2.55 with four. From these we wrote 23 numeric predictions before the run. The scorecard comes at the end.}
 \end{frame}
 
 % =====================================================================================================  7. PIPELINE
@@ -238,7 +238,7 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 \vspace{0.2cm}
 
 {\footnotesize\color{ink2}\textbf{Fairness:} settings run in shuffled order; 2--3 repeats; results are always paired with plain decoding from the same repeat. \textbf{Before any GPU time:} the whole pipeline ran on a fake vLLM and fake GPU tools (55 automated tests). \textbf{The real run:} 7 experiments, 5.4 GPU-hours on one Colab RTX PRO 6000.}
-\note{50 s. Six steps. Build prompts from CanItEdit and long Python files. Start a fresh vLLM engine with one setting. Warm up, then time all 105 edits. Read the GPU's own energy counter at the start and end, and sample power every 20 ms. Run every generated file against its tests. Then turn everything into ratios against plain decoding from the same repeat, grade the predictions, and profile the kernels. We shuffled the order, repeated everything, and tested the whole pipeline on a fake GPU before spending any GPU time.}
+\note{40 s. Six steps: Build the prompts: a file plus an instruction, asking for the whole edited file. Start a fresh vLLM engine with one lever setting, so nothing carries over between settings. Warm up, then time all 105 edits back to back. Read the GPU's own energy counter at the start and end, and sample power every 20 milliseconds. That gives joules per token and per edit. Run every generated file against its tests in an isolated process. 101 of the 105 tasks can tell a right edit from a wrong one. Turn everything into ratios against plain decoding from the same repeat, grade the predictions, and profile the kernels. For fairness, we shuffled the order and repeated everything. The whole pipeline was tested on a fake GPU, 55 automated tests, before we spent any GPU time. The real run took 5.4 GPU-hours.}
 \end{frame}
 
 % =====================================================================================================  8. RESULT: ENERGY PER EDIT
@@ -250,7 +250,7 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 \item \textbf{The draft model must compute its guesses.} Running the small model every step costs extra, so it saves less (0.60$\times$).
 \item \textbf{FP8 has nothing to shrink}: for a short edit the KV cache is tiny next to the weights. \textbf{With 16 requests} each token is already cheaper, so savings shrink, but they still add up: 544 $\rightarrow$ 102 $\rightarrow$ 38.5\,J.
 }
-\note{60 s. GPU energy per edit. Plain decoding 544 J; prompt lookup with k = 8: 148 J, 3.7 times less. The reason: an edited file mostly repeats the original, so copying from the prompt guesses right, 4.4 tokens per step at almost no extra cost. The draft model guesses well too, but every step pays for running the small model. FP8 does nothing because a short edit's KV cache is tiny. With 16 requests at once the savings shrink but still stack with batching.}
+\note{45 s. This is GPU energy per code edit. Plain decoding: 544 joules. Prompt lookup with 8 guesses: 148 joules, 3.7 times less. Why: an edited file is mostly the original file again. Prompt lookup guesses by copying from the prompt, so its guesses are usually right. One big-model step gives three to four tokens instead of one. The draft model also guesses well, but it has to run the small model every step, so it saves less: 0.60×. FP8 has nothing to shrink: for a short edit the KV cache is tiny next to the weights. With 16 requests at once, each token is already cheaper, so the savings shrink. But they still add up: 544, then 102 with batching, then 38.5 joules with lookup on top.}
 \end{frame}
 
 % =====================================================================================================  9. WHY SPECULATION PAYS
@@ -271,7 +271,7 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 }
 \end{column}
 \end{columns}
-\note{50 s. The diamond is what one speculative step costs, in ordinary steps; the dot is how many tokens it produces. The ratio of the two is the energy. It is exact for the draft model with two guesses, and 7 to 11 percent optimistic when more tokens are verified at once. Draft k = 4 shows speed and energy are different: it is slower than k = 2 but no more expensive, because it draws less power.}
+\note{30 s (optional slide). The diamond is what one speculative step costs, counted in ordinary steps. The dot is how many tokens it actually produces. Energy is roughly cost divided by tokens. It's exact for the draft model with two guesses: predicted 0.60, measured 0.60. When more tokens are checked at once, the measured energy is 7 to 11 percent above the model, because checking 5 to 9 tokens costs a bit more than one ordinary step. Draft with four guesses is slower than with two, yet uses no more energy: it draws less power. Speed and energy are different things.}
 \end{frame}
 
 % =====================================================================================================  10. QUALITY
@@ -283,7 +283,7 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 \item \textbf{A locked clock changes speed, not arithmetic}, so the outputs are identical.
 \item \textbf{FP8 rounds the stored keys and values}; small numeric changes flip some token choices and the code comes out different: 9 edits lost, 2 gained ($p \approx 0.07$); with 16 requests, 11 lost and 2 gained ($p \approx 0.02$).
 }
-\note{50 s. Each square is one task; black passes. Prompt lookup, the draft model and the locked clock give the identical pattern: the same 38 tasks pass. That is expected: speculation is verified by the big model, and the clock does not change any arithmetic. FP8 does change numbers, and nine edits that passed now fail while two new ones pass.}
+\note{35 s. Each square is one task; black means its tests pass. Plain decoding, prompt lookup, the draft model and the locked clock give the identical pattern: the same 38 tasks pass. That's expected: in speculation the big model checks every guess and keeps only what it would have written anyway. The clock changes speed, not arithmetic. FP8 is different. It rounds the stored keys and values, small numeric changes flip some token choices, and the code comes out different: nine edits lost and two gained.}
 \end{frame}
 
 % =====================================================================================================  11. LONG CONTEXT: KERNEL
@@ -296,7 +296,7 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 \item \textbf{FlashInfer handles it efficiently}, so the same speculation saves (0.72--0.90$\times$). Without speculation both kernels cost the same (1.00): Eval 1's penalty was the kernel.
 \item \textbf{Why the draft model beats prompt lookup here, unlike Result 1}: in edits lookup wins because the answer copies the prompt; here the model writes new code, so lookup keeps only 18--25\% of its guesses (draft: 78--82\%) and still pays to check 4 per step.
 }
-\note{60 s. Ask first: at 16k context, does a draft model save energy or cost it? On Triton it costs, 1.15 times; on FlashInfer it saves, 0.75. Without speculation the two kernels cost the same, so the difference is only in how they handle the verification step, which sends several tokens per request to attention. Eval 1's long-context penalty was the kernel. Note the task: here the model continues a code file instead of editing it, so prompt lookup has little to copy and the draft model wins; in edits, even with a 16k shared context (appendix A15), lookup wins again.}
+\note{45 s. Ask the room first: "At 16k context, does a draft model save energy or cost it?" The task: the model continues 16 to 32 thousand tokens of Python code. Each bar is against plain decoding on the same kernel. On Triton, speculation costs energy: 1.15 times at 16k. On FlashInfer, the same speculation saves: 0.75. Why: checking guesses sends several tokens per request to attention at once, and Triton handles that case slowly at long context. Without speculation both kernels cost exactly the same, so Eval 1's penalty was the kernel, not speculation. Note that here the draft model beats prompt lookup, unlike Result 1. In edits lookup wins because the answer copies the prompt. Here the model writes new code, so lookup keeps only about a quarter of its guesses.}
 \end{frame}
 
 % =====================================================================================================  12. LONG CONTEXT: PROFILE
@@ -313,7 +313,7 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 \item \textbf{At long context, attention (reading the KV cache) is a big share of the work} even on FlashInfer, so shrinking the KV cache should pay off: the next slide.
 \end{itemize}\vspace{-0.05cm}
 \end{block}
-\note{45 s. Nsight Systems at 32k context with four requests. Without speculation, attention is 41 percent of GPU time on Triton. Add the draft model and it takes 90.5 percent. FlashInfer with the same draft model spends 34.5 percent. And the matrix multiplications read memory near peak bandwidth while using little compute, which is exactly what the bytes model assumes.}
+\note{30 s (optional slide). This is Nsight Systems at 32k context. On Triton without speculation, attention is 41 percent of GPU time. Add the draft model and it jumps to 90.5 percent. FlashInfer with the same draft model: 34.5 percent. What this tells us: the penalty sits in one kernel, not in speculation itself. The fix is choosing the kernel, which becomes a rule for Eval 3. At long context, reading the KV cache is a big share of the work even on FlashInfer. So shrinking the KV cache should pay off, which is the next slide.}
 \end{frame}
 
 % =====================================================================================================  13. LONG CONTEXT: FP8 + STACKS
@@ -326,7 +326,7 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 \item \textbf{Each lever acts on something different}: speculation on the number of steps, FP8 on bytes per step, the clock on power. So their effects multiply, down to \textbf{0.50$\times$}.
 \item FP8 still changes outputs, and at long context its effect on tests was not measured.
 }
-\note{50 s. At long context the KV cache is as large as the weights or larger, so FP8, which halves it, saves 21 to 28 percent, exactly as the bytes model predicted. Speculation on FlashInfer, FP8 and a locked clock each act on a different part of the cost, so together they reach half the energy of the Eval 1 setup, while still running faster.}
+\note{35 s. At long context the KV cache is as large as the weights or larger: 4.7 GB and 9.4 GB, against 6.2 GB of weights. FP8 halves it and saves 21 to 28 percent, just as the bytes model predicted: 0.78 and 0.70 predicted, 0.79 and 0.72 measured. Each lever acts on something different: speculation on the number of steps, FP8 on bytes per step, the clock on power. So their effects multiply, down to half the energy of the Eval 1 setup.}
 \end{frame}
 
 % =====================================================================================================  14. CLOCK + COMBINING
@@ -343,7 +343,7 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 }
 \end{column}
 \end{columns}
-\note{50 s. Locking the clock alone saves 14 percent for 7 percent less speed; going lower saves nothing more because the fixed power is paid for longer. Combined with speculation the two simply multiply, because one reduces steps and the other reduces power per step: lookup plus the clock reaches 0.30 times the energy at 2.2 times the speed. It is a trade, not free: it is slower than lookup alone.}
+\note{35 s. Each group has three bars: the default clock, 1800 megahertz, and 1545. Speed is printed under each bar. Locking the clock alone saves 14 percent for 7 percent less speed. A lower clock lowers voltage, so each step uses less power. But each step also takes longer, and the GPU's fixed power is paid for longer. That's why 1545 saves no more than 1800 and is slower. With speculation, the two simply multiply, because one cuts the number of steps and the other cuts power per step. Prompt lookup plus the clock: 0.30 times the energy at 2.2 times the speed. The draft model gains 7 percent more than the product. Our hypothesis is that its steps wait on kernel launches, which a lower clock doesn't slow.}
 \end{frame}
 
 % =====================================================================================================  15. SCORECARD
@@ -355,7 +355,7 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 \item \textbf{FP8 with 16 short requests}: the model expected a 2.5\% saving; the work of converting FP8 values back likely costs about as much as the bytes saved.
 \item \textbf{Draft $\times$ FP8 at 16k}: acceptance differed between the two text samples, so the product drifted 14\%. {\color{ink2}\dag{} = added mid-run, from Eval 1 data only.}
 }
-\note{45 s. Every row is a number with a tolerance, written before the run from the two models. Six land clearly inside, two on the edge, one clearly outside. The misses are explainable: the tiny FP8 saving at short context is eaten by conversion work, and the stacking test at 16k had acceptance that varied between samples. The 14 looser one-sided bounds are in the appendix.}
+\note{30 s (optional slide). Every row is a number with a tolerance, written before the run from our two models. The box is the allowed range; the dot is what we measured. Six land clearly inside, two on the edge, one clearly outside. The misses are explainable: At short context the model expected a tiny 2.5 percent saving from FP8, and the work of converting FP8 values back likely eats it. The stacking test at 16k drifted because acceptance varied between the two text samples. The 14 looser one-sided bounds are in the appendix.}
 \end{frame}
 
 % =====================================================================================================  16. WHAT REMAINS
@@ -390,7 +390,7 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 \end{itemize}
 \end{column}
 \end{columns}
-\note{40 s. Established means measured with a cause. Suggestive means a real signal on thin evidence. Open means not yet measured: CPU energy, diff-style edits, FP8 quality at long context, other models.}
+\note{25 s. This answers the rubric question directly. Established, meaning measured with a cause: speculation cuts edit energy with the same tests passing; the long-context penalty is the kernel; FP8 follows bytes moved; decode is memory-bound. Suggestive, meaning a real signal on thin evidence: the FP8 boundary-layer fix (perplexity only); edits with a shared repository context (one repeat); the draft-times-FP8 stacking. Open: diff-style edits; FP8 quality at long context; other models and GPUs; predicting acceptance before running.}
 \end{frame}
 
 % =====================================================================================================  17. EVAL 3 WHY
@@ -420,7 +420,7 @@ Long context & FlashInfer + draft (+ FP8) + clock: 0.50--0.64$\times$ & \color{b
 \end{columns}
 \vspace{0.05cm}
 {\scriptsize\color{muted}$\approx$ = estimated by multiplying measured ratios (chat numbers from Eval 1).}
-\note{60 s. The data says no single setting wins: prompt lookup is best for edits but costs energy on batched chat; speculation saves at long context only on FlashInfer. A fixed setting is a bet on the traffic. Choosing per request type beats the best fixed setting by 7 to 13 percent in our estimate and avoids every backfire. It is a real implementation built on our models, which is what Eval 3 asks for, and it needs no new kernel.}
+\note{45 s. Eval 2 shows that the best lever depends on the request, and the wrong one backfires: for code edits, prompt lookup plus the clock is best, at 0.30×; for chat, the draft model is better; with 16 chat requests, prompt lookup actually costs energy; at long context, speculation on Triton costs up to twice the energy. So one fixed setting is a bet on the traffic. Choosing per request type beats the best fixed setting by 7 to 13 percent in our estimate. Which fixed setting is best even flips with the traffic mix. Why this direction: It turns our two models into a working system, a proposed implementation against stock vLLM, which is what Eval 3 asks for. Every number it needs is already measured. Fixing Triton's kernel instead is less useful, since FlashInfer already avoids the problem.}
 \end{frame}
 
 % =====================================================================================================  18. EVAL 3 PLAN
@@ -444,7 +444,7 @@ Long context & FlashInfer + draft (+ FP8) + clock: 0.50--0.64$\times$ & \color{b
 \item \textbf{Reported}: energy per request, latency, and tests passed.
 \end{itemize}\vspace{-0.05cm}
 \end{block}
-\note{50 s. The policy predicts the energy of each combination from our models, chooses the cheapest that meets latency and quality rules, runs it, and corrects itself from measured acceptance. We will compare it with stock vLLM, the best fixed setting and an oracle on mixed traffic at the same load.}
+\note{30 s. The policy runs in four steps: Predict the energy of each lever combination for a request type, using our two models. Choose the cheapest one that meets a latency target and the quality rules, such as never speculating on Triton at long context. Act: run it, and set the clock to spend any spare speed. Correct: if acceptance falls below break-even, fall back to plain decoding. We'll test it on mixed traffic against stock vLLM, the best fixed setting and an oracle, at the same total load, reporting energy, latency and tests passed.}
 \end{frame}
 
 % =====================================================================================================  19. SUMMARY
@@ -458,7 +458,7 @@ Long context & FlashInfer + draft (+ FP8) + clock: 0.50--0.64$\times$ & \color{b
 \end{enumerate}
 \vspace{0.4cm}
 {\centering\large\headfont Questions?\par}
-\note{30 s. Five sentences, then questions.}
+\note{20 s. Five points: On code edits, speculation cuts energy per edit to between a quarter and 60 percent, with the same tests passing. The long-context penalty was the attention kernel, not speculation. FP8 is the only lever that changes answers, and it only saves energy at long context. Levers multiply because they act on different costs. Eval 3 builds a policy that picks the lever combination per request type. Thank you; we're happy to take questions.}
 \end{frame}
 
 % =====================================================================================================  APPENDIX
