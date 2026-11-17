@@ -43,12 +43,12 @@ def plane_points():
     P = []   # (label, x speed, y power, lever colour, marker, label offset)
     P.append(("no speculation", 1.0, 1.0, C["base"], "o", (-10, 8), "right"))
     for cell, lab, lev, off, ha in (("draft2_fp16kv", "draft k=2", "draft", (8, 2), "left"), ("draft4_fp16kv", "draft k=4", "draft", (8, -6), "left"),
-                                    ("ngram4_fp16kv", "n-gram k=4", "ngram", (0, -22), "center"), ("ngram8_fp16kv", "n-gram k=8", "ngram", (-10, 8), "right")):
+                                    ("ngram4_fp16kv", "lookup k=4", "ngram", (0, -22), "center"), ("ngram8_fp16kv", "lookup k=8", "ngram", (-10, 8), "right")):
         P.append((lab, m(e2(cell, "edit_b1", "speed_ratio")), m(e2(cell, "edit_b1", "power_ratio")), C[lev], "o", off, ha))
     for spec, lev in (("none", "clock"), ("ngram4", "ngram"), ("draft2", "draft")):
         g = S["e4"][spec]["clk1545"]
         x, j = m(g["speed_vs_600"]), m(g["J_ratio_vs_600"])
-        lab = {"none": "1545 MHz", "ngram4": "n-gram k=4 + 1545 MHz", "draft2": "draft k=2 + 1545 MHz"}[spec]
+        lab = {"none": "1545 MHz", "ngram4": "lookup k=4 + 1545 MHz", "draft2": "draft k=2 + 1545 MHz"}[spec]
         off = {"none": (-6, 8), "ngram4": (8, -12), "draft2": (0, -22)}[spec]
         P.append((lab, x, j * x, C[lev], "o", off, {"none": "right", "ngram4": "left", "draft2": "center"}[spec]))
     return P
@@ -98,7 +98,7 @@ def plane(filled):
         ax.scatter([x], [y], s=70, marker=mk, facecolor="#fcfcfb" if hollow else col, edgecolor=col, linewidths=2 if hollow else 1.5, zorder=4)
         ax.annotate(lab, (x, y), xytext=off, textcoords="offset points", color=INK2, fontsize=fs(9), ha=ha)
     leg = [Line2D([], [], marker="o", linestyle="", color=C[k], markersize=8, label=n) for k, n in
-           (("base", "baseline"), ("ngram", "n-gram speculation"), ("draft", "draft-model speculation"), ("clock", "locked clock"), ("fp8", "FP8 KV"))]
+           (("base", "baseline"), ("ngram", "prompt lookup"), ("draft", "draft-model speculation"), ("clock", "locked clock"), ("fp8", "FP8 KV"))]
     leg += [Line2D([], [], marker="o", linestyle="", color=MUTED, markersize=8, label="code edits, batch 1"),
             Line2D([], [], marker="s", linestyle="", markerfacecolor="#fcfcfb", markeredgecolor=MUTED, markeredgewidth=2, markersize=8,
                    label="long context (vs Eval 1 stock setup)")]
@@ -110,7 +110,7 @@ def plane(filled):
 # ---------------- J per edit ----------------
 def j_per_edit():
     cells = [("none_fp16kv", "no speculation", "base"), ("none_fp8kv", "FP8 KV", "fp8"), ("draft2_fp16kv", "draft k=2", "draft"),
-             ("draft4_fp16kv", "draft k=4", "draft"), ("ngram4_fp16kv", "n-gram k=4", "ngram"), ("ngram8_fp16kv", "n-gram k=8", "ngram")]
+             ("draft4_fp16kv", "draft k=4", "draft"), ("ngram4_fp16kv", "lookup k=4", "ngram"), ("ngram8_fp16kv", "lookup k=8", "ngram")]
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.8), gridspec_kw={"width_ratios": [1.6, 1]}, sharey=True)
     for ax, ph, title in ((axes[0], "edit_b1", "one request at a time (batch 1)"), (axes[1], "edit_b16", "batch 16")):
         ys = list(range(len(cells)))[::-1]
@@ -136,7 +136,7 @@ def model_vs_measured():
     ax.plot([0.2, 0.7], [0.2, 0.7], color=MUTED, linestyle=(0, (4, 3)), linewidth=1.2)
     ax.text(0.655, 0.665, "model = measured", color=MUTED, fontsize=fs(9), ha="center", va="bottom", rotation=45)
     for cell, lab, lev, off in (("draft2_fp16kv", "draft k=2", "draft", (-6, 10)), ("draft4_fp16kv", "draft k=4", "draft", (-8, -18)),
-                                ("ngram4_fp16kv", "n-gram k=4", "ngram", (10, -4)), ("ngram8_fp16kv", "n-gram k=8", "ngram", (10, -4))):
+                                ("ngram4_fp16kv", "lookup k=4", "ngram", (10, -4)), ("ngram8_fp16kv", "lookup k=8", "ngram", (10, -4))):
         d = e2(cell, "edit_b1", "J_ratio")
         x = e2(cell, "edit_b1", "model_J")
         ax.errorbar([x], [m(d)], yerr=[ci(d)], fmt="o", color=C[lev], markersize=9, mec="#fcfcfb", mew=1.5, ecolor=C[lev], capsize=2, zorder=3)
@@ -157,10 +157,10 @@ def passed(key):
 
 def flips():
     base = passed("s5d/r1_none_fp16kv/edit_b1")
-    rows = [("n-gram k=8", "s5d/r1_ngram8_fp16kv/edit_b1", "ngram"), ("n-gram k=4", "s5d/r1_ngram4_fp16kv/edit_b1", "ngram"),
+    rows = [("lookup k=8", "s5d/r1_ngram8_fp16kv/edit_b1", "ngram"), ("lookup k=4", "s5d/r1_ngram4_fp16kv/edit_b1", "ngram"),
             ("draft k=2", "s5d/r1_draft2_fp16kv/edit_b1", "draft"), ("draft k=4", "s5d/r1_draft4_fp16kv/edit_b1", "draft"),
             ("1545 MHz clock", "s5f/r1_none_clk1545/edit_b1", "clock"), ("FP8 KV", "s5d/r1_none_fp8kv/edit_b1", "fp8"),
-            ("FP8 KV + n-gram k=4", "s5d/r1_ngram4_fp8kv/edit_b1", "fp8")]
+            ("FP8 KV + lookup k=4", "s5d/r1_ngram4_fp8kv/edit_b1", "fp8")]
     fig, ax = plt.subplots(figsize=(8.6, 3.9))
     ys = list(range(len(rows)))[::-1]
     for y, (lab, key, lev) in zip(ys, rows):
@@ -187,12 +187,12 @@ def flips():
 def backends():
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.9), sharey=True)
     for ax, ph, title in ((axes[0], "ctx_b16_16k", "16k context × batch 16 (n = 2)"), (axes[1], "ctx_b4_32k", "32k × batch 4 (n = 2, wide intervals)")):
-        for i, (spec, lab) in enumerate((("draft2", "draft k=2"), ("ngram4", "n-gram k=4"))):
+        for i, (spec, lab) in enumerate((("draft2", "draft k=2"), ("ngram4", "lookup k=4"))):
             for j, (be, bl, hatch) in enumerate((("TRITON_ATTN", "Triton", ""), ("FLASHINFER", "FlashInfer", "//"))):
                 d = S["e3"][be][spec][ph]["J_ratio"]
                 x = i * 2.6 + j
                 col = C["draft"] if spec == "draft2" else C["ngram"]
-                ax.bar(x, m(d), width=0.85, color=col if be == "TRITON_ATTN" else "#fcfcfb", edgecolor=col, linewidth=2, hatch=hatch,
+                ax.bar(x, m(d), width=0.85, color=col, alpha=1.0 if be == "TRITON_ATTN" else 0.45, linewidth=0,
                        yerr=ci(d), error_kw=dict(ecolor=INK2, lw=1, capsize=2))
                 ax.text(x + 0.08, m(d) + 0.04, f"{m(d) + 1e-9:.2f}", ha="left", va="bottom", color=INK, fontsize=fs(10))
                 ax.text(x, -0.13, bl, ha="center", va="top", color=INK2, fontsize=fs(9))
@@ -258,13 +258,13 @@ def fp8_quality():
         for i, (k, wl) in enumerate(wins):
             v = E[kv]["ratio_vs_fp16"][k]
             x = i * 2.6 + j
-            ax.bar(x, (v - 1) * 100, width=0.85, color=col if fill else "#fcfcfb", edgecolor=col, linewidth=2, hatch="" if fill else "//")
+            ax.bar(x, (v - 1) * 100, width=0.85, color=col, alpha=1.0 if fill else 0.45, linewidth=0)
             ax.text(x, (v - 1) * 100 + 0.5, f"+{(v - 1) * 100:.1f}%", ha="center", color=INK, fontsize=fs(9))
     ax.set_xticks([i * 2.6 + 0.5 for i in range(len(wins))]); ax.set_xticklabels([w[1] for w in wins])
     ax.set_ylabel("perplexity increase (%)"); ax.set_ylim(0, 28)
     ax.grid(axis="x", visible=False)
     ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=C["fp8"], label="FP8 KV"),
-                       plt.Rectangle((0, 0), 1, 1, facecolor="#fcfcfb", edgecolor=C["fp8"], hatch="//", linewidth=2,
+                       plt.Rectangle((0, 0), 1, 1, facecolor=C["fp8"], alpha=0.45, linewidth=0,
                                      label="FP8, layers 0, 1, 34, 35 kept in FP16")], loc="upper left", fontsize=fs(9))
     ax.set_title("FP8's error sits in 4 of 36 layers (Coder-3B perplexity)", fontsize=fs(12))
     return save(fig, "e9_fp8_quality")

@@ -174,17 +174,15 @@ The oracle beats the best fixed setup by 7–13%, and **which fixed setup is bes
 
 Positioning: TurboSpec (arXiv:2406.14066) adapts speculation length; DynamoLLM (arXiv:2408.00741) adapts instances, parallelism and GPU frequency. To our knowledge neither chooses speculation method, KV precision and clock jointly per request type. Check both papers' scope before saying this on the poster.
 
-### Proposed implementation, Option B: fix the Triton verify path (kernel work)
+### Decision (2026-11-17): Option A is the Eval 3 implementation
 
-With speculation at 32k, Triton's attention kernel takes 90% of GPU time, against 8% for FlashInfer. A Triton attention variant, or the right path choice, for short multi-token verify queries is a real kernel contribution and fits a course on programming AI accelerators. **Baseline:** stock Triton backend. **Proposed:** our kernel or path selection. **Metric:** J/token and kernel time at 16k–32k with speculation, against both stock Triton and FlashInfer. **Risk:** higher, because it touches vLLM internals. **The obvious objection:** FlashInfer already gives 0.72×, so why not just switch backend? B is worth doing only if the 1-day read of the installed `triton_unified_attention.py` and upstream vLLM answers three questions favourably: (1) which backend vLLM picks by default on this GPU (if FlashInfer, the Triton problem matters only to people who pin Triton, as we did); (2) which code path the verify step takes in 0.32; (3) whether upstream main has already changed that path (if so, B collapses into "upgrade vLLM").
-
-**Decision:** made after that 1-day read, not before. B is closer to the course topic and has a large measured gap, but it may already be solved upstream or matter only for a pinned backend. A is safer, and its gain over a fixed setup is 7–13% plus backfire avoidance.
+The team chose the lever-selection policy. Fixing the Triton verify path (formerly Option B) is **not pursued**. The Triton result stays an Eval 2 finding, and in the policy it becomes a rule: never speculate on Triton at long context.
 
 ### Experiments for completeness
 
 | # | Experiment | Closes |
 |---|---|---|
-| 1 | Option B: patched Triton verify path vs stock Triton vs FlashInfer, 16k–32k with speculation, n ≥ 3. Option A: policy vs best fixed setup vs oracle on a mixed trace at equal total load, n ≥ 3 | "baseline vs proposed" |
+| 1 | Policy vs stock vLLM vs best fixed setup vs per-type oracle, on a mixed trace at equal total load, n ≥ 3 | "baseline vs proposed" |
 | 2 | Host CPU energy (RAPL) for n-gram and draft | NVML-only limitation |
 | 3 | Diff-style edits and chat on the same model, with a per-problem plot of prompt–output overlap vs acceptance | best-case workload; makes acceptance predictable |
 | 4 | FP8 with boundary layers in FP16, and calibrated scales if obtainable: pass rate and energy at long context | quality bill of FP8 |
