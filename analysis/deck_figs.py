@@ -336,6 +336,37 @@ def kernel_time():
     save(fig, "e7_kernel_time_single")
 
 
+# ---------------------------------------------------------------- backup A9: caps vs clocks (Eval 1 data), slide-sized
+def cap_vs_clock():
+    T = LIGHT; theme(T)
+    E1 = json.load(open(f"{ROOT}/results/rtxpro6000_g4/summary.json"))["stage1b"]
+    g = lambda k, f: m(E1[k][f])
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 4.2), sharey=True)
+    fig.subplots_adjust(left=0.12, right=0.98, top=0.90, bottom=0.15, wspace=0.08)
+    for ax, phase, title in zip(axes, ("prefill_2k", "decode_b1"), ("prefill (16 × 2k)", "decode, batch 1")):
+        for lever, sets, col, mk in (("cap", ("cap600", "cap500", "cap400", "cap300"), T["ink2"], "o"),
+                                     ("clock", ("clk2100", "clk1800", "clk1545", "clk1297"), T["clock"], "s")):
+            xs = [g(f"{k}|{phase}", "tps_ratio") for k in sets]
+            ys = [g(f"{k}|{phase}", "J_ratio") for k in sets]
+            ax.plot(xs, ys, marker=mk, color=col, markersize=7)
+            if phase == "decode_b1" and lever == "cap":
+                continue
+            for k, x_, y_ in zip(sets, xs, ys):
+                if k in ("cap600", "clk2100"):
+                    continue
+                lab = f"{k[3:]} W" if lever == "cap" else f"{k[3:]}"
+                ax.annotate(lab, (x_, y_), xytext=(4, -16) if k == "cap300" else (-6, 8) if lever == "cap" else (5, -15),
+                            textcoords="offset points", ha="left" if (k == "cap300" or lever == "clock") else "right", fontsize=11, color=col)
+        ax.set_title(title, loc="left", fontsize=12, fontweight="bold", color=T["ink"])
+        ax.set_ylim(0.70, 1.06); ax.set_xlabel("speed (× 600 W default)", fontsize=11)
+    axes[0].set_ylabel("J/token (× 600 W default)", fontsize=11)
+    axes[0].text(0.03, 0.97, "power cap", transform=axes[0].transAxes, color=T["ink2"], fontsize=12, fontweight="bold", va="top")
+    axes[0].text(0.03, 0.89, "locked clock (MHz)", transform=axes[0].transAxes, color=T["clock"], fontsize=12, fontweight="bold", va="top")
+    axes[1].text(0.04, 0.97, "every cap, 600 → 300 W:\nno change (decode draws\n~285 W, below any cap)", transform=axes[1].transAxes,
+                 color=T["ink2"], fontsize=11, va="top")
+    save(fig, "a9_cap_vs_clock")
+
+
 if __name__ == "__main__":
     hook(); plane_teach(); plane_longctx(); plane_stack(); plane_final()
-    prediction_strip(); j_per_edit(); breakeven(); same_tests(); kernel_time()
+    prediction_strip(); j_per_edit(); breakeven(); same_tests(); kernel_time(); cap_vs_clock()

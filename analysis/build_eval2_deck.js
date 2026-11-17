@@ -331,7 +331,7 @@ limits(s, "kernel_mha counted as attention: it is FlashInfer's XQA attention ker
 
 // A9 caps vs clocks
 s = slide(false, "Backup · A9", "Do power caps save energy, or only clocks?", "Appendix"); back(s, 3);
-img(s, FIG("a2_cap_vs_clock.png"), MX, 1.6, 7.4, "Eval 1 data: power cap against locked clock");
+img(s, DECKFIG("a9_cap_vs_clock.png"), MX, 1.6, 7.4, "Eval 1 data: power cap against locked clock, prefill and decode");
 s.addText([
   { text: "Caps down to 300 W leave decode untouched (1.00–1.03): decode draws about 285 W and never reaches the cap. Prefill slows to 0.67×.", options: { breakLine: true, paraSpaceAfter: 10 } },
   { text: "A locked clock does act (Eval 1 data): 1800 MHz gives 0.85× energy at 0.93× speed; Eval 2 measured 0.86× on code edits.", options: { breakLine: true, paraSpaceAfter: 10 } },
