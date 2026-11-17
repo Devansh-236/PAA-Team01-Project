@@ -122,22 +122,14 @@ statement(s, "A lever is a setting that moves the point.", 5.65);
 limits(s, "Both axes are ratios to plain decoding on log scales, so equal-energy lines are parallel and stacked levers add tip to tail.", 6.25, 0.5);
 s.addNotes("55 s. Right is faster, down is fewer watts. Energy per token is power over speed, so every dashed line is one price: same energy, three quarters, half, a quarter. Above the first line a setting costs more. Locking the SM clock at 1800 MHz moves the point down and a little left; it ends below the line: 14 percent less energy for 7 percent less speed. Going lower, to 1545 MHz, saves no more energy and is slower. Every finding today is one more arrow on this map.");
 
-// 4 ---- predictions
-s = slide(false, "Written first", "We wrote the numbers down before we ran", "Talk");
-img(s, DECKFIG("p1_prediction_strip.png"), MX, 1.55, CW, "Nine two-sided predictions: each tolerance band with the measured value");
-statement(s, "Nine sharp tests: seven held, two missed.", 5.2);
-T(s, "FP8 rows come from one formula: J ratio = (W + KV/2) ÷ (W + KV), with W the weight bytes and KV the cache bytes read per step.", { x: MX, y: 5.65, w: CW, h: 0.4, fontSize: 14, color: LT.ink2 });
-limits(s, "Checksummed and timestamped before the run, committed after it: self-attested. † Added mid-run, after six E3 units existed, from Eval 1 data only. 14 further predictions were one-sided bounds (13 met, 1 no data): backup A2, not counted as tests.", 6.2, 0.75);
-s.addNotes("40 s. Weaknesses first; it buys trust. Each row is a number we wrote down with a tolerance, from two simple models built on Eval 1 data. The box is the tolerance; the dot is what we measured. Seven inside, two outside: FP8 at batch 16, where the bytes model expected a small saving we didn't see, and one stacking test. Point at the one sitting right on the edge: 0.99 of its tolerance. The other 14 predictions were loose one-sided bounds, so we don't count them.");
-
-// 5 ---- finding 1
+// 4 ---- finding 1
 s = slide(false, "Finding 1 · prompt lookup", "Prompt lookup cuts an edit's energy to about a quarter", "Talk");
 img(s, DECKFIG("e3_j_per_edit_single.png"), MX, 1.6, CW, "GPU energy per code edit for six settings, with the bounds registered before the run");
 statement(s, "Edits copy their input, so lookup guesses long runs for free.", 5.35);
-limits(s, `One request at a time, n = 3; repeat-to-repeat 95% intervals are within 4% of each bar. Whole-file rewrite is the best case for lookup. Batching stacks with it: ${e2("none_fp16kv", "J_per_edit", "edit_b16").toFixed(0)} J at batch 16, ${e2("ngram8_fp16kv", "J_per_edit", "edit_b16").toFixed(1)} J with lookup. GPU energy only.`, 6.0, 0.75);
+limits(s, `Brackets are bounds written before the run (self-attested; scorecard on slide 10). One request at a time, n = 3; repeat-to-repeat 95% intervals are within 4% of each bar. Whole-file rewrite is the best case for lookup. Batching stacks with it: ${e2("none_fp16kv", "J_per_edit", "edit_b16").toFixed(0)} J at batch 16, ${e2("ngram8_fp16kv", "J_per_edit", "edit_b16").toFixed(1)} J with lookup. GPU energy only.`, 6.0, 0.75);
 s.addNotes("60 s. GPU energy per edit. Plain decoding: 544 J. Prompt lookup with k = 8: 148 J, 3.7 times less. Why: an edited file copies most of its input, so the lookup proposer, which just searches the prompt, guesses long runs that get accepted, 3 to 4 tokens per step. The brackets are bounds we wrote down first; they were loose, so they aren't tests. Caveat: CanItEdit asks for whole-file rewrites, the best case for copying.");
 
-// 6 ---- why
+// 5 ---- why
 s = slide(false, "Finding 1 · why", "A step must accept more tokens than it costs", "Talk");
 img(s, DECKFIG("e4b_breakeven.png"), MX, 1.6, 7.6, "Step cost against tokens accepted per step for four speculation settings");
 T(s, "Speculation pays when tokens accepted per step exceed the step cost.", { x: 8.65, y: 1.95, w: 3.98, h: 1.3, fontSize: 20, bold: true });
@@ -146,14 +138,14 @@ T(s, "Exact where calibrated (draft k = 2); 7–11% low as the verify pass widen
 limits(s, "The model takes measured acceptance as input; it does not predict acceptance. Step costs were calibrated on Eval 1 chat data (draft step = 0.66× a target step in time, 0.59× its power).", 6.15, 0.6);
 s.addNotes("50 s. The diamond is what one speculative step costs, in plain decode steps, calibrated on Eval 1: 1.07 for lookup, 1.77 for a k = 2 draft, 2.55 for k = 4. The dot is how many tokens a step actually yields on edits. The gap is the saving, and the energy ratio is just the diamond divided by the dot. It is exact where we calibrated it and 7 to 11 percent optimistic for wide verification. It needs acceptance as an input.");
 
-// 7 ---- quality
+// 6 ---- quality
 s = slide(false, "Quality", "The same tests pass, except with the FP8 cache", "Talk");
 img(s, DECKFIG("e5b_same_tests.png"), MX, 1.7, CW, "Per-problem pass/fail grid for five settings over 101 problems");
 statement(s, "One request at a time, speculation and a locked clock leave the same 38 edits passing.", 4.85);
 limits(s, "Scored on the 101 problems whose reference passes and original fails; energy uses all 105. At batch 16 speculation stays within one problem (38–39). FP8 KV: 9 lost, 2 gained (sign test p ≈ 0.07); at batch 16, 11 lost, 2 gained (p ≈ 0.02). vLLM default scales, uncalibrated; no energy saved at this context (0.996×).", 5.75, 0.95);
 s.addNotes("50 s. Each square is one problem; black passes. The first block is the 38 that pass with plain decoding. Lookup, the draft model and the locked clock produce the identical pattern: those levers are free. FP8 KV, the only lever that changes the numbers the model reads, loses nine of them, the red squares, and gains two. A 3B model passes 38 of 101; the comparison is paired per problem.");
 
-// 8 ---- finding 2
+// 7 ---- finding 2
 s = slide(true, "Finding 2 · long context", "Same lever, two kernels, opposite arrows", "Talk");
 img(s, DECKFIG("map_longctx.png"), MX, 1.6, CW, "Long-context map: the same draft model costs energy on Triton and saves on FlashInfer");
 statement(s, "The long-context penalty we reported was the kernel, not speculation.", 5.65);
@@ -161,19 +153,27 @@ const e3s = (be) => { const d = S.e3[be].draft2.ctx_b4_32k.J_ratio; return `${f2
 limits(s, `n = 2. Each arrow starts from plain decoding on its own backend; the two baselines cost the same (1.00). At 32k × 4: ${e3s("TRITON_ATTN")} against ${e3s("FLASHINFER")}. Bounds written before: Triton ≥ 1.5× (the design draft said ≥ 2×), FlashInfer ≤ 1.0×. We pinned Triton in Eval 1 and 2; vLLM's own default here was not measured.`, 6.15, 0.85);
 s.addNotes("65 s. Ask the room first: at 16k context, does a draft model save energy or cost it? Same model, same prompts, same load of 16 sequences at 16k. On Triton's attention the arrow goes left into the red: 1.15 times the energy. On FlashInfer it goes right: 0.75. Lookup does the same thing, thinner arrows. In Eval 1 we blamed speculation; it was the kernel. We pinned Triton ourselves in Eval 1 to keep the backend fixed across FP16 and FP8.");
 
-// 9 ---- mechanism
+// 8 ---- mechanism
 s = slide(false, "Finding 2 · mechanism", "Where the time went: one attention kernel", "Talk");
 img(s, DECKFIG("e7_kernel_time_single.png"), MX, 1.75, CW, "Share of GPU kernel time spent in attention for three long-context configurations");
 statement(s, "With a draft model, Triton's attention takes 90.5% of GPU time; FlashInfer's takes 34.5%.", 4.95);
 limits(s, "Nsight Systems, 32k context × batch 4. We have not confirmed which Triton code path ran, nor profiled FlashInfer without speculation. Decode matrix multiplies run at 76–86% of peak memory bandwidth and ≤ 25% of compute (backup A8).", 6.05, 0.7);
 s.addNotes("45 s. Nsight Systems, kernel time by class. Without speculation, attention is 41 percent on Triton. Add a draft model and Triton's attention takes 90 percent of the GPU. FlashInfer with the same draft model: 35 percent, less than Triton without speculation. Eval 1's 'busy at half power' now has a cause. In the Eval 3 policy this becomes a rule: never speculate on Triton at long context.");
 
-// 10 ---- trade-offs
+// 9 ---- trade-offs
 s = slide(true, "Trade-offs", "Levers stack: on this map, arrows add", "Talk");
 img(s, DECKFIG("map_stack.png"), MX, 1.6, CW, "Short-edit map: lookup, draft and clock arrows, with the clock arrow copied onto each tip and the measured stacks");
 statement(s, "Lookup and a locked clock multiply to within 2%.", 5.6);
 limits(s, "Short edits, one request at a time, n = 3, clock at 1800 MHz (Eval 1's optimum is flat across 1545–1800 MHz; 1800 is faster). The clock was tested with lookup k = 4 only; lookup k = 8 alone reaches 0.27× at 3.2× speed, and k = 8 + clock (≈ 0.24×, estimated) is an Eval 3 run. Dashed arrows are arithmetic, not registered predictions. Long context (own baseline, n = 2): draft + FP8 + 1545 MHz reaches 0.50×; FP8's quality there is untested; draft × FP8 at 16k missed its stacking test.", 6.02, 0.98);
 s.addNotes("60 s. Because the map is logarithmic, stacking two levers is adding two arrows. Copy the clock arrow onto the lookup tip: the measured stack lands on it, 0.30 times the energy at 2.2 times the speed. Copy it onto the draft tip: the measured point lands 7 percent better. Our explanation, not yet tested: draft steps wait on kernel launches, which the clock doesn't slow. The role of the clock: speculation buys speed; the clock spends spare speed against a latency target. It is a trade, not a free win: lookup + clock is slower than lookup alone. If asked why lock the clock when lookup k = 8 alone reaches 0.27×: we tested the clock with k = 4 only; k = 8 + clock is estimated at about 0.24× and is an Eval 3 run.");
+
+// 10 ---- scorecard (moved here so every row is familiar)
+s = slide(false, "Scorecard", "We wrote these numbers down before we ran", "Talk");
+img(s, DECKFIG("p1_prediction_strip.png"), MX, 1.55, CW, "Nine two-sided predictions: each tolerance band with the measured value");
+statement(s, "Nine sharp tests: six clearly inside, two on the edge, one clearly out.", 5.2);
+T(s, "The bytes model, J ratio = (W + KV/2) ÷ (W + KV), held at long context: FP8 predicted 0.783 and 0.698, measured 0.788 and 0.722. It missed the small saving it expected at batch 16 on short edits.", { x: MX, y: 5.62, w: CW, h: 0.6, fontSize: 14, color: LT.ink2 });
+limits(s, "Checksummed and timestamped before the run, committed after it: self-attested. † Added mid-run, after six E3 units existed, from Eval 1 data only. 14 further predictions were one-sided bounds (13 met, 1 no data): backup A2, not counted as tests.", 6.3, 0.7);
+s.addNotes("45 s. Here is the scorecard. Every row is a number we wrote down with a tolerance before the run, from two simple models built on Eval 1 data; the box is the tolerance and the dot is what we measured. Six sit clearly inside. Two sit on the edge: one stacking test held at 0.99 of its tolerance, and FP8 at batch 16 missed at 1.02, where the bytes model expected a small saving we didn't see. One is clearly out: draft times FP8 stacking at 16k. Say the long-context FP8 result aloud: predicted 0.78 and 0.70, measured 0.79 and 0.72; that is finding 3's evidence. And the honest part: the predictions were checksummed before the run but committed after it, and the daggered rows were added mid-run. The other 14 were loose one-sided bounds, so we don't count them.");
 
 // 11 ---- what remains
 s = slide(false, "What remains", "What is established, and what is not yet", "Talk");
@@ -256,7 +256,7 @@ const NAME = {
   "E5-fp8-default-32k": "FP8 perplexity at 32k", "E5-fp8calc-32k": "Calibrated FP8 perplexity at 32k", "E5lite-skip-32k": "FP16 boundary layers: excess recovered †",
 };
 const fmt = (x) => (x === null || x === undefined ? "–" : Math.abs(x) >= 10 ? x.toFixed(1) : x.toFixed(3));
-s = slide(false, "Backup · A2", "Were the nine tests too easy?", "Appendix"); back(s, 4);
+s = slide(false, "Backup · A2", "Were the nine tests too easy?", "Appendix"); back(s, 10);
 table(s, ["Two-sided test", "Predicted", "Measured", "Position in tolerance", "Verdict"],
   PRED.filter((p) => p.op === "within").map((p) => {
     const z = (p.measured - p.value) / p.tol, ok = p.verdict === "held";
@@ -265,14 +265,14 @@ table(s, ["Two-sided test", "Predicted", "Measured", "Position in tolerance", "V
   }), { colW: [4.6, 1.8, 1.6, 2.4, 1.53], rowH: 0.36 });
 limits(s, "† Added mid-run from Eval 1 data only. Position = (measured − predicted) ÷ tolerance; inside means |position| ≤ 1.", 5.75, 0.4);
 
-s = slide(false, "Backup · A2 (continued)", "And the fourteen one-sided bounds?", "Appendix"); back(s, 4);
+s = slide(false, "Backup · A2 (continued)", "And the fourteen one-sided bounds?", "Appendix"); back(s, 10);
 table(s, ["One-sided bound", "Bound", "Measured", "Met?"],
   PRED.filter((p) => p.op !== "within").map((p) => [NAME[p.id], `${p.op.replace(">=", "≥").replace("<=", "≤")} ${p.value}`, fmt(p.measured),
     p.verdict === "held" ? "met" : p.measured === null || p.measured === undefined ? "no data" : "not met"]), { colW: [6.0, 2.2, 2.0, 1.73], rowH: 0.29 });
 limits(s, "Bounds are not counted as tests: most had 25–40% slack. Calibrated FP8 could not run (vLLM 0.32 removed on-the-fly scale calculation).", 6.35, 0.4);
 
 // A3 every edit setting
-s = slide(false, "Backup · A3", "Every number for every edit setting", "Appendix"); back(s, 5);
+s = slide(false, "Backup · A3", "Every number for every edit setting", "Appendix"); back(s, 4);
 const cellsE2 = [["Plain decoding", "none_fp16kv"], ["FP8 KV", "none_fp8kv"], ["Draft k=2", "draft2_fp16kv"], ["Draft k=4", "draft4_fp16kv"],
   ["Lookup k=4", "ngram4_fp16kv"], ["Lookup k=4 + FP8", "ngram4_fp8kv"], ["Lookup k=8", "ngram8_fp16kv"]];
 const passOf = (c) => { const u = PASS[`s5d/r1_${c}/edit_b1`]; return `${u.pass}/${u.n}`; };
@@ -283,12 +283,12 @@ table(s, ["Setting", "J/token b1", "J/token b16", "Speed b1", "Power b1", "Token
 limits(s, "Ratios vs plain decoding, same repeat, n = 3; all J/token 95% intervals within ±0.02. Batch-16 pass: 38–39 FP16, 29–30 FP8, 27–28 FP8 + lookup. Clock-locked cells: 38/101.", 5.55, 0.6);
 
 // A4 FP8 flips
-s = slide(false, "Backup · A4", "Which problems changed, and at batch 16?", "Appendix"); back(s, 7);
+s = slide(false, "Backup · A4", "Which problems changed, and at batch 16?", "Appendix"); back(s, 6);
 img(s, FIG("e5_paired_flips_deck.png"), MX, 1.65, 9.0, "Paired per-problem changes in passing tests versus plain decoding, batch 1");
 limits(s, "Batch 1 against plain decoding, repeat 1 (pass counts are identical across repeats). Batch 16: FP8 11 lost / 2 gained (p ≈ 0.02); FP8 + lookup 13 / 2 (p ≈ 0.007); draft k=2 loses one problem.", 6.0, 0.6);
 
 // A5 model
-s = slide(false, "Backup · A5", "What does the energy model actually predict?", "Appendix"); back(s, 6);
+s = slide(false, "Backup · A5", "What does the energy model actually predict?", "Appendix"); back(s, 5);
 img(s, FIG("e4_model_vs_measured_deck.png"), MX, 1.6, 4.6, "Model against measured energy ratio for four speculation settings");
 s.addText([
   { text: "Calibration (Eval 1, chat, batch 1, draft k = 2): ", options: { bold: true } },
@@ -299,7 +299,7 @@ s.addText([
 ], { isTextBox: true, x: 5.7, y: 1.7, w: 6.93, h: 4.4, fontFace: "Arial", fontSize: 14, color: LT.ink, valign: "top", margin: 0 });
 
 // A6 long context
-s = slide(false, "Backup · A6", "Long context: every number, and the moved threshold", "Appendix"); back(s, 8);
+s = slide(false, "Backup · A6", "Long context: every number, and the moved threshold", "Appendix"); back(s, 7);
 const e3r = (be, sp, ph) => { const d = S.e3[be][sp][ph].J_ratio; return `${f2(m(d))} ± ${f2(d.ci95)}`; };
 table(s, ["J/token vs no speculation, same backend (n = 2)", "Triton 32k×4", "FlashInfer 32k×4", "Triton 16k×16", "FlashInfer 16k×16"],
   [["Draft k=2", e3r("TRITON_ATTN", "draft2", "ctx_b4_32k"), e3r("FLASHINFER", "draft2", "ctx_b4_32k"), e3r("TRITON_ATTN", "draft2", "ctx_b16_16k"), e3r("FLASHINFER", "draft2", "ctx_b16_16k")],
@@ -313,14 +313,14 @@ table(s, ["J/token vs the Eval 1 setup (Triton, FP16, no speculation; n = 2)", "
 limits(s, "Registered bounds: Triton draft at 32k × 4 ≥ 1.5× (the design draft said ≥ 2×; 1.83 ± 0.82 would miss it), FlashInfer ≤ 1.0×. FP8 at long context: bytes model predicted 0.783 / 0.698, measured 0.788 / 0.722. FP8 quality at long context untested.", 5.75, 0.75);
 
 // A7 FP8
-s = slide(false, "Backup · A7", "Is FP8 broken, or just uncalibrated?", "Appendix"); back(s, 7);
+s = slide(false, "Backup · A7", "Is FP8 broken, or just uncalibrated?", "Appendix"); back(s, 6);
 img(s, FIG("e9_fp8_quality_deck.png"), MX, 1.65, 7.4, "Perplexity increase for FP8 KV with and without FP16 boundary layers");
 T(s, "Keeping layers 0, 1, 34 and 35 in FP16 recovers 97% of FP8's perplexity excess at 32k (predicted ≥ 50%; an even spread would give about 11%). The KV cache then holds 0.90× as many tokens as full FP8, confirming the setting applied.",
   { x: 8.4, y: 1.75, w: 4.23, h: 2.6, fontSize: 14 });
 limits(s, "Unknown: vLLM 0.32 removed on-the-fly scale calculation, so only default scales were tested. Perplexity only; pass rate and energy of the boundary-layer variant are untested. Coder-3B on CPython code, not a replication of Eval 1's ×1.24 (different model and text).", 5.75, 0.75);
 
 // A8 counters
-s = slide(false, "Backup · A8", "What do the kernel counters show?", "Appendix"); back(s, 9);
+s = slide(false, "Backup · A8", "What do the kernel counters show?", "Appendix"); back(s, 8);
 img(s, FIG("e8_ncu_bound_deck.png"), MX, 1.6, 4.4, "Matrix-multiply kernels: memory against compute throughput");
 const g = (u, r) => S.prof.ncu[u][r].gemm;
 table(s, ["Nsight Compute, matrix multiplies", "Share of time", "Memory, % of peak", "Compute, % of peak"],

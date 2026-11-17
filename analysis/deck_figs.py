@@ -204,7 +204,7 @@ def prediction_strip():
     order = ["E1-anchor-b1", "E1-asym", "E2-fp8-edit_b1", "E2-fp8-edit_b16", "E3b-fp8-ctx_b4_32k", "E3b-fp8-ctx_b16_16k",
              "E3b-stack-ctx_b4_32k", "E3b-stack-ctx_b16_16k", "E3b-clock-ctx_b16_16k"]
     P = sorted(P, key=lambda p: order.index(p["id"]))
-    fig, ax = plt.subplots(figsize=(11.9, 3.6)); fig.subplots_adjust(left=0.27, right=0.74, top=0.90, bottom=0.13)
+    fig, ax = plt.subplots(figsize=(11.9, 3.6)); fig.subplots_adjust(left=0.30, right=0.96, top=0.90, bottom=0.13)
     n = len(P)
     for i, p in enumerate(P):
         y = n - 1 - i
@@ -213,15 +213,12 @@ def prediction_strip():
         ok = abs(z) <= 1
         ax.scatter([z], [y], s=70, color=T["ink"] if ok else T["red"], zorder=3)
         ax.text(-2.15, y, names[p["id"]], ha="right", va="center", color=T["ink"], fontsize=12)
-        ax.text(2.15, y, f"{p['value']:g} ± {p['tol']:g}  →  {p['measured']:.3f}", ha="left", va="center",
-                color=T["ink"] if ok else T["red"], fontsize=12)
     ax.axvline(0, color=T["grid"], linewidth=1, zorder=0)
     ax.set_xlim(-2, 2); ax.set_ylim(-0.6, n - 0.4); ax.set_yticks([])
     ax.set_xticks([-2, -1, 0, 1, 2]); ax.set_xticklabels(["−2", "−1", "0", "+1", "+2"])
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("(measured − predicted) ÷ tolerance")
     ax.text(0, n - 0.15, "outlined: the tolerance, written before the run", ha="center", va="bottom", color=T["muted"], fontsize=11)
-    ax.text(2.15, n - 0.15, "predicted ± tolerance → measured", ha="left", va="bottom", color=T["muted"], fontsize=11)
     save(fig, "p1_prediction_strip")
 
 
