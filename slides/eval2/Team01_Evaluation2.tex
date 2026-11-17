@@ -1,0 +1,809 @@
+% Team01 -- Evaluation 2 talk (Beamer).  Build:  cd slides/eval2 && tectonic Team01_Evaluation2.tex
+% Speaker notes: build Team01_Evaluation2_notes.tex (same slides, each with its notes on the right half).
+% Figures: python3 analysis/beamer_figs.py (figures/eval2/beamer/*.pdf); appendix also uses figures from analysis/e_figs.py and analysis/deck_figs.py.
+% Every number comes from results/rtxpro6000_g4_eval2/summary_eval2.json, s5t/passrate.json, docs/eval2/*.json or results/rtxpro6000_g4/summary.json.
+\newif\ifnotes \notesfalse \ifdefined\withnotes\notestrue\fi
+\documentclass[aspectratio=169,10pt]{beamer}
+\ifnotes\setbeameroption{show notes on second screen=right}\fi
+\usepackage{fontspec}
+\setsansfont{Arial}
+\newfontfamily\headfont{Georgia}
+\usepackage{graphicx,booktabs,tabularx,array,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\graphicspath{{../../figures/eval2/beamer/}{../../figures/eval2/}{../../figures/eval2/deck/}}
+
+% ---------------------------------------------------------------- look
+\definecolor{ink}{HTML}{0B0B0B}   \definecolor{ink2}{HTML}{52514E} \definecolor{muted}{HTML}{8A8984}
+\definecolor{hair}{HTML}{E6E5E1}  \definecolor{panel}{HTML}{F5F4F0} \definecolor{night}{HTML}{18212B}
+\definecolor{lookup}{HTML}{2A78D6} \definecolor{draft}{HTML}{EB6834} \definecolor{clock}{HTML}{1BAF7A}
+\definecolor{fp8}{HTML}{EDA100}   \definecolor{bad}{HTML}{E34948}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink,bg=white}
+\setbeamerfont{frametitle}{family=\headfont,size=\Large}
+\setbeamercolor{structure}{fg=lookup}
+\setbeamercolor{itemize item}{fg=ink2}\setbeamercolor{itemize subitem}{fg=muted}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\scriptsize$\bullet$}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.15ex}{\tiny$\circ$}}
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
+\setbeamertemplate{frametitle}{\vspace*{0.25cm}\insertframetitle\par\vspace{-0.05cm}{\color{hair}\rule{\linewidth}{0.4pt}}}
+\setbeamertemplate{footline}{\hfill{\color{muted}\tiny Team01 \textperiodcentered{} Programming AI Accelerators \textperiodcentered{} Evaluation 2\quad\insertframenumber}\hspace*{0.55cm}\vspace*{0.18cm}}
+\setbeamercolor{block title}{fg=ink,bg=panel}\setbeamercolor{block body}{fg=ink,bg=panel}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% "Why we see this" box: every result slide explains its trend instead of listing limitations
+\newcommand{\why}[1]{\begin{block}{Why we see this}\footnotesize\vspace{-0.12cm}\begin{itemize}\setlength\itemsep{0.5pt}#1\end{itemize}\vspace{-0.05cm}\end{block}}
+\newcommand{\kicker}[1]{{\color{muted}\scriptsize\MakeUppercase{#1}}\par\vspace{0.05cm}}
+\newcommand{\backto}[1]{\hfill\hyperlink{#1}{\color{muted}\scriptsize$\leftarrow$ back to the talk}}
+\newcommand{\num}[1]{\textbf{#1}}
+\newcommand{\fig}[1]{\centering\includegraphics[scale=1]{#1}\par\vspace{-0.15cm}}
+
+\title{\headfont Joules per Code Edit}
+\subtitle{Energy of LLM decoding levers on code-editing workloads}
+\author{Devansh Varshney \and Aryan Chaudhary \and Paarth Jindal}
+\institute{Team01 \textperiodcentered{} Programming AI Accelerators \textperiodcentered{} Evaluation 2\\[0.1cm]\scriptsize github.com/Devansh-236/PAA-Team01-Project}
+\date{}
+
+\begin{document}
+
+% =====================================================================================================  TITLE
+{\setbeamertemplate{footline}{}
+\begin{frame}
+\vspace{0.6cm}
+{\color{ink}\headfont\Huge Joules per Code Edit\par}
+\vspace{0.25cm}
+{\large\color{ink2}How much GPU energy does an LLM spend to edit code,\\and which serving settings cut it without breaking the code?\par}
+\vspace{0.9cm}
+{\small Devansh Varshney \textperiodcentered{} Aryan Chaudhary \textperiodcentered{} Paarth Jindal\par}
+\vspace{0.1cm}
+{\scriptsize\color{muted}Team01 \textperiodcentered{} Programming AI Accelerators \textperiodcentered{} Evaluation 2 \textperiodcentered{} github.com/Devansh-236/PAA-Team01-Project\par}
+\note{20 s. Team and topic: the GPU energy of generating code edits with a language model, and which serving settings reduce it without changing whether the code works.}
+\end{frame}}
+
+% =====================================================================================================  1. PURPOSE
+\begin{frame}{Our project: cut the energy of every token an LLM generates}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\small
+\textbf{How an LLM answers}
+\begin{itemize}
+\item \textbf{Prefill}: reads the whole prompt in one pass. Lots of arithmetic per byte, so it is \emph{compute-bound}.
+\item \textbf{Decode}: produces the answer one \emph{token} (word piece) per step. Every step re-reads all model weights (6.17\,GB for our 3B model) from GPU memory, so it is \emph{memory-bound}.
+\item Decode is where the energy goes: \num{1.5\,J} per token against 0.012\,J for prefill (Eval~1).
+\end{itemize}
+\textbf{Our metric}
+\begin{itemize}
+\item Energy per generated token (J/token) $=$ GPU power (W) $\div$ tokens per second. For code edits we also report \textbf{J per edit}.
+\end{itemize}
+\textbf{Why it matters}: AI datacenters are limited by power (POLCA, ASPLOS 2024). Fewer joules per token means more answers per watt.
+\end{column}
+\begin{column}{0.42\textwidth}
+\centering
+\begin{tikzpicture}[font=\scriptsize, box/.style={draw=ink2, rounded corners=2pt, align=center, minimum height=0.75cm, text width=2.9cm, fill=panel}]
+\node[box] (p) {\textbf{prompt}\\(e.g.\ a file + an edit request)};
+\node[box, below=0.35cm of p] (pf) {\textbf{prefill}\\one pass over the prompt\\{\color{ink2}compute-bound, $\approx$600\,W}};
+\node[box, below=0.35cm of pf, fill=lookup!12] (d) {\textbf{decode step}\\read all weights $\rightarrow$ 1 token\\{\color{ink2}memory-bound, $\approx$286\,W}};
+\node[box, below=0.35cm of d] (o) {\textbf{answer}\\(hundreds of tokens)};
+\draw[-{Stealth}, ink2] (p) -- (pf); \draw[-{Stealth}, ink2] (pf) -- (d); \draw[-{Stealth}, ink2] (d) -- (o);
+\draw[-{Stealth}, lookup, thick] (d.east) .. controls +(0.9,0.6) and +(0.9,-0.6) .. node[right, text width=1.0cm, align=left, font=\tiny]{repeat for every token} (d.east);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\note{40 s. An LLM reads the prompt once (prefill) and then writes the answer one token at a time (decode). Each decode step reads every weight of the model from memory to produce a single token, so decode is limited by memory, not arithmetic, and it is where almost all the energy goes: 1.5 J per token against 0.012 J for prefill. Our metric is energy per generated token, which is power divided by speed. Datacenters are power-limited, so this is the number that matters.}
+\end{frame}
+
+% =====================================================================================================  2. LEVERS
+\begin{frame}{The levers: settings that change energy, not the model}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{2.75cm} X >{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+\color{muted}Lever & \color{muted}What it does & \color{muted}What it should change \\
+\midrule
+{\color{ink2}$\blacksquare$} Power cap & Sets the most power the GPU may draw (600\,W down to 300\,W) & Power, but only if the GPU actually reaches the cap \\
+{\color{clock}$\blacksquare$} Locked SM clock & Fixes the GPU core frequency (e.g.\ 1800 or 1545\,MHz instead of $\approx$2400 boost) & Less power per step, but each step takes longer \\
+{\color{fp8}$\blacksquare$} FP8 KV cache & The \emph{KV cache} holds the keys and values of every earlier token and is read every step; FP8 stores it in 8 bits instead of 16 & Fewer bytes read per step; small numeric changes \\
+{\color{draft}$\blacksquare$}{\color{lookup}$\blacksquare$} Speculative\newline decoding & Guess the next $k$ tokens cheaply; the big model checks all $k$ in \emph{one} step and keeps those it agrees with. Guessers: a small \textbf{draft model} (0.5B) or \textbf{prompt lookup} (copy from the prompt) & Fewer big-model steps per token; output unchanged \\
+{\color{muted}$\blacksquare$} Attention kernel & Which GPU code computes attention: \textbf{Triton} or \textbf{FlashInfer} & Speed of the attention part of each step \\
+\bottomrule
+\end{tabularx}
+\vspace{0.15cm}
+
+{\scriptsize\color{ink2}\textbf{Operating point, not a lever:} \emph{batch} = requests processed together; \emph{context} = tokens the model has already seen. Both change how much each lever can save, so we always compare levers at the same batch and context. \emph{Acceptance} = share of guessed tokens the big model keeps.}
+\note{50 s. These are the knobs we can turn without retraining the model. Power cap and clock control the hardware; FP8 KV changes how the attention memory is stored; speculative decoding guesses several tokens and verifies them in one big-model step, either with a small draft model or by copying from the prompt; the attention kernel is which piece of GPU code does attention. Batch and context are the operating point: they decide how much a lever can save.}
+\end{frame}
+
+% =====================================================================================================  3. EVAL 1
+\begin{frame}{Eval 1: what each lever did on chat prompts}
+\kicker{Qwen2.5-3B \textperiodcentered{} chat prompts \textperiodcentered{} RTX PRO 6000 (600\,W) \textperiodcentered{} vLLM \textperiodcentered{} Triton attention kernel}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}\includegraphics[scale=1]{eval1_recap.pdf}\end{column}
+\begin{column}{0.42\textwidth}\footnotesize
+\begin{itemize}\setlength\itemsep{3pt}
+\item Decode draws only $\approx$286 of 600\,W, so a \textbf{power cap never binds}. A \textbf{locked clock} does: 0.84$\times$.
+\item \textbf{FP8 KV} saves only when the KV cache is large: 1.00$\times$ at 2k context $\times$ 1 request, 0.63$\times$ at 32k $\times$ 32.
+\item \textbf{Speculation} helped one request at a time (0.80$\times$), but prompt lookup found little to copy in chat (3\% of guesses kept), and with 16 requests it cost energy.
+\item At long context speculation \textbf{cost 2$\times$}. We suspected the Triton attention kernel.
+\item Best combination: 0.58$\times$ (2 repeats only).
+\end{itemize}
+\end{column}
+\end{columns}
+\note{45 s. Eval 1 measured each lever on chat prompts. Caps do nothing for decode because decode never reaches them; a locked clock saves 16 percent. FP8 only saves at long context. Speculation helped one request at a time, prompt lookup was useless on chat because answers do not copy the prompt, and at long context speculation doubled the energy, which we suspected was the attention kernel. The best combination was 0.58, on only two repeats.}
+\end{frame}
+
+% =====================================================================================================  4. EVAL 2 PLAN + GOAL
+\begin{frame}{Eval 2: what we set out to test, and our goal}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\small\textbf{The plan, from Eval 1's open questions}
+\begin{enumerate}\setlength\itemsep{1pt}\footnotesize
+\item \textbf{Move to code edits}, with tests: what coding assistants actually run.
+\item \textbf{Prompt lookup where outputs copy the input}: an edited file repeats most of the original.
+\item \textbf{How many tokens to guess}: $k = 2$ vs 4 (draft), 4 vs 8 (lookup).
+\item \textbf{Triton vs FlashInfer at long context}: is the 2$\times$ penalty speculation or the kernel?
+\item \textbf{FP8 at long context}, and whether it hurts quality (and whether keeping a few layers in 16-bit fixes it).
+\item \textbf{Combine levers} with a locked clock.
+\item \textbf{Profile} which GPU kernels take the time.
+\end{enumerate}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{block}{Our goal for Eval 2}
+\small Find the combination of levers that gives the \textbf{fewest joules per code edit} \textbf{without changing which edits pass their tests}, and explain every result, not just report it.
+\end{block}
+\vspace{0.2cm}
+\begin{block}{Success looks like}
+\footnotesize
+\begin{itemize}\setlength\itemsep{0pt}
+\item energy measured per edit, with a quality check per edit;
+\item each saving traced to a cause (fewer steps, fewer bytes, less power);
+\item a clear next step for Eval 3.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\note{45 s. Eval 1 left seven questions, and Eval 2 was built to answer them: move to code edits with tests, try prompt lookup where outputs copy inputs, vary the number of guessed tokens, settle Triton versus FlashInfer, test FP8 at long context and its quality, combine levers with a locked clock, and profile. Our goal: the fewest joules per code edit without changing which edits pass, and an explanation for every result.}
+\end{frame}
+
+% =====================================================================================================  5. MODEL + DATASET SWAP
+\begin{frame}{We changed the model and the dataset; Eval 1 still holds}
+\begin{columns}[T]
+\begin{column}{0.40\textwidth}\small
+\textbf{What changed}
+\begin{itemize}\setlength\itemsep{1pt}\footnotesize
+\item \textbf{Model}: Qwen2.5-3B $\rightarrow$ \textbf{Qwen2.5-Coder-3B} (draft: Coder-0.5B), trained for code.
+\item \textbf{Dataset}: chat prompts $\rightarrow$ \textbf{CanItEdit}: 105 code edits (a file, an instruction, hidden tests). Long context: 16k--32k tokens of real Python source code.
+\end{itemize}
+\textbf{The risk}: Eval 1's numbers might not carry over.\\[0.1cm]
+\textbf{The check}: both models have the same architecture (36 layers, same sizes), so every decode step reads the same 6.17\,GB and should cost the same. We ran both in the same session, alternating, 3 repeats.
+\end{column}
+\begin{column}{0.58\textwidth}
+\centering\includegraphics[scale=1]{model_swap.pdf}
+\vspace{-0.15cm}
+\begin{block}{Result}\footnotesize
+Coder-3B $\div$ Qwen2.5-3B decode energy: \textbf{0.999 $\pm$ 0.010} (1 request), 1.004 $\pm$ 0.023 (16 requests). Prefill $\div$ decode power: 2.17 for both. \textbf{So Eval 1 carries over}; every Eval 2 number is a ratio against plain decoding on the new workload, measured in the same repeat.
+\end{block}
+\end{column}
+\end{columns}
+\note{45 s. We switched to a coding model and a code-editing dataset with tests. The danger is that Eval 1 no longer applies. The two models have identical shapes, so each step reads the same bytes and should cost the same energy; we measured both side by side: 1.448 against 1.450 joules per token, a ratio of 0.999, and the same power split between prefill and decode. So Eval 1 carries over, and every new result is measured against plain decoding on the new workload.}
+\end{frame}
+
+% =====================================================================================================  6. TWO MODELS
+\begin{frame}{Two simple models to explain every result}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{block}{1. Energy follows bytes moved}
+\footnotesize
+Each decode step reads all weights $W$ (6.17\,GB) plus the KV cache\\
+$\text{KV} = \text{batch} \times \text{context} \times 36{,}864$ bytes.\\[0.1cm]
+Eval 1: energy per step $=$ fixed cost $+$ 291\,pJ per byte ($R^2 = 0.990$).\\[0.15cm]
+FP8 halves only the KV part, so
+\[\text{FP8 energy ratio} \approx \frac{W + \text{KV}/2}{W + \text{KV}}\]
+\emph{Says:} FP8 can only help when KV is a large share of the bytes, i.e.\ long context or big batch.
+\end{block}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{block}{2. Speculation: step cost $\div$ tokens per step}
+\footnotesize
+One speculative step costs more than an ordinary step but can produce several tokens:
+\[\text{energy ratio} = \frac{\text{cost of one speculative step}}{\text{tokens that step produces}}\]
+Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt lookup (guessing runs on the CPU), \textbf{1.77} for the draft model with $k = 2$, \textbf{2.55} with $k = 4$.\\[0.1cm]
+\emph{Says:} speculation pays only when each step yields more tokens than it costs.
+\end{block}
+\end{column}
+\end{columns}
+\vspace{0.15cm}
+{\footnotesize\color{ink2}From these two models we wrote \textbf{23 numeric predictions before the GPU run}; a script grades them afterwards. The scorecard comes at the end.}
+\note{40 s. Two models do all the explaining. One: a decode step's energy follows the bytes it reads, weights plus KV cache, so FP8, which halves only the KV part, can only help when the KV cache is big. Two: a speculative step costs more than an ordinary one but can produce several tokens, so the energy ratio is step cost divided by tokens per step; the costs come from Eval 1. We used these to write 23 predictions before the run.}
+\end{frame}
+
+% =====================================================================================================  7. PIPELINE
+\begin{frame}{The pipeline: from a code edit to a graded result}
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=0.28cm,
+  st/.style={draw=ink2, rounded corners=2pt, fill=panel, align=left, text width=3.85cm, minimum height=1.55cm, anchor=north west},
+  n/.style={circle, fill=ink, text=white, font=\scriptsize\bfseries, inner sep=1.2pt}]
+\node[st] (a) at (0,0) {\textbf{Build the workload}\\CanItEdit: file + instruction $\rightarrow$ prompt asking for the whole edited file. Long context: 16k--32k tokens of Python source.};
+\node[st, right=of a] (b) {\textbf{Configure the engine}\\vLLM 0.32 (unmodified) with one lever setting. A \emph{fresh engine} for every measurement, so nothing carries over.};
+\node[st, right=of b] (c) {\textbf{Warm up, then time}\\Warm-up first (caches, kernels, clocks settle), then a timed window running all 105 edits back to back.};
+\node[st, below=0.5cm of a] (d) {\textbf{Measure energy}\\GPU energy counter (NVML) read at start and end of the window; power sampled every 20\,ms. $\rightarrow$ J/token, J/edit.};
+\node[st, right=of d] (e) {\textbf{Check every edit}\\Run each generated file against its tests in an isolated process with a time limit. 101 of 105 tasks can tell right from wrong.};
+\node[st, right=of e] (f) {\textbf{Analyse and grade}\\Ratio against plain decoding in the same repeat; grade the 23 predictions; profile kernels with Nsight.};
+\foreach \x/\l in {a/1,b/2,c/3,d/4,e/5,f/6} \node[n] at (\x.north west) {\l};
+\draw[-{Stealth}, ink2] (a) -- (b); \draw[-{Stealth}, ink2] (b) -- (c);
+\draw[-{Stealth}, ink2] (c.south) |- ($(c.south)!0.5!(f.north)$) -| (d.north);
+\draw[-{Stealth}, ink2] (d) -- (e); \draw[-{Stealth}, ink2] (e) -- (f);
+\end{tikzpicture}
+\vspace{0.2cm}
+
+{\footnotesize\color{ink2}\textbf{Fairness:} settings run in shuffled order; 2--3 repeats; results are always paired with plain decoding from the same repeat. \textbf{Before any GPU time:} the whole pipeline ran on a fake vLLM and fake GPU tools (55 automated tests). \textbf{The real run:} 7 experiments, 5.4 GPU-hours on one Colab RTX PRO 6000.}
+\note{50 s. Six steps. Build prompts from CanItEdit and long Python files. Start a fresh vLLM engine with one setting. Warm up, then time all 105 edits. Read the GPU's own energy counter at the start and end, and sample power every 20 ms. Run every generated file against its tests. Then turn everything into ratios against plain decoding from the same repeat, grade the predictions, and profile the kernels. We shuffled the order, repeated everything, and tested the whole pipeline on a fake GPU before spending any GPU time.}
+\end{frame}
+
+% =====================================================================================================  8. RESULT: ENERGY PER EDIT
+\begin{frame}[label=res-edit]{Result 1: prompt lookup cuts an edit\textquotesingle s energy to a quarter}
+\fig{energy_per_edit.pdf}
+\vspace{-0.1cm}
+\why{
+\item \textbf{Edits copy their input.} The edited file repeats most of the original, so prompt lookup's guesses are usually right: 3.2 tokens per step ($k = 4$) and 4.4 ($k = 8$), at a step cost of only 1.07.
+\item \textbf{The draft model guesses well too (97\% kept), but its steps cost 1.8--2.6 ordinary steps}, so it saves less (0.60$\times$).
+\item \textbf{FP8 saves nothing}: a 550-token edit's KV cache is 0.3\% of the bytes read. \textbf{With 16 requests} weight reads are shared, so savings shrink but stack: 544 $\rightarrow$ 102 $\rightarrow$ 38.5\,J.
+}
+\note{60 s. GPU energy per edit. Plain decoding 544 J; prompt lookup with k = 8: 148 J, 3.7 times less. The reason: an edited file mostly repeats the original, so copying from the prompt guesses right, 4.4 tokens per step at almost no extra cost. The draft model guesses well too, but every step pays for running the small model. FP8 does nothing because a short edit's KV cache is tiny. With 16 requests at once the savings shrink but still stack with batching.}
+\end{frame}
+
+% =====================================================================================================  9. WHY SPECULATION PAYS
+\begin{frame}{Why: a speculative step must produce more tokens than it costs}
+\begin{columns}[T]
+\begin{column}{0.60\textwidth}
+\includegraphics[scale=1]{breakeven.pdf}
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{block}{Reading the chart}
+\footnotesize The gap between the diamond (cost) and the dot (tokens) is the saving. Energy ratio $\approx$ cost $\div$ tokens.
+\end{block}
+\vspace{0.1cm}
+\why{
+\item The model matches the draft model with $k = 2$ exactly (0.60 vs 0.60).
+\item With more guesses the measured energy is \textbf{7--11\% above the model}: checking 5--9 tokens costs a bit more than one ordinary step.
+\item \textbf{Draft $k = 4$ is slower than $k = 2$} (1.08$\times$ vs 1.29$\times$) yet uses no more energy: it runs at 0.63$\times$ power.
+}
+\end{column}
+\end{columns}
+\note{50 s. The diamond is what one speculative step costs, in ordinary steps; the dot is how many tokens it produces. The ratio of the two is the energy. It is exact for the draft model with two guesses, and 7 to 11 percent optimistic when more tokens are verified at once. Draft k = 4 shows speed and energy are different: it is slower than k = 2 but no more expensive, because it draws less power.}
+\end{frame}
+
+% =====================================================================================================  10. QUALITY
+\begin{frame}[label=res-quality]{Faster and cheaper with the same answers, except with FP8}
+\fig{same_tests.pdf}
+\vspace{-0.05cm}
+\why{
+\item \textbf{Speculation cannot change the answer}: the big model checks every guess and keeps only tokens it would have produced anyway.
+\item \textbf{A locked clock changes speed, not arithmetic}, so the outputs are identical.
+\item \textbf{FP8 rounds the stored keys and values}; small numeric changes flip some token choices and the code comes out different: 9 edits lost, 2 gained ($p \approx 0.07$); with 16 requests, 11 lost and 2 gained ($p \approx 0.02$).
+}
+\note{50 s. Each square is one task; black passes. Prompt lookup, the draft model and the locked clock give the identical pattern: the same 38 tasks pass. That is expected: speculation is verified by the big model, and the clock does not change any arithmetic. FP8 does change numbers, and nine edits that passed now fail while two new ones pass.}
+\end{frame}
+
+% =====================================================================================================  11. LONG CONTEXT: KERNEL
+\begin{frame}[label=res-kernel]{Long context 1: speculation needs the right attention kernel}
+\kicker{Prompts hold 16k--32k tokens of Python code \textperiodcentered{} 2 repeats}
+\fig{longctx_kernel.pdf}
+\vspace{-0.05cm}
+\why{
+\item \textbf{Checking guesses sends several tokens per request to attention at once.} Triton's attention kernel handles that case slowly at long context, so speculation costs energy (1.15$\times$ to 2.2$\times$).
+\item \textbf{FlashInfer handles it efficiently}, so the same speculation saves energy (0.72--0.90$\times$).
+\item \textbf{Without speculation both kernels cost the same} (1.00), so Eval 1's penalty came from the kernel, not from speculation.
+}
+\note{60 s. Ask first: at 16k context, does a draft model save energy or cost it? On Triton it costs, 1.15 times; on FlashInfer it saves, 0.75. Without speculation the two kernels cost the same, so the difference is only in how they handle the verification step, which sends several tokens per request to attention. Eval 1's long-context penalty was the kernel.}
+\end{frame}
+
+% =====================================================================================================  12. LONG CONTEXT: PROFILE
+\begin{frame}[label=res-profile]{Long context 2: the profiler shows where the time goes}
+\fig{kernel_time.pdf}
+\vspace{0.05cm}
+\why{
+\item \textbf{With a draft model on Triton, attention takes 90.5\% of all GPU time}, up from 41\% without speculation: the verification case is the slow path.
+\item \textbf{FlashInfer's attention takes 34.5\%} with the same draft model, less than Triton without speculation.
+\item Otherwise matrix multiplications dominate, and they are memory-bound (76--86\% of peak bandwidth, $\le$ 25\% of compute), as the bytes model assumes.
+}
+\note{45 s. Nsight Systems at 32k context with four requests. Without speculation, attention is 41 percent of GPU time on Triton. Add the draft model and it takes 90.5 percent. FlashInfer with the same draft model spends 34.5 percent. And the matrix multiplications read memory near peak bandwidth while using little compute, which is exactly what the bytes model assumes.}
+\end{frame}
+
+% =====================================================================================================  13. LONG CONTEXT: FP8 + STACKS
+\begin{frame}[label=res-stack]{Long context 3: FP8 pays, and levers stack to half the energy}
+\kicker{FlashInfer kernel \textperiodcentered{} vs the Eval 1 setup (Triton, 16-bit KV, no speculation) \textperiodcentered{} 2 repeats}
+\fig{longctx_stack.pdf}
+\vspace{-0.05cm}
+\why{
+\item \textbf{The KV cache is now big}: 4.7\,GB at 32k$\times$4 and 9.4\,GB at 16k$\times$16, against 6.17\,GB of weights. Halving it saves 21--28\%, as the bytes model predicted (0.783 / 0.698 predicted, 0.788 / 0.722 measured).
+\item \textbf{Each lever acts on something different}: speculation on the number of steps, FP8 on bytes per step, the clock on power. So their effects multiply, down to \textbf{0.50$\times$}.
+\item FP8 still changes outputs, and at long context its effect on tests was not measured.
+}
+\note{50 s. At long context the KV cache is as large as the weights or larger, so FP8, which halves it, saves 21 to 28 percent, exactly as the bytes model predicted. Speculation on FlashInfer, FP8 and a locked clock each act on a different part of the cost, so together they reach half the energy of the Eval 1 setup, while still running faster.}
+\end{frame}
+
+% =====================================================================================================  14. CLOCK + COMBINING
+\begin{frame}[label=res-clock]{Locking the clock, alone and with speculation}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+\includegraphics[scale=1]{combine.pdf}
+\end{column}
+\begin{column}{0.40\textwidth}
+\why{
+\item \textbf{A lower clock lowers voltage}, so each step uses less power, but each step also takes longer and the GPU's fixed power is paid for longer. That is why 1545 and 1800\,MHz save the same (0.87 vs 0.86$\times$) and 1800 is faster.
+\item \textbf{Speculation cuts the number of steps; the clock cuts power per step}, so they multiply: lookup + clock 0.30$\times$ at 2.2$\times$ speed (within 2\% of the product).
+\item \textbf{The draft model gains 7\% more than the product}, likely because its steps wait on kernel launches, which a lower clock does not slow (our hypothesis).
+}
+\end{column}
+\end{columns}
+\note{50 s. Locking the clock alone saves 14 percent for 7 percent less speed; going lower saves nothing more because the fixed power is paid for longer. Combined with speculation the two simply multiply, because one reduces steps and the other reduces power per step: lookup plus the clock reaches 0.30 times the energy at 2.2 times the speed. It is a trade, not free: it is slower than lookup alone.}
+\end{frame}
+
+% =====================================================================================================  15. SCORECARD
+\begin{frame}[label=res-score]{Scorecard: the numbers we wrote down before the run}
+\fig{prediction_strip.pdf}
+\vspace{-0.05cm}
+\why{
+\item \textbf{Six clearly inside, two on the edge (0.99 and 1.02 of the tolerance), one clearly out.} The bytes model held at long context; the model swap held.
+\item \textbf{FP8 with 16 short requests}: the model expected a 2.5\% saving; the work of converting FP8 values back likely costs about as much as the bytes saved.
+\item \textbf{Draft $\times$ FP8 at 16k}: acceptance differed between the two text samples, so the product drifted 14\%. {\color{ink2}\dag{} = added mid-run, from Eval 1 data only.}
+}
+\note{45 s. Every row is a number with a tolerance, written before the run from the two models. Six land clearly inside, two on the edge, one clearly outside. The misses are explainable: the tiny FP8 saving at short context is eaten by conversion work, and the stacking test at 16k had acceptance that varied between samples. The 14 looser one-sided bounds are in the appendix.}
+\end{frame}
+
+% =====================================================================================================  16. WHAT REMAINS
+\begin{frame}{What is established, and what is not yet}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}
+\textbf{\color{clock}Established}\\[-0.05cm]{\scriptsize\color{muted}measured, with a cause}
+\footnotesize
+\begin{itemize}\setlength\itemsep{2pt}
+\item Speculation cuts edit energy to 0.27--0.60$\times$, same tests pass (3 repeats)
+\item Long-context penalty = attention kernel (2 repeats, both sizes, profile)
+\item FP8 energy follows bytes moved; saves only at long context
+\item Decode is memory-bound (kernel counters)
+\end{itemize}
+\end{column}
+\begin{column}{0.32\textwidth}
+\textbf{\color{fp8}Suggestive}\\[-0.05cm]{\scriptsize\color{muted}thin evidence, or quality via perplexity only}
+\footnotesize
+\begin{itemize}\setlength\itemsep{2pt}
+\item Keeping 4 of 36 layers in 16-bit removes 97\% of FP8's quality loss (perplexity only)
+\item Edits with a shared 16k repository context still save (0.36$\times$, 1 repeat)
+\item Draft $\times$ FP8 multiply (2 repeats, one test missed)
+\end{itemize}
+\end{column}
+\begin{column}{0.32\textwidth}
+\textbf{\color{bad}Open}\\[-0.05cm]{\scriptsize\color{muted}not measured yet}
+\footnotesize
+\begin{itemize}\setlength\itemsep{2pt}
+\item CPU energy (prompt lookup's guessing runs on the CPU)
+\item Diff-style edits instead of whole-file rewrites
+\item FP8 effect on tests at long context; a second model size or GPU
+\item Predicting acceptance before running
+\end{itemize}
+\end{column}
+\end{columns}
+\note{40 s. Established means measured with a cause. Suggestive means a real signal on thin evidence. Open means not yet measured: CPU energy, diff-style edits, FP8 quality at long context, other models.}
+\end{frame}
+
+% =====================================================================================================  17. EVAL 3 WHY
+\begin{frame}[label=eval3-why]{Eval 3: why we will build a lever-selection policy}
+\small
+\textbf{What Eval 2 shows: the best lever depends on the request, and the wrong one backfires.}\\[0.1cm]
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{>{\bfseries}l X X}
+\toprule
+\color{muted}Request type & \color{muted}Best setting (energy vs plain) & \color{muted}What backfires \\
+\midrule
+Short code edit & prompt lookup + clock: \textbf{0.30$\times$} (measured) & draft model + clock: 0.47$\times$ \\
+Chat, 1 request & draft model + clock: $\approx$0.67$\times$ & prompt lookup: $\approx$0.80$\times$ \\
+Chat, 16 requests & draft model + clock: $\approx$0.78$\times$ & \color{bad}prompt lookup: $\approx$1.10$\times$, costs energy \\
+Long context & FlashInfer + draft (+ FP8) + clock: 0.50--0.64$\times$ & \color{bad}any speculation on Triton: 1.15--2.2$\times$ \\
+\bottomrule
+\end{tabularx}
+\vspace{0.15cm}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}\footnotesize
+\textbf{So one fixed setting is a bet on the traffic.} Mixing request types, choosing per type beats the best single fixed setting by \textbf{7--13\%} (estimate), and which fixed setting is best \emph{flips} with the mix.
+\end{column}
+\begin{column}{0.49\textwidth}\footnotesize
+\textbf{Why this direction:} it turns our two models into a working system (a proposed implementation vs. stock vLLM, as Eval 3 asks); every number it needs is already measured; fixing Triton's kernel instead is less useful, since FlashInfer already avoids the problem.
+\end{column}
+\end{columns}
+\vspace{0.05cm}
+{\scriptsize\color{muted}$\approx$ = estimated by multiplying measured ratios (chat numbers from Eval 1).}
+\note{60 s. The data says no single setting wins: prompt lookup is best for edits but costs energy on batched chat; speculation saves at long context only on FlashInfer. A fixed setting is a bet on the traffic. Choosing per request type beats the best fixed setting by 7 to 13 percent in our estimate and avoids every backfire. It is a real implementation built on our models, which is what Eval 3 asks for, and it needs no new kernel.}
+\end{frame}
+
+% =====================================================================================================  18. EVAL 3 PLAN
+\begin{frame}{Eval 3: what we will build and how we will test it}
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=0.3cm,
+  st/.style={draw=ink2, rounded corners=2pt, fill=panel, align=left, text width=3.0cm, minimum height=1.6cm, anchor=north west}]
+\node[st] (p) at (0,0) {\textbf{1. Predict}\\Energy of each lever combination for a request type, from our two models (batch and context as inputs).};
+\node[st, right=of p] (c) {\textbf{2. Choose}\\The cheapest combination that meets a latency target and quality rules (no speculation on Triton at long context).};
+\node[st, right=of c] (a) {\textbf{3. Act}\\Run the chosen engine setup; set the clock per time window to spend spare speed.};
+\node[st, right=of a] (r) {\textbf{4. Correct}\\If acceptance drops below the break-even point, fall back to plain decoding.};
+\draw[-{Stealth}, ink2] (p) -- (c); \draw[-{Stealth}, ink2] (c) -- (a); \draw[-{Stealth}, ink2] (a) -- (r);
+\draw[-{Stealth}, ink2] (r.south) -- ++(0,-0.2) -| node[pos=0.25, below]{measured acceptance and energy feed back} (p.south);
+\end{tikzpicture}
+\vspace{0.15cm}
+
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}\footnotesize
+\textbf{Evaluation (the Eval 3 ``baseline vs proposed'')}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Mixed traffic: code edits, chat, long-context edits.
+\item Compare: stock vLLM, best single fixed setting, our policy, and a per-type oracle; same total load; 3+ repeats.
+\item Report energy per request, latency, and tests passed.
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}\footnotesize
+\textbf{Experiments that close today's gaps}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Prompt lookup $k = 8$ + clock (estimated 0.24$\times$)
+\item CPU energy (RAPL) for prompt lookup
+\item Diff-style edits; FP8 with 16-bit boundary layers on tests
+\item Live demo: energy meter, stock vs policy on 10 edits
+\end{itemize}
+\end{column}
+\end{columns}
+\note{50 s. The policy predicts the energy of each combination from our models, chooses the cheapest that meets latency and quality rules, runs it, and corrects itself from measured acceptance. We will compare it with stock vLLM, the best fixed setting and an oracle on mixed traffic at the same load, and close the open questions from Eval 2.}
+\end{frame}
+
+% =====================================================================================================  19. SUMMARY
+\begin{frame}{Summary}
+\begin{enumerate}\setlength\itemsep{6pt}
+\item \textbf{On code edits, speculation cuts GPU energy per edit to 0.27--0.60$\times$ with the same tests passing}; prompt lookup wins because edits copy their input.
+\item \textbf{Eval 1's long-context penalty was the attention kernel, not speculation}: on FlashInfer the same speculation saves energy.
+\item \textbf{FP8 KV is the only lever that changes answers, and it only saves energy at long context}, exactly as the bytes model predicts.
+\item \textbf{Levers multiply} because they act on different costs: down to 0.30$\times$ on edits and 0.50$\times$ at long context.
+\item \textbf{Eval 3:} a policy that picks the lever combination per request type.
+\end{enumerate}
+\vspace{0.4cm}
+{\centering\large\headfont Questions?\par}
+\note{30 s. Five sentences, then questions.}
+\end{frame}
+
+% =====================================================================================================  APPENDIX
+\appendix
+\begin{frame}[label=apx-index]{Appendix}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{itemize}\setlength\itemsep{2pt}
+\item \hyperlink{apx-limits}{A1 \quad Limitations of each result}
+\item \hyperlink{apx-method}{A2 \quad How energy is measured; what pre-registration proves}
+\item \hyperlink{apx-tests}{A3 \quad The nine two-sided tests}
+\item \hyperlink{apx-bounds}{A4 \quad The fourteen one-sided bounds}
+\item \hyperlink{apx-boundchart}{A5 \quad Bounds on the energy-per-edit chart}
+\item \hyperlink{apx-table}{A6 \quad Every number for every edit setting}
+\item \hyperlink{apx-flips}{A7 \quad Which problems changed}
+\item \hyperlink{apx-model}{A8 \quad What the energy model predicts}
+\item \hyperlink{apx-long}{A9 \quad Long context: every number}
+\item \hyperlink{apx-fp8}{A10 \quad Is FP8 broken, or uncalibrated?}
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{itemize}\setlength\itemsep{2pt}
+\item \hyperlink{apx-ncu}{A11 \quad Kernel counters}
+\item \hyperlink{apx-caps}{A12 \quad Power caps vs clocks (Eval 1)}
+\item \hyperlink{apx-trace}{A13 \quad Energy is the area under the power trace}
+\item \hyperlink{apx-map}{A14 \quad Every lever on one power--speed map}
+\item \hyperlink{apx-e2b}{A15 \quad Edits with a shared repository context}
+\item \hyperlink{apx-lit1}{A16--A18 \quad Comparison with published work}
+\item \hyperlink{apx-threats}{A19 \quad Threats to validity}
+\item \hyperlink{apx-eval3}{A20 \quad Eval 3 headroom and positioning}
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------- A1 limitations (moved from the result slides)
+\begin{frame}[label=apx-limits]{A1 \quad Limitations of each result}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{2.6cm} X}
+\toprule
+Result 1 (energy per edit) & One request at a time, 3 repeats; repeat-to-repeat 95\% intervals within 4\% of each bar. Whole-file rewrite is the best case for prompt lookup. GPU energy only (NVML): CPU and DRAM are not counted. \\
+Why speculation pays & The model takes measured acceptance as input; it does not predict acceptance. Step costs calibrated on Eval 1 chat (draft step = 0.66$\times$ a target step in time, 0.59$\times$ its power). \\
+Same tests pass & Scored on the 101 tasks whose reference passes and original fails; energy uses all 105. With 16 requests speculation stays within one task (38--39). FP8 uses vLLM's default, uncalibrated scales; it saved no energy here (0.996$\times$). \\
+Long context 1 & 2 repeats. Each bar against plain decoding on its own kernel; the two baselines cost the same (1.00). Bounds were registered at 32k$\times$4: Triton $\ge$ 1.5$\times$ (the design draft said $\ge$ 2$\times$), FlashInfer $\le$ 1.0$\times$; measured 1.83 $\pm$ 0.82 and 0.72 $\pm$ 0.24. We pinned Triton in Eval 1 and 2; vLLM's own default was not measured. \\
+Long context 2 & Nsight Systems at 32k$\times$4. Which Triton code path ran is unconfirmed; FlashInfer without speculation was not profiled. \texttt{kernel\_mha} counted as attention (FlashInfer's XQA kernel, \texttt{csrc/xqa/mha.cu}). \\
+Long context 3 & 2 repeats; FP8's effect on tests at long context untested; draft $\times$ FP8 at 16k missed its stacking test. \\
+Clock & 3 repeats, short edits. The clock was tested with prompt lookup $k = 4$ only; $k = 8$ alone reaches 0.27$\times$ at 3.2$\times$ speed, and $k = 8$ + clock ($\approx$ 0.24$\times$) is an estimate. Clock-switch time unmeasured. \\
+Scorecard & Checksummed and timestamped before the run, committed after it: self-attested. \dag{} = added mid-run, after six long-context units existed, from Eval 1 data only. \\
+Eval 3 estimate & Most cells multiply measured ratios (chat from Eval 1); the 7--13\% is an offline estimate. \\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+% ---------------- A2 method
+\begin{frame}[label=apx-method]{A2 \quad How energy is measured, and what pre-registration proves}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}\footnotesize
+\textbf{Energy measurement}
+\begin{itemize}\setlength\itemsep{2pt}
+\item NVML total-energy counter over the timed window; power sampled every 20\,ms.
+\item Warm-up before timing; a fresh engine per unit; unit order shuffled; ratios paired within a repeat.
+\item GPU energy only: host CPU and DRAM are not counted, which matters for the CPU-side lookup proposer.
+\item $\pm$ is the repeat-to-repeat 95\% interval of one deterministic workload: measurement noise, not workload variety.
+\item Quality: pass rate on the 101 tasks whose reference passes and original fails; paired sign test per task.
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}\footnotesize
+\textbf{Pre-registration and errata}
+\begin{itemize}\setlength\itemsep{2pt}
+\item Predictions derived from Eval 1 data by a script, checksummed and timestamped before the run; first committed after it.
+\item Six predictions (long-context FP8, stacking, boundary layers) added mid-run, when six long-context units existed; Eval 1 data only.
+\item A threshold moved between design and pre-registration: Triton $\ge$ 2$\times$ became $\ge$ 1.5$\times$ (measured 1.83$\times$).
+\item The speculation model uses measured acceptance. The 0.97 ``identical outputs'' equals batch-1 vs batch-16 noise (102/105).
+\item Full list: \texttt{docs/eval2/ERRATA.md}.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------- A3 tests
+\begin{frame}[label=apx-tests]{A3 \quad The nine two-sided tests}
+\footnotesize\centering
+\begin{tabular}{l r r r l}
+\toprule
+\color{muted}Test & \color{muted}Predicted & \color{muted}Measured & \color{muted}Position in tolerance & \color{muted}Verdict\\
+\midrule
+Model swap, decode energy & 1 $\pm$ 0.03 & 0.999 & $-$0.05 & held\\
+Prefill $\div$ decode power & 2.096 $\pm$ 0.15 & 2.165 & $+$0.46 & held\\
+FP8, short edits, 1 request & 0.998 $\pm$ 0.03 & 0.996 & $-$0.07 & held\\
+FP8, short edits, 16 requests & 0.975 $\pm$ 0.03 & 1.006 & $+$1.02 & \color{bad}missed\\
+FP8, 32k $\times$ 4 \dag & 0.783 $\pm$ 0.06 & 0.788 & $+$0.09 & held\\
+Draft $\times$ FP8 stack error, 32k $\times$ 4 \dag & 0 $\pm$ 0.1 & 0.099 & $+$0.99 & held\\
+FP8, 16k $\times$ 16 \dag & 0.698 $\pm$ 0.06 & 0.722 & $+$0.39 & held\\
+Draft $\times$ FP8 stack error, 16k $\times$ 16 \dag & 0 $\pm$ 0.1 & 0.144 & $+$1.44 & \color{bad}missed\\
++ 1545 MHz clock stack error, 16k $\times$ 16 \dag & 0 $\pm$ 0.1 & $-$0.030 & $-$0.30 & held\\
+\bottomrule
+\end{tabular}\par\vspace{0.2cm}
+{\scriptsize\color{ink2}\dag{} Added mid-run from Eval 1 data only. Position $=$ (measured $-$ predicted) $\div$ tolerance; inside means $|$position$|\le 1$.}\backto{res-score}
+\end{frame}
+
+% ---------------- A4 bounds
+\begin{frame}[label=apx-bounds]{A4 \quad The fourteen one-sided bounds}
+\scriptsize\centering
+\begin{tabular}{l r r l}
+\toprule
+\color{muted}Bound & \color{muted}Bound & \color{muted}Measured & \color{muted}Met?\\
+\midrule
+Lookup $k=4$ acceptance & $\ge$ 0.5 & 0.555 & met\\
+Lookup $k=4$ J/token & $\le$ 0.6 & 0.356 & met\\
+Draft $k=2$ J/token & $\le$ 0.831 & 0.603 & met\\
+Draft $k=4$ J/token & $\le$ 0.932 & 0.590 & met\\
+Lookup outputs identical to plain & $\ge$ 0.8 & 0.971 & met\\
+Triton draft, 32k $\times$ 4 & $\ge$ 1.5 & 1.829 & met\\
+FlashInfer draft, 32k $\times$ 4 & $\le$ 1 & 0.722 & met\\
+Draft $k=2$ + 1545 MHz & $\le$ 0.724 & 0.474 & met\\
+Draft $k=2$ + 1800 MHz & $\le$ 0.732 & 0.483 & met\\
+Lookup $k=4$ + 1545 MHz & $\le$ 0.513 & 0.304 & met\\
+Lookup $k=4$ + 1800 MHz & $\le$ 0.518 & 0.302 & met\\
+FP8 perplexity at 32k & $\ge$ 1.1 & 1.240 & met\\
+Calibrated FP8 perplexity at 32k & $\le$ 1.03 & -- & no data\\
+FP16 boundary layers: excess recovered \dag & $\ge$ 0.5 & 0.969 & met\\
+\bottomrule
+\end{tabular}\par\vspace{0.1cm}
+{\scriptsize\color{ink2}Bounds are not counted as tests: most had 25--40\% slack. Calibrated FP8 could not run (vLLM 0.32 removed on-the-fly scale calculation).}
+\end{frame}
+
+% ---------------- A5 bound chart
+\begin{frame}[label=apx-boundchart]{A5 \quad The registered bounds on the energy-per-edit result}
+\centering\includegraphics[width=0.97\linewidth]{bounds_energy_per_edit.pdf}\par
+\vspace{0.1cm}{\footnotesize\color{ink2}Black lines: one-sided bounds written before the run (as ratios to plain decoding). Every measured value sits well inside its bound, which is why bounds are not counted as tests.}\backto{res-edit}
+\end{frame}
+
+% ---------------- A6 every number
+\begin{frame}[label=apx-table]{A6 \quad Every number for every edit setting}
+\scriptsize\centering
+\begin{tabular}{l r r r r r r r r}
+\toprule
+\color{muted}Setting & \color{muted}J/tok b1 & \color{muted}J/tok b16 & \color{muted}Speed b1 & \color{muted}Power b1 & \color{muted}Tokens/step & \color{muted}J/edit b1 & \color{muted}J/edit b16 & \color{muted}Pass b1\\
+\midrule
+Plain decoding & 1.00 & 1.00 & 1.00$\times$ & 1.00 & 1 & 544 & 102.2 & 38/101\\
+FP8 KV & 1.00 & 1.01 & 1.00$\times$ & 1.00 & 1 & 544 & 101.6 & 31/101\\
+Draft $k=2$ & 0.60 & 0.66 & 1.29$\times$ & 0.77 & 2.94 & 328 & 67.3 & 38/101\\
+Draft $k=4$ & 0.59 & 0.64 & 1.08$\times$ & 0.63 & 4.80 & 321 & 65.9 & 38/101\\
+Lookup $k=4$ & 0.36 & 0.45 & 2.41$\times$ & 0.86 & 3.22 & 194 & 45.9 & 38/101\\
+Lookup $k=4$ + FP8 & 0.37 & 0.47 & 2.32$\times$ & 0.86 & 3.06 & 202 & 48.0 & 31/101\\
+Lookup $k=8$ & 0.27 & 0.38 & 3.24$\times$ & 0.88 & 4.36 & 148 & 38.5 & 38/101\\
+\bottomrule
+\end{tabular}\par\vspace{0.2cm}
+{\scriptsize\color{ink2}Ratios against plain decoding, same repeat, 3 repeats; all J/token 95\% intervals within $\pm$0.02. Batch-16 pass: 38--39 with 16-bit KV, 29--30 FP8, 27--28 FP8 + lookup. Clock-locked cells: 38/101.}\backto{res-edit}
+\end{frame}
+
+% ---------------- A7 flips
+\begin{frame}[label=apx-flips]{A7 \quad Which problems changed, and with 16 requests}
+\centering\includegraphics[width=0.8\linewidth]{e5_paired_flips_deck.png}\par
+{\scriptsize\color{ink2}One request at a time against plain decoding, repeat 1 (pass counts are identical across repeats). With 16 requests: FP8 11 lost / 2 gained ($p \approx 0.02$); FP8 + lookup 13 / 2 ($p \approx 0.007$); draft $k=2$ loses one task.}\backto{res-quality}
+\end{frame}
+
+% ---------------- A8 model
+\begin{frame}[label=apx-model]{A8 \quad What the energy model actually predicts}
+\begin{columns}[T]
+\begin{column}{0.40\textwidth}\centering\includegraphics[width=\linewidth]{e4_model_vs_measured_deck.png}\end{column}
+\begin{column}{0.58\textwidth}\footnotesize
+\textbf{Calibration (Eval 1, chat, batch 1, draft $k=2$):} acceptance 0.607 $\rightarrow$ per-token $\alpha$ 0.71 $\rightarrow$ 2.21 tokens per step; speed 0.954$\times$ $\rightarrow$ one draft-and-verify step costs 2.32 ordinary steps of time. A 0.5B draft step is 0.66$\times$ a 3B step in time (launch-latency bound) at 0.59$\times$ its power.\\[0.15cm]
+\textbf{Step cost:} draft $k=2$: $1 + 2 \times 0.66 \times 0.59 \approx 1.77$ (unrounded constants); draft $k=4$: 2.55; lookup: 1.07 (proposer on the CPU).\\[0.15cm]
+\textbf{Implied by Eval 2 edits:} 1.77 (draft $k=2$), 2.83 (draft $k=4$), 1.15 (lookup $k=4$), 1.19 (lookup $k=8$): wider verification costs more.\\[0.15cm]
+\textbf{What it predicts:} the energy, given acceptance. Draft $k=4$ beats $k=2$ only when $\alpha > 0.85$.
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------- A9 long context numbers
+\begin{frame}[label=apx-long]{A9 \quad Long context: every number}
+\scriptsize\centering
+\begin{tabular}{l r r r r}
+\toprule
+\color{muted}J/token vs no speculation, same kernel (2 repeats) & \color{muted}Triton 32k$\times$4 & \color{muted}FlashInfer 32k$\times$4 & \color{muted}Triton 16k$\times$16 & \color{muted}FlashInfer 16k$\times$16\\
+\midrule
+Draft $k=2$ & 1.83 $\pm$ 0.82 & 0.72 $\pm$ 0.24 & 1.15 $\pm$ 0.07 & 0.75 $\pm$ 0.04\\
+Lookup $k=4$ & 2.22 $\pm$ 2.09 & 0.90 $\pm$ 0.52 & 1.19 $\pm$ 0.12 & 0.83 $\pm$ 0.04\\
+\bottomrule
+\end{tabular}\par\vspace{0.3cm}
+\begin{tabular}{l r r}
+\toprule
+\color{muted}J/token vs the Eval 1 setup (Triton, 16-bit KV, no speculation; 2 repeats) & \color{muted}32k $\times$ 4 & \color{muted}16k $\times$ 16\\
+\midrule
+FP8 KV only & 0.81 & 0.74\\
+Draft $k=2$ (FlashInfer) & 0.73 & 0.78\\
+Draft $k=2$ + FP8 & 0.63 & 0.64\\
+Draft $k=2$ + FP8 + 1545 MHz & 0.50 & 0.51\\
+\bottomrule
+\end{tabular}\par\vspace{0.2cm}
+{\scriptsize\color{ink2}Registered bounds: Triton draft at 32k$\times$4 $\ge$ 1.5$\times$ (the design draft said $\ge$ 2$\times$; 1.83 $\pm$ 0.82 would miss it), FlashInfer $\le$ 1.0$\times$. FP8 at long context: bytes model predicted 0.783 / 0.698, measured 0.788 / 0.722 (against FlashInfer without speculation).}\backto{res-stack}
+\end{frame}
+
+% ---------------- A10 FP8 quality
+\begin{frame}[label=apx-fp8]{A10 \quad Is FP8 broken, or just uncalibrated?}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}\centering\includegraphics[width=\linewidth]{e9_fp8_quality_deck.png}\end{column}
+\begin{column}{0.40\textwidth}\footnotesize
+Keeping layers 0, 1, 34 and 35 in 16-bit recovers \textbf{97\%} of FP8's perplexity excess at 32k (predicted $\ge$ 50\%; an even spread would give about 11\%). The KV cache then holds 0.90$\times$ as many tokens as full FP8, confirming the setting applied.\\[0.2cm]
+{\color{ink2}Unknown: vLLM 0.32 removed on-the-fly scale calculation, so only default scales were tested. Perplexity only; tests and energy of the boundary-layer variant are untested. Coder-3B on Python code, not a replication of Eval 1's $\times$1.24 (different model and text).}
+\end{column}
+\end{columns}\backto{res-quality}
+\end{frame}
+
+% ---------------- A11 counters
+\begin{frame}[label=apx-ncu]{A11 \quad What the kernel counters show}
+\begin{columns}[T]
+\begin{column}{0.40\textwidth}\centering\includegraphics[width=\linewidth]{e8_ncu_bound_deck.png}\end{column}
+\begin{column}{0.58\textwidth}\scriptsize\centering
+{\color{muted}\% of peak throughput}\par\vspace{0.05cm}
+\begin{tabular}{l r r r}
+\toprule
+\color{muted}Matrix mult. & \color{muted}Time share & \color{muted}Memory & \color{muted}Compute\\
+\midrule
+Decode, 1 request & 67\% & 86\% & 4\%\\
+Decode, 16 requests & 77\% & 76\% & 25\%\\
+Prefill, 2k tokens & 75\% & 15\% & 87\%\\
+\bottomrule
+\end{tabular}\par\vspace{0.3cm}\raggedright
+{\scriptsize\color{ink2}Nsight Compute, clock control off (boost up to 2,370 MHz). \texttt{kernel\_mha} counted as attention: FlashInfer's XQA attention kernel (\texttt{csrc/xqa/mha.cu}, flashinfer-python 0.7.0.post1). FlashInfer without speculation was not profiled.}
+\end{column}
+\end{columns}\backto{res-profile}
+\end{frame}
+
+% ---------------- A12 caps vs clocks
+\begin{frame}[label=apx-caps]{A12 \quad Do power caps save energy, or only clocks? (Eval 1 data)}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}\centering\includegraphics[width=\linewidth]{a9_cap_vs_clock.png}\end{column}
+\begin{column}{0.40\textwidth}\footnotesize
+\begin{itemize}\setlength\itemsep{3pt}
+\item Caps down to 300\,W leave decode untouched (1.00--1.03): decode draws about 285\,W and never reaches the cap. Prefill slows to 0.67$\times$.
+\item A locked clock does act (Eval 1 data): 1800\,MHz gives 0.85$\times$ energy at 0.93$\times$ speed; Eval 2 measured 0.86$\times$ on code edits.
+\item Decode energy per step = fixed cost + 291\,pJ per byte moved ($R^2 = 0.990$, 54 points).
+\end{itemize}
+{\scriptsize\color{ink2}A decode-only pool provisioned at measured p99 power would fit 2.0--3.4$\times$ more tokens per power budget: an upper bound.}
+\end{column}
+\end{columns}\backto{res-clock}
+\end{frame}
+
+% ---------------- A13 trace
+\begin{frame}[label=apx-trace]{A13 \quad Energy is the area under the power trace}
+\centering\includegraphics[width=0.97\linewidth]{trace.pdf}\par
+{\footnotesize\color{ink2}Measured GPU power while running all 105 edits (repeat 1). Prompt lookup draws slightly less power and finishes in 64\,s instead of 209\,s, so the area, the energy, is 3.7$\times$ smaller. The J/edit labels are the mean of 3 repeats.}\backto{res-edit}
+\end{frame}
+
+% ---------------- A14 map
+{\setbeamercolor{background canvas}{bg=night}
+\begin{frame}[label=apx-map]{\color{white}A14 \quad Every lever on one power--speed map}
+\centering\includegraphics[width=0.92\linewidth]{map_stack.png}\par
+{\scriptsize\color{white!75!night}Log--log axes: lines of equal energy are parallel, so stacking two levers is adding two arrows. Short edits, one request, clock at 1800\,MHz. The dashed clock arrow copied onto the lookup tip lands on the measured stack (within 2\%); on the draft tip the measured point lands 7\% lower.}\backto{res-clock}
+\end{frame}
+\begin{frame}{\color{white}A14 \quad The long-context map}
+\centering\includegraphics[width=0.92\linewidth]{map_longctx.png}\par
+{\scriptsize\color{white!75!night}16k context $\times$ 16 requests. The same draft model moves the point into the ``costs more'' region on Triton and below the equal-energy line on FlashInfer.}\backto{res-kernel}
+\end{frame}}
+
+% ---------------- A15 E2b
+\begin{frame}[label=apx-e2b]{A15 \quad Edits with a shared 16k repository context (1 repeat)}
+\footnotesize\centering
+\begin{tabular}{l r r r r}
+\toprule
+\color{muted}Setting (FlashInfer, 4 requests) & \color{muted}J/token vs plain & \color{muted}J per edit & \color{muted}Acceptance & \color{muted}Tests passed\\
+\midrule
+Plain decoding & 1.00 & 382 & -- & 14/31\\
+Prompt lookup $k=4$ & 0.36 & 138 & 0.59 & 14/31\\
+Draft model $k=2$ & 0.63 & 243 & 0.97 & 14/31\\
+\bottomrule
+\end{tabular}\par\vspace{0.25cm}
+{\scriptsize\color{ink2}Each edit prompt carries 16k tokens of the same repository code; the prefix cache reuses it (hit rate 0.98), so this measures decoding, not re-reading the context. One repeat: suggestive only.}
+\end{frame}
+
+% ---------------- A16-A18 literature
+\newcommand{\littable}[1]{\scriptsize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{3.3cm} X >{\raggedright\arraybackslash\bfseries}p{2.6cm}}\toprule\color{muted}Our finding & \color{muted}Published work & \color{muted}Their claim & \color{muted}Verdict\\\midrule #1 \bottomrule\end{tabularx}}
+\begin{frame}[label=apx-lit1]{A16 \quad Comparison with published work (1 of 3)}
+\littable{
+Locked 1800 MHz (Eval 1 data): $-$20\% power, $-$6.6\% speed & POLCA, Patel et al., ASPLOS 2024 (arXiv:2308.12908) & ``up to 20\%'' power reclaimed for ``maximum up to 7\%'' loss & Consistent: inside their range, other GPU\\
+Caps leave decode untouched; prefill slows & Splitwise, Patel et al., ISCA 2024 (arXiv:2311.18677) & token phase: ``almost no latency impact when power capping'' & Consistent; we add energy and the reason\\
+Decode memory-bound, prefill compute-bound & Fernandez et al.\ 2025 (arXiv:2504.17674) & prefill compute-bound; decode memory-bound, under-uses the GPU & Consistent; we measure it per kernel\\
+Draft speculation saves 34--41\%; less at batch 16 & Same paper & up to 29\% saving at small batch; +26\% energy at batch 128 & Consistent direction; our acceptance is higher\\
+Speed-up is not energy saving & Dutta et al., EACL Findings 2026 (arXiv:2602.09113) & saving tracks speed-up ``more or less linearly'', slope per model; best 2.5$\times$ on HumanEval & Consistent; we add the cause and a test check\\
+}
+\end{frame}
+\begin{frame}{A17 \quad Comparison with published work (2 of 3)}
+\littable{
+Lookup: 2.4--3.2$\times$ speed, same outcomes & Yang et al.\ 2023, Inference with Reference (arXiv:2304.04487) & copying from a reference: over 2$\times$ speed, identical output & Consistent; we add energy (0.27--0.36$\times$)\\
+Whole-file rewrite is the best case for copying & EfficientEdit, Wang et al.\ 2025 (arXiv:2506.02780) & up to 10.4$\times$ speed-up on CanItEdit with an edit-aware proposer & Headroom over vLLM's lookup (3.2$\times$)\\
+Triton attention 90\% of time under speculation & PyTorch blog 2025: vLLM V1 on AMD with Triton & names the $\sim$3-token speculative query case; path chosen by a heuristic & Consistent with our hypothesis, not proof\\
+FlashInfer handles verification without penalty & FlashInfer, Ye et al., MLSys 2025 (arXiv:2501.01005) & 28--30\% lower long-context latency; load-balanced scheduling & Extends; they don't test verification\\
+Default FP8 KV: $\times$1.24 perplexity at 32k, $-$7 edits & KVTuner, Li et al.\ 2025 (arXiv:2502.04420) & 8-bit KV near lossless in most applications & Differs: uncalibrated scales, 3B model\\
+}
+\end{frame}
+\begin{frame}{A18 \quad Comparison with published work (3 of 3)}
+\littable{
+4 boundary layers carry FP8's error & Same paper & sensitivity concentrated in a few layers (mid-stack for Llama-3.1-8B) & Agrees on concentration, not on which layers\\
+FP8 energy follows bytes moved & KIVI, Liu et al., ICML 2024 (arXiv:2402.02750) & 2-bit KV: 2.6$\times$ less memory, 2.35--3.47$\times$ throughput & Not comparable: memory, not energy\\
+A cap doesn't cut decode energy here & Samsi et al.\ 2023, From Words to Watts (arXiv:2310.03003) & A100, batch 64: 250 $\rightarrow$ 175\,W cap saves 23\% energy & Apparent contradiction: their cap binds, ours doesn't\\
+Eval 3 policy idea & TurboSpec (arXiv:2406.14066); DynamoLLM, HPCA 2025 (arXiv:2408.00741) & speculation length for goodput; instances and frequency for energy & Prior art to position against\\
+}
+\vspace{0.15cm}{\scriptsize\color{ink2}POLCA, Splitwise and Dutta et al.\ were re-checked against the full PDF text on 2026-11-17; the other rows rest on our reading of abstracts and papers. EAGLE/Medusa acceptance and ML.ENERGY per-token numbers were not verified and are not used.}
+\end{frame}
+
+% ---------------- A19 threats
+\begin{frame}[label=apx-threats]{A19 \quad Threats to validity, and how we answer them}
+\scriptsize\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{3.4cm} X}
+\toprule
+Best-case workload & Whole-file rewrites favour lookup. On chat, lookup acceptance was 3\% and it cost energy. Diff-style edits are on the Eval 3 list.\\
+GPU energy only & The lookup proposer runs on the CPU. The GPU saves 395\,J per edit; a CPU core at tens of watts for a shorter run cannot close that. RAPL is on the Eval 3 list.\\
+Thin cells & All long-context cells are 2 repeats and the shared-context run is 1; the headline uses 16k $\times$ 16, where the intervals are tighter.\\
+What $\pm$ means & Repeat noise on one deterministic workload. Quality uses a paired sign test over tasks, never pooled repeats.\\
+One GPU, one model, unmodified vLLM & The models are in bytes and steps, so they make testable predictions for other sizes; untested so far.\\
+Uncalibrated FP8 & vLLM 0.32 removed on-the-fly scale calculation; calibrated scales are the first FP8 test for Eval 3.\\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+% ---------------- A20 Eval 3 headroom
+\begin{frame}[label=apx-eval3]{A20 \quad Eval 3: headroom estimate and positioning}
+\scriptsize\centering
+{\color{muted}Traffic mix as shares of baseline energy: edits / chat, 1 request / chat, 16 requests / long context}\par\vspace{0.05cm}
+\begin{tabular}{l r r r r}
+\toprule
+\color{muted}Mix & \color{muted}Per-type oracle & \color{muted}Fixed lookup + 1545 MHz & \color{muted}Fixed draft + 1545 MHz & \color{muted}Oracle gain\\
+\midrule
+Edit-heavy 70 / 10 / 10 / 10 & \itshape 0.42 & \itshape 0.47 & \itshape 0.54 & \itshape 10\%\\
+Coding assistant 50 / 15 / 15 / 20 & \itshape 0.50 & \itshape 0.57 & \itshape 0.58 & \itshape 13\%\\
+Even 25 / 25 / 25 / 25 & \itshape 0.60 & \itshape 0.72 & \itshape 0.64 & \itshape 7\%\\
+\bottomrule
+\end{tabular}\par\vspace{0.2cm}\raggedright
+\begin{itemize}\setlength\itemsep{1pt}\scriptsize
+\item Estimates in italic (\texttt{docs/eval2/a8\_headroom.json}): per-type ratios multiply measured values; chat from Eval 1; long context = FlashInfer at 16k $\times$ 16 with Eval 1's long-context clock factor.
+\item v1 runs one engine setup per time window: our constants were measured with one engine alone on the GPU, and decode already uses 76--86\% of memory bandwidth.
+\item Positioning: TurboSpec tunes speculation length for goodput; DynamoLLM tunes instances and GPU frequency at cluster scale. To our knowledge neither chooses speculation method, KV precision and clock jointly per request type.
+\end{itemize}\backto{eval3-why}
+\end{frame}
+
+\end{document}
