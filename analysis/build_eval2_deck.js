@@ -134,7 +134,7 @@ s.addNotes("40 s. Weaknesses first; it buys trust. Each row is a number we wrote
 s = slide(false, "Finding 1 · prompt lookup", "Prompt lookup cuts an edit's energy to about a quarter", "Talk");
 img(s, DECKFIG("e3_j_per_edit_single.png"), MX, 1.6, CW, "GPU energy per code edit for six settings, with the bounds registered before the run");
 statement(s, "Edits copy their input, so lookup guesses long runs for free.", 5.35);
-limits(s, `One request at a time, n = 3; repeat-to-repeat 95% intervals are under 2%. Whole-file rewrite is the best case for lookup. Batching stacks with it: ${e2("none_fp16kv", "J_per_edit", "edit_b16").toFixed(0)} J at batch 16, ${e2("ngram8_fp16kv", "J_per_edit", "edit_b16").toFixed(1)} J with lookup. GPU energy only.`, 6.0, 0.75);
+limits(s, `One request at a time, n = 3; repeat-to-repeat 95% intervals are within 4% of each bar. Whole-file rewrite is the best case for lookup. Batching stacks with it: ${e2("none_fp16kv", "J_per_edit", "edit_b16").toFixed(0)} J at batch 16, ${e2("ngram8_fp16kv", "J_per_edit", "edit_b16").toFixed(1)} J with lookup. GPU energy only.`, 6.0, 0.75);
 s.addNotes("60 s. GPU energy per edit. Plain decoding: 544 J. Prompt lookup with k = 8: 148 J, 3.7 times less. Why: an edited file copies most of its input, so the lookup proposer, which just searches the prompt, guesses long runs that get accepted, 3 to 4 tokens per step. The brackets are bounds we wrote down first; they were loose, so they aren't tests. Caveat: CanItEdit asks for whole-file rewrites, the best case for copying.");
 
 // 6 ---- why
@@ -157,7 +157,8 @@ s.addNotes("50 s. Each square is one problem; black passes. The first block is t
 s = slide(true, "Finding 2 · long context", "Same lever, two kernels, opposite arrows", "Talk");
 img(s, DECKFIG("map_longctx.png"), MX, 1.6, CW, "Long-context map: the same draft model costs energy on Triton and saves on FlashInfer");
 statement(s, "The long-context penalty we reported was the kernel, not speculation.", 5.65);
-limits(s, "n = 2. Each arrow starts from plain decoding on its own backend; the two baselines cost the same (1.00). At 32k × 4: 1.83 ± 0.82 against 0.72 ± 0.25. Bounds written before: Triton ≥ 1.5× (the design draft said ≥ 2×), FlashInfer ≤ 1.0×. We pinned Triton in Eval 1 and 2; vLLM's own default here was not measured.", 6.15, 0.85);
+const e3s = (be) => { const d = S.e3[be].draft2.ctx_b4_32k.J_ratio; return `${f2(m(d))} ± ${f2(d.ci95)}`; };
+limits(s, `n = 2. Each arrow starts from plain decoding on its own backend; the two baselines cost the same (1.00). At 32k × 4: ${e3s("TRITON_ATTN")} against ${e3s("FLASHINFER")}. Bounds written before: Triton ≥ 1.5× (the design draft said ≥ 2×), FlashInfer ≤ 1.0×. We pinned Triton in Eval 1 and 2; vLLM's own default here was not measured.`, 6.15, 0.85);
 s.addNotes("65 s. Ask the room first: at 16k context, does a draft model save energy or cost it? Same model, same prompts, same load of 16 sequences at 16k. On Triton's attention the arrow goes left into the red: 1.15 times the energy. On FlashInfer it goes right: 0.75. Lookup does the same thing, thinner arrows. In Eval 1 we blamed speculation; it was the kernel. We pinned Triton ourselves in Eval 1 to keep the backend fixed across FP16 and FP8.");
 
 // 9 ---- mechanism
@@ -382,7 +383,7 @@ s = slide(false, "Backup · A14", "What will Eval 3 build?", "Appendix"); back(s
   T(s, h.toUpperCase(), { x, y: 1.7, w: 2.8, h: 0.3, fontSize: 11, bold: true, color: LT.muted, charSpacing: 1.5 });
   T(s, b, { x, y: 2.05, w: 2.8, h: 1.9, fontSize: 14 });
 });
-table(s, ["Traffic mix (edits / chat b1 / chat b16 / long context)", "Per-type oracle", "Fixed lookup + clock", "Fixed draft + clock", "Oracle gain"],
+table(s, ["Mix, as shares of baseline energy (edits / chat b1 / chat b16 / long ctx)", "Per-type oracle", "Fixed lookup + clock", "Fixed draft + clock", "Oracle gain"],
   [["Edit-heavy 70 / 10 / 10 / 10", "0.42", "0.47", "0.54", "11%"], ["Coding assistant 50 / 15 / 15 / 20", "0.50", "0.58", "0.58", "13%"], ["Even 25 / 25 / 25 / 25", "0.60", "0.73", "0.64", "7%"]]
     .map((r) => r.map((c, j) => (j === 0 ? c : { text: c, options: { italic: true, color: LT.ink2 } }))),
   { y: 4.1, colW: [4.73, 1.8, 1.9, 1.9, 1.6], rowH: 0.38 });

@@ -142,6 +142,8 @@ def plane_longctx(ax=None, T=DARK, compact=False):
         bold = sp == "draft2"
         txt = f"{lab}: {J:.2f}× energy" if bold else f"{J:.2f}×"
         if compact:
+            if not bold:
+                continue                      # small panel: label only the draft-model pair
             txt = f"{J:.2f}×"
         ax.annotate(txt, p, xytext=off if not compact else ((-6, 8) if (sp == "ngram4" and p[0] < 1) else (6, -14) if p[0] < 1 else (6, -4)), textcoords="offset points",
                     ha="right" if (off[0] < 0 and not compact) or (compact and sp == "ngram4" and p[0] < 1) else "left",

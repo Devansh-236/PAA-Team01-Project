@@ -56,6 +56,8 @@ State once, on the methods slide, that the pre-registration is self-attested, th
 
 ## 2. Eval 2 deck: 12 slides, 600 seconds
 
+> **Superseded for the deck's design:** the built deck follows `docs/eval2/deck_redesign.md` (log–log map, no cards, "prompt lookup" naming). This section remains the content and timing reference.
+
 Rules: one chart per slide; at most three numbers said aloud; baseline grey, highlighted result in one accent colour; y-axis is "× baseline" unless stated. Rubric keys: **I** = Implementation and Progress, **R** = Initial Results and Analysis, **C** = Comparisons, Trade-offs, Ablations, **P** = Presentation and Clarity.
 
 | # | Title and one-line claim | Figure (source) | Talking point | s | Rubric |
@@ -148,7 +150,7 @@ Before building a policy, we checked whether choosing levers per request type ca
 | Chat, batch 16 | ≈ 0.79 (draft 0.95 × 0.83) | **≈ 1.12** (n-gram costs 1.35× on chat at batch 16) | ≈ 0.79 |
 | Long-context edit, FlashInfer | ≈ 0.64 (draft 0.78 × 0.82; 0.50 with plain FP8, quality untested) | ≈ 0.68 | ≈ 0.64 |
 
-**Result.** The answer depends on the traffic mix (shares of tokens: edits / chat batch 1 / chat batch 16 / long context):
+**Result.** The answer depends on the traffic mix (shares of baseline energy, so that averaging the per-type ratios gives the total: edits / chat batch 1 / chat batch 16 / long context):
 
 | Mix | Per-type oracle | Fixed n-gram + 1545 | Fixed draft + 1545 | Oracle gain over best fixed |
 |---|---|---|---|---|
