@@ -288,15 +288,15 @@ Step cost, in ordinary steps, calibrated on Eval 1: \textbf{1.07} for prompt loo
 
 % =====================================================================================================  11. LONG CONTEXT: KERNEL
 \begin{frame}[label=res-kernel]{Long context 1: speculation needs the right attention kernel}
-\kicker{Prompts hold 16k--32k tokens of Python code \textperiodcentered{} 2 repeats}
+\kicker{The model continues 16k--32k tokens of Python code (not an edit) \textperiodcentered{} 2 repeats}
 \fig{longctx_kernel.pdf}
 \vspace{-0.05cm}
 \why{
 \item \textbf{Checking guesses sends several tokens per request to attention at once}; Triton handles that slowly at long context, so speculation costs energy.
 \item \textbf{FlashInfer handles it efficiently}, so the same speculation saves (0.72--0.90$\times$). Without speculation both kernels cost the same (1.00): Eval 1's penalty was the kernel.
-\item \textbf{Prompt lookup costs more than the draft model}: these prompts are plain code, not an edit, so the answer copies little. Lookup keeps only 18--25\% of its guesses (draft: 78--82\%), yet still pays to check 4 guesses per step against the long context.
+\item \textbf{Why the draft model beats prompt lookup here, unlike Result 1}: in edits lookup wins because the answer copies the prompt; here the model writes new code, so lookup keeps only 18--25\% of its guesses (draft: 78--82\%) and still pays to check 4 per step.
 }
-\note{60 s. Ask first: at 16k context, does a draft model save energy or cost it? On Triton it costs, 1.15 times; on FlashInfer it saves, 0.75. Without speculation the two kernels cost the same, so the difference is only in how they handle the verification step, which sends several tokens per request to attention. Eval 1's long-context penalty was the kernel.}
+\note{60 s. Ask first: at 16k context, does a draft model save energy or cost it? On Triton it costs, 1.15 times; on FlashInfer it saves, 0.75. Without speculation the two kernels cost the same, so the difference is only in how they handle the verification step, which sends several tokens per request to attention. Eval 1's long-context penalty was the kernel. Note the task: here the model continues a code file instead of editing it, so prompt lookup has little to copy and the draft model wins; in edits, even with a 16k shared context (appendix A15), lookup wins again.}
 \end{frame}
 
 % =====================================================================================================  12. LONG CONTEXT: PROFILE
