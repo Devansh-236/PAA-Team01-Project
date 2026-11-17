@@ -1,5 +1,7 @@
 # Eval 2 deck: redesign spec
 
+> **Superseded details (2026-11-17, after the spec):** the map slides and the same-tests grid use **1800 MHz**, not 1545 MHz (Eval 1's optimum is flat across 1545–1800 MHz and 1800 is faster), so the clock arrow is 0.86×, lookup + clock is 0.30× at 2.20× speed and draft + clock is 7% better than the arrow sum. FlashInfer's attention share is **34.5%** (`kernel_mha` is attention), not 8%. The built deck (`analysis/build_eval2_deck.js`) is the reference.
+
 Applies to `analysis/build_eval2_deck.js`, `e_figs.py` and `_style.py`. Numbers are checked against `summary_eval2.json`, `predictions.json`, `s5t/passrate.json` and `s5d/raw/`.
 
 ## 1. Diagnosis

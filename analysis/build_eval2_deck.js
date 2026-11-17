@@ -171,9 +171,9 @@ s.addNotes("45 s. Nsight Systems, kernel time by class. Without speculation, att
 // 10 ---- trade-offs
 s = slide(true, "Trade-offs", "Levers stack: on this map, arrows add", "Talk");
 img(s, DECKFIG("map_stack.png"), MX, 1.6, CW, "Short-edit map: lookup, draft and clock arrows, with the clock arrow copied onto each tip and the measured stacks");
-statement(s, "Lookup and a locked clock multiply to within 2%.", 5.65);
-limits(s, "Short edits, one request at a time, n = 3, clock at 1800 MHz (1545 MHz saves no more for plain decoding or lookup, and is slower). Dashed arrows are arithmetic, not registered predictions. Long context has its own baseline (n = 2): draft + FP8 + clock reaches 0.50×, FP8's quality there is untested, and draft × FP8 at 16k missed its stacking test.", 6.15, 0.75);
-s.addNotes("60 s. Because the map is logarithmic, stacking two levers is adding two arrows. Copy the clock arrow onto the lookup tip: the measured stack lands on it, 0.30 times the energy at 2.2 times the speed. Copy it onto the draft tip: the measured point lands 7 percent better. Our explanation, not yet tested: draft steps wait on kernel launches, which the clock doesn't slow.");
+statement(s, "Lookup and a locked clock multiply to within 2%.", 5.6);
+limits(s, "Short edits, one request at a time, n = 3, clock at 1800 MHz (Eval 1's optimum is flat across 1545–1800 MHz; 1800 is faster). The clock was tested with lookup k = 4 only; lookup k = 8 alone reaches 0.27× at 3.2× speed, and k = 8 + clock (≈ 0.24×, estimated) is an Eval 3 run. Dashed arrows are arithmetic, not registered predictions. Long context (own baseline, n = 2): draft + FP8 + 1545 MHz reaches 0.50×; FP8's quality there is untested; draft × FP8 at 16k missed its stacking test.", 6.02, 0.98);
+s.addNotes("60 s. Because the map is logarithmic, stacking two levers is adding two arrows. Copy the clock arrow onto the lookup tip: the measured stack lands on it, 0.30 times the energy at 2.2 times the speed. Copy it onto the draft tip: the measured point lands 7 percent better. Our explanation, not yet tested: draft steps wait on kernel launches, which the clock doesn't slow. The role of the clock: speculation buys speed; the clock spends spare speed against a latency target. It is a trade, not a free win: lookup + clock is slower than lookup alone. If asked why lock the clock when lookup k = 8 alone reaches 0.27×: we tested the clock with k = 4 only; k = 8 + clock is estimated at about 0.24× and is an Eval 3 run.");
 
 // 11 ---- what remains
 s = slide(false, "What remains", "What is established, and what is not yet", "Talk");
@@ -327,7 +327,7 @@ table(s, ["Nsight Compute, matrix multiplies", "Share of time", "Memory, % of pe
   [["Decode, batch 1", g("decode_b1_none", "decode_b1")], ["Decode, batch 16", g("decode_b16_none", "decode_b16")], ["Prefill, 2k tokens", g("prefill_2k_none", "prefill_2k")]]
     .map(([n, x]) => [n, `${Math.round(x.time_share * 100)}%`, `${Math.round(x.dram_pct)}%`, `${Math.round(x.sm_pct)}%`]),
   { x: 5.4, y: 1.7, w: 7.23, colW: [2.83, 1.4, 1.5, 1.5], rowH: 0.42 });
-limits(s, "Clock control off during profiling (boost clocks up to 2,370 MHz). FlashInfer without speculation was not profiled, so why both backends cost the same without speculation is open; our claim is only that the speculation penalty sits in Triton's attention kernel.", 5.75, 0.75);
+limits(s, "kernel_mha counted as attention: it is FlashInfer's XQA attention kernel (csrc/xqa/mha.cu in flashinfer-python 0.7.0.post1). Clock control off during profiling (boost up to 2,370 MHz). FlashInfer without speculation was not profiled, so why both backends cost the same without speculation is open; our claim is only that the speculation penalty sits in Triton's attention kernel.", 5.75, 0.75);
 
 // A9 caps vs clocks
 s = slide(false, "Backup · A9", "Do power caps save energy, or only clocks?", "Appendix"); back(s, 3);
@@ -378,7 +378,7 @@ table(s, ["Threat", "Answer"], [
 s = slide(false, "Backup · A14", "What will Eval 3 build?", "Appendix"); back(s, 12);
 [["Predict", "J ratio = step cost ÷ expected accepted length × bytes factor (batch × context). Batch is an input: routing splits traffic."],
  ["Choose", "The cheapest lever combination per request type under a latency bound and quality rules (no speculation on Triton at long context; FP8 only where KV bytes matter)."],
- ["Act", "v1: one engine profile per time window, clock set per window; our constants assume the GPU alone."],
+ ["Act", "v1: one engine profile per time window; the clock, set per window, spends spare speed against the latency target. Our constants assume the GPU alone."],
  ["Correct", "If accepted length falls below the step cost, that request type falls back to plain decoding."]].forEach(([h, b], i) => {
   const x = MX + i * 3.03;
   T(s, h.toUpperCase(), { x, y: 1.7, w: 2.8, h: 0.3, fontSize: 11, bold: true, color: LT.muted, charSpacing: 1.5 });
@@ -388,7 +388,7 @@ table(s, ["Mix, as shares of baseline energy (edits / chat b1 / chat b16 / long 
   [["Edit-heavy 70 / 10 / 10 / 10", "0.42", "0.47", "0.54", "11%"], ["Coding assistant 50 / 15 / 15 / 20", "0.50", "0.58", "0.58", "13%"], ["Even 25 / 25 / 25 / 25", "0.60", "0.73", "0.64", "7%"]]
     .map((r) => r.map((c, j) => (j === 0 ? c : { text: c, options: { italic: true, color: LT.ink2 } }))),
   { y: 4.1, colW: [4.73, 1.8, 1.9, 1.9, 1.6], rowH: 0.38 });
-limits(s, "Estimates in italic: most cells multiply measured ratios (chat from Eval 1). Evaluation: stock vLLM vs best fixed setup vs policy vs oracle on a mixed trace at equal total load, n ≥ 3.", 5.9, 0.6);
+limits(s, "Estimates in italic: most cells multiply measured ratios (chat from Eval 1). Clock-switch time is unmeasured. Evaluation: stock vLLM vs best fixed setup vs policy vs oracle on a mixed trace at equal total load, n ≥ 3.", 5.9, 0.6);
 
 (async () => {
   await pres.writeFile({ fileName: OUT });
