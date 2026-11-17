@@ -66,6 +66,7 @@ def main():
             s.notes_slide.notes_text_frame.text = notes.get(i + 1, "")
     prs.core_properties.title = "Team01 Evaluation 2: Joules per Code Edit"
     prs.core_properties.author = "Team01"
+    prs.core_properties.last_modified_by = "Team01"
     prs.save(OUT)
     missing = [i + 1 for i in range(pages) if not notes.get(i + 1)]
     print(f"wrote {os.path.relpath(OUT)}: {pages} slides, slides without notes: {missing}")
