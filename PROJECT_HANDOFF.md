@@ -1,6 +1,6 @@
 # Project handoff: Team01, Programming AI Accelerators
 
-Last updated 2026-12-03. Start with [README.md](README.md) for the project summary and repository map. This file covers what a new team member needs:
+Last updated 2026-12-03. Start with [README.md](README.md) for the project summary and repository map. Deeper records: [docs/eval1/run_records.md](docs/eval1/run_records.md) (every Eval 1 run), [docs/eval2/design.md](docs/eval2/design.md) (why each Eval 2 experiment was chosen) and [docs/eval2/literature_and_qa.md](docs/eval2/literature_and_qa.md) (full literature comparison and examiner Q&A). This file covers what a new team member needs:
 - the current state;
 - how the measurements work and where they break;
 - the decisions made and why;

@@ -58,7 +58,8 @@ Full Eval 1 tables: `results/rtxpro6000_g4/summary.md` (and the L40S and RTX PRO
 | `colab_g4/tests/`, `colab_g4/fake_vllm/` | 55 unit tests that run the whole pipeline on a fake vLLM and fake GPU tools |
 | `colab_g4/ops/` | Drivers and watchers used to launch runs on the Colab VM |
 | `analysis/` | Eval 1 re-analyses (`a1`–`a7`), the prediction generator (`derive_predictions.py`) and figure scripts (`beamer_figs.py`, `e_figs.py`, `deck_figs.py`) |
-| `docs/eval2/` | Pre-registered predictions (`predictions.md`, `.json`, `PREREGISTERED.txt`), `ERRATA.md`, `baselines.md`, model constants and analysis outputs (`*.json`) |
+| `docs/eval2/` | Pre-registered predictions (`predictions.md`, `.json`, `PREREGISTERED.txt`), `ERRATA.md`, the experiment design (`design.md`), the literature comparison and Q&A (`literature_and_qa.md`), `baselines.md`, model constants and analysis outputs (`*.json`) |
+| `docs/eval1/run_records.md` | Detailed records of every Eval 1 run (T4, L40S, RTX PRO 5000, A100, RTX PRO 6000), cross-GPU findings, AWQ results |
 | `figures/eval2/` | All Eval 2 figures (`beamer/` = the talk's figures) |
 | `results/rtxpro6000_g4_eval2/` | **Eval 2 raw data** (see below) |
 | `results/rtxpro6000_g4/` | Eval 1 study on the RTX PRO 6000 |
