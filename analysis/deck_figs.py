@@ -1,4 +1,4 @@
-# Figures for the redesigned Eval 2 talk ("one map, one arrow at a time"; spec: docs/eval2/deck_redesign.md).
+# Figures for the Beamer deck appendix: the log-log power-speed maps (A14) and the cap-vs-clock chart (A12).
 #   python3 analysis/deck_figs.py   -> figures/eval2/deck/*.png, each rendered at its slide-slot size (inches) at 200 dpi
 # Rules: Arial everywhere; direct labels, no legends, no figure titles; outlined = written before the run, filled = measured;
 # lever colours only for marks (lookup blue, draft orange, clock green, FP8 amber), red = missed / costs more.
@@ -368,5 +368,5 @@ def cap_vs_clock():
 
 
 if __name__ == "__main__":
-    hook(); plane_teach(); plane_longctx(); plane_stack(); plane_final()
-    prediction_strip(); j_per_edit(); breakeven(); same_tests(); kernel_time(); cap_vs_clock()
+    # only these three are used by the Beamer deck appendix (A12 caps vs clocks, A14 power-speed maps)
+    plane_longctx(); plane_stack(); cap_vs_clock()

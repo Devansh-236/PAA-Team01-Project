@@ -1,6 +1,6 @@
 # Eval 2 stages on the G4 (RTX PRO 6000): code-editing workloads on Qwen2.5-Coder-3B.
 #   python eval2.py --stages 5p,5a,5b,5c,5d,5e,5f,5g,5t
-# Every experiment is pre-registered in docs/eval2/predictions.md; see docs/superpowers/specs/2026-11-17-eval2-experiments-design.md.
+# Every experiment is pre-registered in docs/eval2/predictions.md; the experiment list and design are summarised in PROJECT_HANDOFF.md.
 #   5p  preflight: code workloads, FlashInfer+speculation, calculate_kv_scales, ncu/nsys availability
 #   5a  E1  model-swap anchor (Coder-3B vs Qwen2.5-3B, same session)
 #   5b  E3  long-context speculation slowdown: Triton vs FlashInfer

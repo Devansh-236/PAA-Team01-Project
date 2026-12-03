@@ -342,4 +342,4 @@ def trace():
 
 if __name__ == "__main__":
     eval1_recap(); model_swap(); energy_per_edit(); energy_per_edit(bounds=True); breakeven(); same_tests()
-    longctx_stack(); longctx_kernel(); kernel_time(); combine(); combine_bars(); prediction_strip(); trace()
+    longctx_stack(); longctx_kernel(); kernel_time(); combine_bars(); prediction_strip(); trace()
