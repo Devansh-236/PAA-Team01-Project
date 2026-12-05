@@ -25,7 +25,6 @@ Everything was measured with the GPU's own energy counter (NVML) on an **NVIDIA 
 **Start here:** the Eval 3 talk ([`slides/eval3/Team01_Evaluation3.pdf`](slides/eval3/Team01_Evaluation3.pdf)) and its full write-up ([`docs/eval3/eval3_explainer.pdf`](docs/eval3/eval3_explainer.pdf)). How the measurements work and every decision taken: [`docs/methodology.md`](docs/methodology.md).
 
 ---
-
 ## Eval 3: a lever-selection policy
 
 The best lever depends on the request:
