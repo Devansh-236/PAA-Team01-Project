@@ -1,6 +1,6 @@
 ```
 ======================== OPTIMIZATION GRID STATUS (turing) ========================
-run: /home/cs3.406-a/team01_PAA/runs/opt_grid_v1_turing
+run: /home/<user>/team01_PAA/runs/opt_grid_v1_turing
 GPU defaults restored: None
 this session: 126 min used, 594 min left
   workload + quality   3/3 ok

@@ -1,0 +1,94 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "attention_backend": "FLASHINFER",
+ "max_model_len": 20480,
+ "gpu_mem": 0.9,
+ "prefix_caching": true,
+ "long_ids_path": "/content/out/workload/code_long_ids.json",
+ "warmup": true,
+ "engine": {
+  "speculative_config": {
+   "method": "ngram",
+   "num_speculative_tokens": 4,
+   "prompt_lookup_max": 4,
+   "prompt_lookup_min": 2
+  }
+ },
+ "phases": [
+  {
+   "name": "thermal_warmup",
+   "kind": "decode",
+   "batch": 16,
+   "decode_len": 256,
+   "secs": 30
+  },
+  {
+   "name": "idle_loaded",
+   "kind": "idle",
+   "secs": 5
+  },
+  {
+   "name": "edit_b1",
+   "kind": "edit",
+   "prompts_path": "/content/out/workload/edit_prompts.json",
+   "n": 105,
+   "batch": 1,
+   "max_tokens": 2048,
+   "keep_outputs": true,
+   "reset_prefix": true
+  },
+  {
+   "name": "chat_b1",
+   "kind": "serve",
+   "prompts_path": "/content/out/workload/serve_prompts.json",
+   "n": 32,
+   "batch": 1,
+   "max_tokens": 256,
+   "keep_outputs": 32,
+   "reset_prefix": true
+  },
+  {
+   "name": "long_b16",
+   "kind": "ctx",
+   "batch": 16,
+   "ctx": 16000,
+   "decode_len": 256,
+   "secs": 15,
+   "seed": 9601
+  },
+  {
+   "name": "repo_qa_b16_prefill",
+   "kind": "prefill",
+   "batch": 16,
+   "prompt_len": 16000,
+   "secs": 10
+  },
+  {
+   "name": "repo_qa_b16",
+   "kind": "ctx",
+   "batch": 16,
+   "ctx": 16000,
+   "decode_len": 64,
+   "secs": 8,
+   "seed": 9801
+  },
+  {
+   "name": "repo_qa_b1_prefill",
+   "kind": "prefill",
+   "batch": 1,
+   "prompt_len": 16000,
+   "secs": 10
+  },
+  {
+   "name": "repo_qa_b1",
+   "kind": "ctx",
+   "batch": 1,
+   "ctx": 16000,
+   "decode_len": 64,
+   "secs": 8,
+   "seed": 9701
+  }
+ ],
+ "gap_s": 5,
+ "seed": 1
+}

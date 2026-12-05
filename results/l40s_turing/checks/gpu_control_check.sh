@@ -3,7 +3,7 @@
 # restores the defaults, and logs everything to checks/gpu_control_<timestamp>.log.
 # Run inside a 1-GPU job, e.g.:
 #   srun --partition=u22 --reservation=cs3406 --account=cs3406 --nodelist=node13 --gres=gpu:1 -c 2 --mem=8G --time=0:05:00 bash ~/team01_PAA/checks/gpu_control_check.sh
-T=/home/cs3.406-a/team01_PAA
+T=$HOME/team01_PAA
 LOG=$T/checks/gpu_control_$(date +%Y%m%d_%H%M%S).log
 exec > >(tee "$LOG") 2>&1
 echo "host $(hostname) | job ${SLURM_JOB_ID:-none} | CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-} | user $(id -un)"

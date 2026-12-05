@@ -25,7 +25,7 @@
   {
    "name": "serve_b16",
    "kind": "serve",
-   "prompts_path": "/home/cs3.406-a/team01_PAA/runs/opt_grid_v1_turing/workload/serve_prompts.json",
+   "prompts_path": "/home/<user>/team01_PAA/runs/opt_grid_v1_turing/workload/serve_prompts.json",
    "n": 128,
    "batch": 16,
    "max_tokens": 256,
@@ -34,7 +34,7 @@
   {
    "name": "longctx_b16",
    "kind": "serve",
-   "prompts_path": "/home/cs3.406-a/team01_PAA/runs/opt_grid_v1_turing/workload/longctx_prompts.json",
+   "prompts_path": "/home/<user>/team01_PAA/runs/opt_grid_v1_turing/workload/longctx_prompts.json",
    "n": 64,
    "batch": 16,
    "max_tokens": 256,
@@ -43,7 +43,7 @@
   {
    "name": "serve_b1",
    "kind": "serve",
-   "prompts_path": "/home/cs3.406-a/team01_PAA/runs/opt_grid_v1_turing/workload/serve_prompts.json",
+   "prompts_path": "/home/<user>/team01_PAA/runs/opt_grid_v1_turing/workload/serve_prompts.json",
    "n": 32,
    "batch": 1,
    "max_tokens": 256,

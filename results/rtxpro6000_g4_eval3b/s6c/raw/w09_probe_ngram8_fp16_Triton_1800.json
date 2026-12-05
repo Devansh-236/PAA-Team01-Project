@@ -1,0 +1,105 @@
+{
+ "ok": true,
+ "phases": [
+  {
+   "name": "probe",
+   "kind": "serve",
+   "prefix_reset": true,
+   "batch": 1,
+   "requests": 4,
+   "output_tokens": 517,
+   "input_tokens": 153,
+   "calls": 4,
+   "call_s_mean": 0.7734,
+   "call_s_p50": 0.583,
+   "call_s_p90": 1.9148,
+   "t_start": 1796347981.377266,
+   "t_end": 1796347984.471303,
+   "dur": 3.094,
+   "metrics_delta": {
+    "vllm:spec_decode_num_drafts": 481,
+    "vllm:spec_decode_num_draft_tokens": 3848,
+    "vllm:spec_decode_num_accepted_tokens": 32,
+    "vllm:spec_decode_num_accepted_tokens_per_pos": [
+     19,
+     9,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vllm:prefix_cache_queries": 153,
+    "vllm:prefix_cache_hits": 48,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   },
+   "steady_W": 200.92,
+   "peak_W": 390.95,
+   "power_source": "instant",
+   "n_samples": 124,
+   "energy_J": 645.141,
+   "avg_W_energy": 208.51,
+   "J_per_token": 1.247855,
+   "sm_MHz": 1792.0,
+   "mem_MHz": 12481.0,
+   "temp_C": 36.0,
+   "util_gpu": 91.5,
+   "mem_used_MB": 87849.0,
+   "enforced_limit_W": 600.0,
+   "throttle": {},
+   "tok_per_s": 167.1
+  }
+ ],
+ "events": {
+  "load_start": 1796347964.3079882,
+  "load_end": 1796347980.8996913,
+  "warm_end": 1796347981.3710976
+ },
+ "pid": 20843,
+ "vllm_version": "0.32.0",
+ "backend_pin_method": "kwarg",
+ "backend_pin_errors": [],
+ "engine_kwargs": {
+  "dtype": "float16",
+  "seed": 0,
+  "gpu_memory_utilization": 0.9,
+  "max_model_len": 20480,
+  "enable_prefix_caching": true,
+  "disable_log_stats": false,
+  "speculative_config": {
+   "method": "ngram",
+   "num_speculative_tokens": 8,
+   "prompt_lookup_max": 4,
+   "prompt_lookup_min": 2
+  }
+ },
+ "load_s": 16.6,
+ "kv_cache_dtype_effective": "auto",
+ "num_gpu_blocks": 139850,
+ "block_size": 16,
+ "smoke_text": " Paris\nYou are given a question and an answer. Your task is to determine if the answer is correct for the question",
+ "rc": 0,
+ "wall_s": 29,
+ "name": "w09_probe_ngram8_fp16_Triton_1800",
+ "cfg_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "applied": {
+  "setting": [
+   "clk",
+   1800
+  ],
+  "rc": 0,
+  "out": "ce 00000000:05:00.0. See the Known Issues section of the nvidia-smi(1) man page for more information. Run with [--help | -h] switch to get more information on how to enable persistence mode.\nAll done.",
+  "readback": "600.00 W, 1537 MHz"
+ },
+ "restored": {
+  "rgc": 0,
+  "pl": 0
+ },
+ "other_gpu_pids": [],
+ "attention_backend": "TRITON_ATTN",
+ "kv_cache_tokens": 2237600
+}

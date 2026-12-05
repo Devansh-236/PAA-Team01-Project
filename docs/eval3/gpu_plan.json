@@ -1,0 +1,1054 @@
+{
+ "written": "2026-12-04 01:56:25 IST",
+ "units": {
+  "ngram8/fp16/Triton/1800": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ]
+  ],
+  "draft2/fp16/FI/1545": [
+   [
+    "chat",
+    1
+   ],
+   [
+    "edit",
+    1
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ]
+  ],
+  "ngram4/fp16/FI/1800": [
+   [
+    "chat",
+    1
+   ],
+   [
+    "edit",
+    1
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "none/fp16/Triton/default": [
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "ngram8/fp16/FI/1800": [
+   [
+    "chat",
+    1
+   ],
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ]
+  ],
+  "draft2/fp16/Triton/1545": [
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ]
+  ],
+  "draft2/fp16/Triton/1800": [
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ]
+  ],
+  "draft2/fp16/FI/1800": [
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "ngram4/fp16/FI/default": [
+   [
+    "chat",
+    16
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "ngram4/fp16/FI/1545": [
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ]
+ },
+ "systems": [
+  {
+   "mix": "M1 edit-heavy",
+   "load": "low (batch 1)",
+   "B": 1,
+   "mode": "lossless",
+   "target": 1.2,
+   "P_host": 0.0,
+   "choices": {
+    "policy": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1545",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    },
+    "oracle": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1545",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    },
+    "best_fixed": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "ngram8/fp16/FI/1800",
+     "long": "ngram8/fp16/FI/1800",
+     "repo_qa": "ngram8/fp16/FI/1800"
+    },
+    "stock": {
+     "edit": "none/fp16/Triton/default",
+     "chat": "none/fp16/Triton/default",
+     "long": "none/fp16/Triton/default",
+     "repo_qa": "none/fp16/Triton/default"
+    }
+   },
+   "sim_ratio": {
+    "policy": 0.3616846294161935,
+    "best_fixed": 0.3968176721952212,
+    "oracle": 0.3616846294161935
+   },
+   "policy_predicted": {
+    "edit": 0.2358743956935545,
+    "chat": 0.632417776607358,
+    "long": 0.622907195680815,
+    "repo_qa": 0.7177770397737085
+   }
+  },
+  {
+   "mix": "M1 edit-heavy",
+   "load": "low (batch 1)",
+   "B": 1,
+   "mode": "lossless",
+   "target": 1.2,
+   "P_host": 300.0,
+   "choices": {
+    "policy": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram8/fp16/FI/1800"
+    },
+    "oracle": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram8/fp16/FI/1800"
+    },
+    "best_fixed": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "ngram8/fp16/FI/1800",
+     "long": "ngram8/fp16/FI/1800",
+     "repo_qa": "ngram8/fp16/FI/1800"
+    },
+    "stock": {
+     "edit": "none/fp16/Triton/default",
+     "chat": "none/fp16/Triton/default",
+     "long": "none/fp16/Triton/default",
+     "repo_qa": "none/fp16/Triton/default"
+    }
+   },
+   "sim_ratio": {
+    "policy": 0.4430663619617753,
+    "best_fixed": 0.45831853533704037,
+    "oracle": 0.4430663619617753
+   },
+   "policy_predicted": {
+    "edit": 0.29167939227289447,
+    "chat": 0.8600968109255297,
+    "long": 0.704566160628948,
+    "repo_qa": 0.8243196202228499
+   }
+  },
+  {
+   "mix": "M1 edit-heavy",
+   "load": "high (batch 16)",
+   "B": 16,
+   "mode": "lossless",
+   "target": 1.2,
+   "P_host": 0.0,
+   "choices": {
+    "policy": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1545",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    },
+    "oracle": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    },
+    "best_fixed": {
+     "edit": "draft2/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "draft2/fp16/FI/1800",
+     "repo_qa": "draft2/fp16/FI/1800"
+    },
+    "stock": {
+     "edit": "none/fp16/Triton/default",
+     "chat": "none/fp16/Triton/default",
+     "long": "none/fp16/Triton/default",
+     "repo_qa": "none/fp16/Triton/default"
+    }
+   },
+   "sim_ratio": {
+    "policy": 0.45021537184183663,
+    "best_fixed": 0.6131185534030148,
+    "oracle": 0.45154670133949054
+   },
+   "policy_predicted": {
+    "edit": 0.3364313739327834,
+    "chat": 0.6942249240507437,
+    "long": 0.622907195680815,
+    "repo_qa": 0.7680223462159395
+   }
+  },
+  {
+   "mix": "M1 edit-heavy",
+   "load": "high (batch 16)",
+   "B": 16,
+   "mode": "lossless",
+   "target": 1.2,
+   "P_host": 300.0,
+   "choices": {
+    "policy": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram4/fp16/FI/1800"
+    },
+    "oracle": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram4/fp16/FI/1800"
+    },
+    "best_fixed": {
+     "edit": "ngram4/fp16/FI/default",
+     "chat": "ngram4/fp16/FI/default",
+     "long": "ngram4/fp16/FI/default",
+     "repo_qa": "ngram4/fp16/FI/default"
+    },
+    "stock": {
+     "edit": "none/fp16/Triton/default",
+     "chat": "none/fp16/Triton/default",
+     "long": "none/fp16/Triton/default",
+     "repo_qa": "none/fp16/Triton/default"
+    }
+   },
+   "sim_ratio": {
+    "policy": 0.518853015549154,
+    "best_fixed": 0.6342027231556006,
+    "oracle": 0.518853015549154
+   },
+   "policy_predicted": {
+    "edit": 0.37286565944726935,
+    "chat": 0.8851987223654604,
+    "long": 0.704566160628948,
+    "repo_qa": 0.9110953041910532
+   }
+  },
+  {
+   "mix": "M2 coding assistant",
+   "load": "low (batch 1)",
+   "B": 1,
+   "mode": "lossless",
+   "target": 1.2,
+   "P_host": 0.0,
+   "choices": {
+    "policy": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1545",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    },
+    "oracle": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1545",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    },
+    "best_fixed": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "ngram8/fp16/FI/1800",
+     "long": "ngram8/fp16/FI/1800",
+     "repo_qa": "ngram8/fp16/FI/1800"
+    },
+    "stock": {
+     "edit": "none/fp16/Triton/default",
+     "chat": "none/fp16/Triton/default",
+     "long": "none/fp16/Triton/default",
+     "repo_qa": "none/fp16/Triton/default"
+    }
+   },
+   "sim_ratio": {
+    "policy": 0.44419902147889195,
+    "best_fixed": 0.5033365384528866,
+    "oracle": 0.44419902147889195
+   },
+   "policy_predicted": {
+    "edit": 0.2358743956935545,
+    "chat": 0.632417776607358,
+    "long": 0.622907195680815,
+    "repo_qa": 0.7177770397737085
+   }
+  },
+  {
+   "mix": "M2 coding assistant",
+   "load": "low (batch 1)",
+   "B": 1,
+   "mode": "lossless",
+   "target": 1.2,
+   "P_host": 300.0,
+   "choices": {
+    "policy": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram8/fp16/FI/1800"
+    },
+    "oracle": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram8/fp16/FI/1800"
+    },
+    "best_fixed": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "ngram8/fp16/FI/1800",
+     "long": "ngram8/fp16/FI/1800",
+     "repo_qa": "ngram8/fp16/FI/1800"
+    },
+    "stock": {
+     "edit": "none/fp16/Triton/default",
+     "chat": "none/fp16/Triton/default",
+     "long": "none/fp16/Triton/default",
+     "repo_qa": "none/fp16/Triton/default"
+    }
+   },
+   "sim_ratio": {
+    "policy": 0.5397722862159596,
+    "best_fixed": 0.5643488318920677,
+    "oracle": 0.5397722862159596
+   },
+   "policy_predicted": {
+    "edit": 0.29167939227289447,
+    "chat": 0.8600968109255297,
+    "long": 0.704566160628948,
+    "repo_qa": 0.8243196202228499
+   }
+  },
+  {
+   "mix": "M2 coding assistant",
+   "load": "high (batch 16)",
+   "B": 16,
+   "mode": "lossless",
+   "target": 1.2,
+   "P_host": 0.0,
+   "choices": {
+    "policy": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1545",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    },
+    "oracle": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    },
+    "best_fixed": {
+     "edit": "draft2/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "draft2/fp16/FI/1800",
+     "repo_qa": "draft2/fp16/FI/1800"
+    },
+    "stock": {
+     "edit": "none/fp16/Triton/default",
+     "chat": "none/fp16/Triton/default",
+     "long": "none/fp16/Triton/default",
+     "repo_qa": "none/fp16/Triton/default"
+    }
+   },
+   "sim_ratio": {
+    "policy": 0.5209400274547654,
+    "best_fixed": 0.6529873321453945,
+    "oracle": 0.5229370217012462
+   },
+   "policy_predicted": {
+    "edit": 0.3364313739327834,
+    "chat": 0.6942249240507437,
+    "long": 0.622907195680815,
+    "repo_qa": 0.7680223462159395
+   }
+  },
+  {
+   "mix": "M2 coding assistant",
+   "load": "high (batch 16)",
+   "B": 16,
+   "mode": "lossless",
+   "target": 1.2,
+   "P_host": 300.0,
+   "choices": {
+    "policy": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram4/fp16/FI/1800"
+    },
+    "oracle": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram4/fp16/FI/1800"
+    },
+    "best_fixed": {
+     "edit": "ngram4/fp16/FI/default",
+     "chat": "ngram4/fp16/FI/default",
+     "long": "ngram4/fp16/FI/default",
+     "repo_qa": "ngram4/fp16/FI/default"
+    },
+    "stock": {
+     "edit": "none/fp16/Triton/default",
+     "chat": "none/fp16/Triton/default",
+     "long": "none/fp16/Triton/default",
+     "repo_qa": "none/fp16/Triton/default"
+    }
+   },
+   "sim_ratio": {
+    "policy": 0.6079166219387844,
+    "best_fixed": 0.7287224735459169,
+    "oracle": 0.6079166219387844
+   },
+   "policy_predicted": {
+    "edit": 0.37286565944726935,
+    "chat": 0.8851987223654604,
+    "long": 0.704566160628948,
+    "repo_qa": 0.9110953041910532
+   }
+  },
+  {
+   "mix": "M3 even",
+   "load": "low (batch 1)",
+   "B": 1,
+   "mode": "lossless",
+   "target": 1.2,
+   "P_host": 0.0,
+   "choices": {
+    "policy": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1545",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    },
+    "oracle": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1545",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    },
+    "best_fixed": {
+     "edit": "ngram4/fp16/FI/1800",
+     "chat": "ngram4/fp16/FI/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram4/fp16/FI/1800"
+    },
+    "stock": {
+     "edit": "none/fp16/Triton/default",
+     "chat": "none/fp16/Triton/default",
+     "long": "none/fp16/Triton/default",
+     "repo_qa": "none/fp16/Triton/default"
+    }
+   },
+   "sim_ratio": {
+    "policy": 0.551274007520283,
+    "best_fixed": 0.6317305892524557,
+    "oracle": 0.551274007520283
+   },
+   "policy_predicted": {
+    "edit": 0.2358743956935545,
+    "chat": 0.632417776607358,
+    "long": 0.622907195680815,
+    "repo_qa": 0.7177770397737085
+   }
+  },
+  {
+   "mix": "M3 even",
+   "load": "low (batch 1)",
+   "B": 1,
+   "mode": "lossless",
+   "target": 1.2,
+   "P_host": 300.0,
+   "choices": {
+    "policy": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram8/fp16/FI/1800"
+    },
+    "oracle": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram8/fp16/FI/1800"
+    },
+    "best_fixed": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "ngram8/fp16/FI/1800",
+     "long": "ngram8/fp16/FI/1800",
+     "repo_qa": "ngram8/fp16/FI/1800"
+    },
+    "stock": {
+     "edit": "none/fp16/Triton/default",
+     "chat": "none/fp16/Triton/default",
+     "long": "none/fp16/Triton/default",
+     "repo_qa": "none/fp16/Triton/default"
+    }
+   },
+   "sim_ratio": {
+    "policy": 0.6712358131299784,
+    "best_fixed": 0.7093662465681412,
+    "oracle": 0.6712358131299784
+   },
+   "policy_predicted": {
+    "edit": 0.29167939227289447,
+    "chat": 0.8600968109255297,
+    "long": 0.704566160628948,
+    "repo_qa": 0.8243196202228499
+   }
+  },
+  {
+   "mix": "M3 even",
+   "load": "high (batch 16)",
+   "B": 16,
+   "mode": "lossless",
+   "target": 1.2,
+   "P_host": 0.0,
+   "choices": {
+    "policy": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1545",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    },
+    "oracle": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    },
+    "best_fixed": {
+     "edit": "draft2/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "draft2/fp16/FI/1800",
+     "repo_qa": "draft2/fp16/FI/1800"
+    },
+    "stock": {
+     "edit": "none/fp16/Triton/default",
+     "chat": "none/fp16/Triton/default",
+     "long": "none/fp16/Triton/default",
+     "repo_qa": "none/fp16/Triton/default"
+    }
+   },
+   "sim_ratio": {
+    "policy": 0.6197232972318691,
+    "best_fixed": 0.717446686660638,
+    "oracle": 0.623051620976004
+   },
+   "policy_predicted": {
+    "edit": 0.3364313739327834,
+    "chat": 0.6942249240507437,
+    "long": 0.622907195680815,
+    "repo_qa": 0.7680223462159395
+   }
+  },
+  {
+   "mix": "M3 even",
+   "load": "high (batch 16)",
+   "B": 16,
+   "mode": "lossless",
+   "target": 1.2,
+   "P_host": 300.0,
+   "choices": {
+    "policy": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram4/fp16/FI/1800"
+    },
+    "oracle": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram4/fp16/FI/1800"
+    },
+    "best_fixed": {
+     "edit": "draft2/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "draft2/fp16/FI/1800",
+     "repo_qa": "draft2/fp16/FI/1800"
+    },
+    "stock": {
+     "edit": "none/fp16/Triton/default",
+     "chat": "none/fp16/Triton/default",
+     "long": "none/fp16/Triton/default",
+     "repo_qa": "none/fp16/Triton/default"
+    }
+   },
+   "sim_ratio": {
+    "policy": 0.7365143253032163,
+    "best_fixed": 0.8426981020856081,
+    "oracle": 0.7365143253032163
+   },
+   "policy_predicted": {
+    "edit": 0.37286565944726935,
+    "chat": 0.8851987223654604,
+    "long": 0.704566160628948,
+    "repo_qa": 0.9110953041910532
+   }
+  },
+  {
+   "mix": "M4 long-context-heavy",
+   "load": "low (batch 1)",
+   "B": 1,
+   "mode": "lossless",
+   "target": 1.2,
+   "P_host": 0.0,
+   "choices": {
+    "policy": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1545",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    },
+    "oracle": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1545",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    },
+    "best_fixed": {
+     "edit": "draft2/fp16/FI/1545",
+     "chat": "draft2/fp16/FI/1545",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "draft2/fp16/FI/1545"
+    },
+    "stock": {
+     "edit": "none/fp16/Triton/default",
+     "chat": "none/fp16/Triton/default",
+     "long": "none/fp16/Triton/default",
+     "repo_qa": "none/fp16/Triton/default"
+    }
+   },
+   "sim_ratio": {
+    "policy": 0.5890372178615927,
+    "best_fixed": 0.6542412934117939,
+    "oracle": 0.5890372178615927
+   },
+   "policy_predicted": {
+    "edit": 0.2358743956935545,
+    "chat": 0.632417776607358,
+    "long": 0.622907195680815,
+    "repo_qa": 0.7177770397737085
+   }
+  },
+  {
+   "mix": "M4 long-context-heavy",
+   "load": "low (batch 1)",
+   "B": 1,
+   "mode": "lossless",
+   "target": 1.2,
+   "P_host": 300.0,
+   "choices": {
+    "policy": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram8/fp16/FI/1800"
+    },
+    "oracle": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram8/fp16/FI/1800"
+    },
+    "best_fixed": {
+     "edit": "ngram4/fp16/FI/1800",
+     "chat": "ngram4/fp16/FI/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram4/fp16/FI/1800"
+    },
+    "stock": {
+     "edit": "none/fp16/Triton/default",
+     "chat": "none/fp16/Triton/default",
+     "long": "none/fp16/Triton/default",
+     "repo_qa": "none/fp16/Triton/default"
+    }
+   },
+   "sim_ratio": {
+    "policy": 0.6963561114438634,
+    "best_fixed": 0.7252152252933615,
+    "oracle": 0.6963561114438634
+   },
+   "policy_predicted": {
+    "edit": 0.29167939227289447,
+    "chat": 0.8600968109255297,
+    "long": 0.704566160628948,
+    "repo_qa": 0.8243196202228499
+   }
+  },
+  {
+   "mix": "M4 long-context-heavy",
+   "load": "high (batch 16)",
+   "B": 16,
+   "mode": "lossless",
+   "target": 1.2,
+   "P_host": 0.0,
+   "choices": {
+    "policy": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1545",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    },
+    "oracle": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "draft2/fp16/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    },
+    "best_fixed": {
+     "edit": "draft2/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "draft2/fp16/FI/1800",
+     "repo_qa": "draft2/fp16/FI/1800"
+    },
+    "stock": {
+     "edit": "none/fp16/Triton/default",
+     "chat": "none/fp16/Triton/default",
+     "long": "none/fp16/Triton/default",
+     "repo_qa": "none/fp16/Triton/default"
+    }
+   },
+   "sim_ratio": {
+    "policy": 0.6351313223327675,
+    "best_fixed": 0.7156419019231768,
+    "oracle": 0.6371283165792483
+   },
+   "policy_predicted": {
+    "edit": 0.3364313739327834,
+    "chat": 0.6942249240507437,
+    "long": 0.622907195680815,
+    "repo_qa": 0.7680223462159395
+   }
+  },
+  {
+   "mix": "M4 long-context-heavy",
+   "load": "high (batch 16)",
+   "B": 16,
+   "mode": "lossless",
+   "target": 1.2,
+   "P_host": 300.0,
+   "choices": {
+    "policy": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram4/fp16/FI/1800"
+    },
+    "oracle": {
+     "edit": "ngram8/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "ngram4/fp16/FI/1800",
+     "repo_qa": "ngram4/fp16/FI/1800"
+    },
+    "best_fixed": {
+     "edit": "draft2/fp16/FI/1800",
+     "chat": "draft2/fp16/FI/1800",
+     "long": "draft2/fp16/FI/1800",
+     "repo_qa": "draft2/fp16/FI/1800"
+    },
+    "stock": {
+     "edit": "none/fp16/Triton/default",
+     "chat": "none/fp16/Triton/default",
+     "long": "none/fp16/Triton/default",
+     "repo_qa": "none/fp16/Triton/default"
+    }
+   },
+   "sim_ratio": {
+    "policy": 0.7442007871446265,
+    "best_fixed": 0.8258620914487953,
+    "oracle": 0.7442007871446265
+   },
+   "policy_predicted": {
+    "edit": 0.37286565944726935,
+    "chat": 0.8851987223654604,
+    "long": 0.704566160628948,
+    "repo_qa": 0.9110953041910532
+   }
+  }
+ ],
+ "predictions": {
+  "edit|1|ngram8/fp16/Triton/1800": {
+   "J_ratio": 0.2358743956935545,
+   "latency_ratio": 0.34270440989496603
+  },
+  "edit|1|draft2/fp16/FI/1545": {
+   "J_ratio": 0.4774519983861537,
+   "latency_ratio": 0.8583288016348894
+  },
+  "edit|1|ngram4/fp16/FI/1800": {
+   "J_ratio": 0.3060366032992872,
+   "latency_ratio": 0.4585035198144314
+  },
+  "edit|1|none/fp16/Triton/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "edit|1|ngram8/fp16/FI/1800": {
+   "J_ratio": 0.2358743956935545,
+   "latency_ratio": 0.34270440989496603
+  },
+  "chat|1|draft2/fp16/Triton/1545": {
+   "J_ratio": 0.632417776607358,
+   "latency_ratio": 1.141649690461665
+  },
+  "chat|1|draft2/fp16/Triton/1800": {
+   "J_ratio": 0.6436070191051392,
+   "latency_ratio": 1.0647981287417023
+  },
+  "chat|1|draft2/fp16/FI/1800": {
+   "J_ratio": 0.6436070191051392,
+   "latency_ratio": 1.0647981287417023
+  },
+  "chat|1|draft2/fp16/FI/1545": {
+   "J_ratio": 0.632417776607358,
+   "latency_ratio": 1.141649690461665
+  },
+  "chat|1|ngram4/fp16/FI/1800": {
+   "J_ratio": 0.8678400082650034,
+   "latency_ratio": 1.3078615662210955
+  },
+  "chat|1|none/fp16/Triton/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "chat|1|ngram8/fp16/FI/1800": {
+   "J_ratio": 0.9003980315481712,
+   "latency_ratio": 1.319309130023978
+  },
+  "long|16|draft2/fp16/FI/1800": {
+   "J_ratio": 0.646726041085463,
+   "latency_ratio": 0.8270612135144626
+  },
+  "long|16|draft2/fp16/FI/1545": {
+   "J_ratio": 0.622907195680815,
+   "latency_ratio": 0.8562737219418651
+  },
+  "long|16|ngram4/fp16/FI/1800": {
+   "J_ratio": 0.6861819798986899,
+   "latency_ratio": 0.7245727058969942
+  },
+  "long|16|none/fp16/Triton/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "long|16|ngram8/fp16/FI/1800": {
+   "J_ratio": 0.7520066304548138,
+   "latency_ratio": 0.7243031832731002
+  },
+  "long|16|ngram4/fp16/FI/default": {
+   "J_ratio": 0.8277726674513554,
+   "latency_ratio": 0.6946770772741817
+  },
+  "repo_qa|1|draft2/fp16/FI/1545": {
+   "J_ratio": 0.8333204457116798,
+   "latency_ratio": 1.1906138810126534
+  },
+  "repo_qa|1|ngram4/fp16/FI/1800": {
+   "J_ratio": 0.7317922170834251,
+   "latency_ratio": 0.9905877734571304
+  },
+  "repo_qa|1|ngram4/fp16/FI/1545": {
+   "J_ratio": 0.7177770397737085,
+   "latency_ratio": 1.1357038512388937
+  },
+  "repo_qa|1|none/fp16/Triton/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "repo_qa|1|ngram8/fp16/FI/1800": {
+   "J_ratio": 0.7321603728204266,
+   "latency_ratio": 0.9839504419090348
+  },
+  "edit|16|ngram8/fp16/Triton/1800": {
+   "J_ratio": 0.3364313739327834,
+   "latency_ratio": 0.39225128592046465
+  },
+  "edit|16|draft2/fp16/FI/1800": {
+   "J_ratio": 0.5435246350545028,
+   "latency_ratio": 0.7946658600192388
+  },
+  "edit|16|none/fp16/Triton/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "edit|16|ngram4/fp16/FI/default": {
+   "J_ratio": 0.4698365488882117,
+   "latency_ratio": 0.46732719605068973
+  },
+  "edit|16|ngram8/fp16/FI/1800": {
+   "J_ratio": 0.3364313739327834,
+   "latency_ratio": 0.39225128592046465
+  },
+  "chat|16|draft2/fp16/Triton/1545": {
+   "J_ratio": 0.6942249240507437,
+   "latency_ratio": 1.1350828727876865
+  },
+  "chat|16|draft2/fp16/Triton/1800": {
+   "J_ratio": 0.7065159093204975,
+   "latency_ratio": 1.0586887099750375
+  },
+  "chat|16|none/fp16/Triton/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "chat|16|ngram4/fp16/FI/default": {
+   "J_ratio": 1.2827054803167517,
+   "latency_ratio": 1.3392609129730646
+  },
+  "chat|16|draft2/fp16/FI/1800": {
+   "J_ratio": 0.7065159093204975,
+   "latency_ratio": 1.0586887099750375
+  },
+  "repo_qa|16|ngram4/fp16/FI/1800": {
+   "J_ratio": 0.7824257755966263,
+   "latency_ratio": 0.9391615824483265
+  },
+  "repo_qa|16|ngram4/fp16/FI/1545": {
+   "J_ratio": 0.7680223462159395,
+   "latency_ratio": 1.0729777897031478
+  },
+  "repo_qa|16|none/fp16/Triton/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "repo_qa|16|ngram4/fp16/FI/default": {
+   "J_ratio": 0.9973996078576053,
+   "latency_ratio": 0.8231700788472065
+  },
+  "repo_qa|16|draft2/fp16/FI/1800": {
+   "J_ratio": 0.9154754461838265,
+   "latency_ratio": 0.9985185234839622
+  }
+ },
+ "note": "Frozen before the Eval 3 GPU run. units: lever combination -> [type, batch] phases it serves. Predictions are the model's J/request and latency ratios vs stock for each measured cell."
+}

@@ -166,9 +166,15 @@ def main():
             info = {"name": name, "kind": kind}
             pool = None
             eprompts = None
+            if ph.get("reset_prefix") and hasattr(llm, "reset_prefix_cache"):
+                # Eval 3: several phases of one engine send the same prompts; start each from an empty prefix cache
+                try:
+                    info["prefix_reset"] = bool(llm.reset_prefix_cache())
+                except Exception as e:
+                    info["prefix_reset"] = f"failed: {type(e).__name__}"
             if kind == "edit":   # code-edit requests: [{"id", "prompt"}], natural-length greedy answers
                 with open(ph["prompts_path"]) as f:
-                    eprompts = json.load(f)[: ph["n"]]
+                    eprompts = json.load(f)[ph.get("start", 0): ph.get("start", 0) + ph["n"]]
                 if ph.get("fill_first"):
                     # shared repository context: prefill it once (own phase) so the timed window reuses it from the prefix cache
                     m0, ts = metrics(), time.time()
@@ -276,7 +282,7 @@ def main():
                             ppl_tail=round(math.exp(nll_t / n_t), 4) if n_t else None, ppl_per_window=per, prompt_tokens=n)
             elif kind == "serve":   # fixed request set, natural-length greedy answers (no forced length)
                 with open(ph["prompts_path"]) as f:
-                    sprompts = json.load(f)[: ph["n"]]
+                    sprompts = json.load(f)[ph.get("start", 0): ph.get("start", 0) + ph["n"]]
                 sp = SamplingParams(temperature=0.0, max_tokens=ph["max_tokens"])
                 B, lat, n, n_in, texts = ph["batch"], [], 0, 0, []
                 for j in range(0, len(sprompts), B):

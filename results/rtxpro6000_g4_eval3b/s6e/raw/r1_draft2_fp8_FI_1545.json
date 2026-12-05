@@ -1,0 +1,220 @@
+{
+ "ok": true,
+ "phases": [
+  {
+   "name": "thermal_warmup",
+   "kind": "decode",
+   "batch": 16,
+   "decode_len": 256,
+   "output_tokens": 57344,
+   "calls": 14,
+   "call_s_mean": 2.1433,
+   "call_s_p50": 2.1833,
+   "call_s_p90": 2.2313,
+   "tpot_ms": 8.372,
+   "t_start": 1796348509.4166937,
+   "t_end": 1796348539.4235296,
+   "dur": 30.007,
+   "metrics_delta": {
+    "vllm:spec_decode_num_drafts": 25216,
+    "vllm:spec_decode_num_draft_tokens": 50432,
+    "vllm:spec_decode_num_accepted_tokens": 32100,
+    "vllm:spec_decode_num_accepted_tokens_per_pos": [
+     18277,
+     13823
+    ],
+    "vllm:prefix_cache_queries": 2604,
+    "vllm:prefix_cache_hits": 224,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   },
+   "steady_W": 155.64,
+   "peak_W": 186.47,
+   "power_source": "instant",
+   "n_samples": 1249,
+   "energy_J": 4661.08,
+   "avg_W_energy": 155.33,
+   "J_per_token": 0.081283,
+   "sm_MHz": 1525.8,
+   "mem_MHz": 12481.0,
+   "temp_C": 34.2,
+   "util_gpu": 72.2,
+   "mem_used_MB": 89189.0,
+   "enforced_limit_W": 600.0,
+   "throttle": {},
+   "tok_per_s": 1911.0
+  },
+  {
+   "name": "idle_loaded",
+   "kind": "idle",
+   "t_start": 1796348544.4261706,
+   "t_end": 1796348549.426238,
+   "dur": 5.0,
+   "metrics_delta": {
+    "vllm:spec_decode_num_drafts": 0,
+    "vllm:spec_decode_num_draft_tokens": 0,
+    "vllm:spec_decode_num_accepted_tokens": 0,
+    "vllm:spec_decode_num_accepted_tokens_per_pos": [
+     0,
+     0
+    ],
+    "vllm:prefix_cache_queries": 0,
+    "vllm:prefix_cache_hits": 0,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   },
+   "steady_W": 59.54,
+   "peak_W": 60.18,
+   "power_source": "instant",
+   "n_samples": 225,
+   "energy_J": 299.393,
+   "avg_W_energy": 59.88,
+   "sm_MHz": 1537.0,
+   "mem_MHz": 12481.0,
+   "temp_C": 32.0,
+   "util_gpu": 0.0,
+   "mem_used_MB": 89189.0,
+   "enforced_limit_W": 600.0,
+   "throttle": {}
+  },
+  {
+   "name": "long_b16_fill",
+   "kind": "prefill_long",
+   "batch": 16,
+   "ctx": 16000,
+   "prompt_tokens": 256000,
+   "t_start": 1796348554.4880087,
+   "t_end": 1796348565.8771641,
+   "dur": 11.389,
+   "metrics_delta": {
+    "vllm:spec_decode_num_drafts": 0,
+    "vllm:spec_decode_num_draft_tokens": 0,
+    "vllm:spec_decode_num_accepted_tokens": 0,
+    "vllm:spec_decode_num_accepted_tokens_per_pos": [
+     0,
+     0
+    ],
+    "vllm:prefix_cache_queries": 256000,
+    "vllm:prefix_cache_hits": 0,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   },
+   "steady_W": 306.69,
+   "peak_W": 330.13,
+   "power_source": "instant",
+   "n_samples": 486,
+   "energy_J": 3460.649,
+   "avg_W_energy": 303.85,
+   "J_per_token": 0.013518,
+   "sm_MHz": 1537.0,
+   "mem_MHz": 12481.0,
+   "temp_C": 42.2,
+   "util_gpu": 99.7,
+   "mem_used_MB": 90221.0,
+   "enforced_limit_W": 600.0,
+   "throttle": {
+    "SwPowerCap": 0.74
+   },
+   "tok_per_s": 22477.8
+  },
+  {
+   "name": "long_b16",
+   "kind": "ctx",
+   "batch": 16,
+   "ctx": 16000,
+   "decode_len": 256,
+   "output_tokens": 28672,
+   "calls": 7,
+   "call_s_mean": 2.3954,
+   "call_s_p50": 2.3894,
+   "call_s_p90": 2.5428,
+   "tpot_ms": 9.357,
+   "t_start": 1796348570.8798199,
+   "t_end": 1796348587.6474817,
+   "dur": 16.768,
+   "metrics_delta": {
+    "vllm:spec_decode_num_drafts": 11662,
+    "vllm:spec_decode_num_draft_tokens": 23324,
+    "vllm:spec_decode_num_accepted_tokens": 16999,
+    "vllm:spec_decode_num_accepted_tokens_per_pos": [
+     9216,
+     7783
+    ],
+    "vllm:prefix_cache_queries": 1792000,
+    "vllm:prefix_cache_hits": 1790208,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   },
+   "steady_W": 214.02,
+   "peak_W": 245.31,
+   "power_source": "instant",
+   "n_samples": 685,
+   "energy_J": 3625.095,
+   "avg_W_energy": 216.2,
+   "J_per_token": 0.126433,
+   "sm_MHz": 1523.2,
+   "mem_MHz": 12481.0,
+   "temp_C": 38.5,
+   "util_gpu": 86.5,
+   "mem_used_MB": 90221.0,
+   "enforced_limit_W": 600.0,
+   "throttle": {},
+   "tok_per_s": 1709.9
+  }
+ ],
+ "events": {
+  "load_start": 1796348416.7078702,
+  "load_end": 1796348508.7964346,
+  "warm_end": 1796348509.4153848
+ },
+ "pid": 24844,
+ "vllm_version": "0.32.0",
+ "backend_pin_method": "kwarg",
+ "backend_pin_errors": [],
+ "engine_kwargs": {
+  "dtype": "float16",
+  "seed": 0,
+  "gpu_memory_utilization": 0.9,
+  "max_model_len": 20480,
+  "enable_prefix_caching": true,
+  "disable_log_stats": false,
+  "kv_cache_dtype": "fp8",
+  "speculative_config": {
+   "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+   "num_speculative_tokens": 2
+  }
+ },
+ "load_s": 92.1,
+ "kv_cache_dtype_effective": "fp8",
+ "num_gpu_blocks": 206752,
+ "block_size": 16,
+ "smoke_text": " Paris\nB: London\nC: Berlin\nD: Rome\nAnswer: A\nThe capital of France is Paris",
+ "rc": 0,
+ "wall_s": 183,
+ "name": "r1_draft2_fp8_FI_1545",
+ "cfg_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "applied": {
+  "setting": [
+   "clk",
+   1545
+  ],
+  "rc": 0,
+  "out": "ce 00000000:05:00.0. See the Known Issues section of the nvidia-smi(1) man page for more information. Run with [--help | -h] switch to get more information on how to enable persistence mode.\nAll done.",
+  "readback": "600.00 W, 1792 MHz"
+ },
+ "restored": {
+  "rgc": 0,
+  "pl": 0
+ },
+ "other_gpu_pids": [],
+ "attention_backend": "FLASHINFER",
+ "kv_cache_tokens": 3308032
+}

@@ -1,0 +1,26 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "attention_backend": "TRITON_ATTN",
+ "max_model_len": 32768,
+ "gpu_mem": 0.92,
+ "prefix_caching": true,
+ "long_ids_path": "/content/out/workload/code_long_ids.json",
+ "warmup": true,
+ "engine": {
+  "kv_cache_dtype": "fp8",
+  "calculate_kv_scales": true
+ },
+ "phases": [
+  {
+   "name": "ctx_b1_2k",
+   "kind": "ctx",
+   "batch": 1,
+   "ctx": 2048,
+   "decode_len": 64,
+   "secs": 6,
+   "seed": 52
+  }
+ ],
+ "gap_s": 2,
+ "calib_first": 4096
+}

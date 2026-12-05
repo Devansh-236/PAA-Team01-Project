@@ -1,0 +1,113 @@
+2026-12-04 00:54:13Z ===== stage 6p start =====
+2026-12-04 00:54:25Z workload: {"model_tokenizer": "Qwen/Qwen2.5-Coder-3B-Instruct", "edit": {"source": "nuprl/CanItEdit test", "n": 105, "prompt_tokens_median": 376, "prompt_tokens_max": 1677}, "code_long": {"source": "CPython stdlib /content/cache/uv-python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12", "files": 282, "tokens": 1503461}, "edit_long": {"n": 32, "context_tokens": 16000, "prompt_tokens_first": 16535}}
+2026-12-04 00:54:25Z versions: {"vllm": "0.32.0", "torch": "2.13.0+cu132", "torch_cuda": "13.2", "pinned_stack": true, "flashinfer-python": "0.7.0.post1", "transformers": "5.19.0", "nvidia-ml-py": "13.615.71", "triton": "3.7.1", "datasets": "5.2.0"}
+2026-12-04 00:54:34Z tools: ncu /usr/local/cuda/bin/ncu ok | nsys /usr/local/bin/nsys ok
+2026-12-04 00:56:38Z   pre_triton_draft2_v0: ok=True in 124 s backend=TRITON_ATTN kv=1703952 
+2026-12-04 00:58:26Z   pre_flashinfer_draft2: ok=True in 108 s backend=FLASHINFER kv=1695504 
+2026-12-04 00:58:32Z   pre_kvscales: ok=False in 6 s backend=None kv=None TypeError: EngineArgs.__init__() got an unexpected keyword argument 'calculate_kv_scales'
+2026-12-04 00:58:32Z preflight: draft {"model": "Qwen/Qwen2.5-Coder-0.5B-Instruct", "num_speculative_tokens": 2} | flashinfer+spec True | calculate_kv_scales False | ncu True | nsys True
+2026-12-04 00:58:33Z clock switch: median 0.025 s, max 0.028 s over 30 switches
+2026-12-04 00:58:33Z plan: 10 engine units, written 2026-12-04 01:56:25 IST
+2026-12-04 00:58:33Z ===== stage 6p DONE in 4.3 min: 0 units ok, 0 failed =====
+2026-12-04 00:58:33Z ===== stage 6s start =====
+2026-12-04 01:00:43Z   r1_FI_default: ok=True in 130 s backend=FLASHINFER kv=2232960 
+2026-12-04 01:02:57Z   r1_Triton_1545: ok=True in 134 s backend=TRITON_ATTN kv=2244176 
+2026-12-04 01:05:01Z   r1_Triton_1800: ok=True in 124 s backend=TRITON_ATTN kv=2244624 
+2026-12-04 01:07:06Z   r1_FI_1545: ok=True in 125 s backend=FLASHINFER kv=2233424 
+2026-12-04 01:09:10Z   r1_Triton_default: ok=True in 124 s backend=TRITON_ATTN kv=2244624 
+2026-12-04 01:11:14Z   r1_FI_1800: ok=True in 124 s backend=FLASHINFER kv=2233424 
+2026-12-04 01:13:19Z   r2_FI_1545: ok=True in 125 s backend=FLASHINFER kv=2233424 
+2026-12-04 01:15:20Z   r2_FI_default: ok=True in 121 s backend=FLASHINFER kv=2233424 
+2026-12-04 01:17:24Z   r2_Triton_default: ok=True in 124 s backend=TRITON_ATTN kv=2244624 
+2026-12-04 01:19:27Z   r2_FI_1800: ok=True in 122 s backend=FLASHINFER kv=2233424 
+2026-12-04 01:21:31Z   r2_Triton_1800: ok=True in 124 s backend=TRITON_ATTN kv=2244624 
+2026-12-04 01:23:36Z   r2_Triton_1545: ok=True in 125 s backend=TRITON_ATTN kv=2244624 
+2026-12-04 01:23:36Z ===== stage 6s DONE in 25.1 min: 12 units ok, 0 failed =====
+2026-12-04 01:23:36Z ===== stage 6c start =====
+2026-12-04 01:24:37Z   w00_ngram8_fp16_Triton_1800: ok=True in 61 s backend=TRITON_ATTN kv=2237152 
+2026-12-04 01:24:37Z s6c window 0 edit: ngram8/fp16/Triton/1800 accept 0.43984220907297833 est ngram8 0.425
+2026-12-04 01:25:30Z   w01_ngram8_fp16_Triton_1800: ok=True in 52 s backend=TRITON_ATTN kv=2237600 
+2026-12-04 01:25:30Z s6c window 1 edit: ngram8/fp16/Triton/1800 accept 0.26912607449856735 est ngram8 0.379
+2026-12-04 01:26:22Z   w02_ngram8_fp16_Triton_1800: ok=True in 52 s backend=TRITON_ATTN kv=2237600 
+2026-12-04 01:26:22Z s6c window 2 edit: ngram8/fp16/Triton/1800 accept 0.45333005249343833 est ngram8 0.401
+2026-12-04 01:27:08Z   w03_ngram8_fp16_Triton_1800: ok=True in 46 s backend=TRITON_ATTN kv=2237600 
+2026-12-04 01:27:08Z s6c window 3 edit: ngram8/fp16/Triton/1800 accept 0.3370136698212408 est ngram8 0.382
+2026-12-04 01:27:53Z   w04_ngram8_fp16_Triton_1800: ok=True in 45 s backend=TRITON_ATTN kv=2237600 
+2026-12-04 01:27:53Z s6c window 4 edit: ngram8/fp16/Triton/1800 accept 0.583764553686934 est ngram8 0.442
+2026-12-04 01:28:41Z   w05_ngram8_fp16_Triton_1800: ok=True in 48 s backend=TRITON_ATTN kv=2237600 
+2026-12-04 01:28:41Z s6c window 5 drift: ngram8/fp16/Triton/1800 accept 0.03758802816901408 est ngram8 0.321
+2026-12-04 01:29:38Z   w06_ngram8_fp16_Triton_1800: ok=True in 57 s backend=TRITON_ATTN kv=2237600 
+2026-12-04 01:29:38Z s6c window 6 drift: ngram8/fp16/Triton/1800 accept 0.03806584362139918 est ngram8 0.236
+2026-12-04 01:30:32Z   w07_ngram8_fp16_Triton_1800: ok=True in 54 s backend=TRITON_ATTN kv=2237600 
+2026-12-04 01:30:32Z s6c window 7 drift: ngram8/fp16/Triton/1800 accept 0.021840354767184034 est ngram8 0.172
+2026-12-04 01:31:22Z   w08_ngram8_fp16_Triton_1800: ok=True in 50 s backend=TRITON_ATTN kv=2237600 
+2026-12-04 01:31:22Z s6c window 8 drift: ngram8/fp16/Triton/1800 accept 0.02028069093152375 est ngram8 0.126
+2026-12-04 01:32:39Z   w09_draft4_fp16_Triton_1545: ok=True in 77 s backend=TRITON_ATTN kv=1662096 
+2026-12-04 01:33:09Z   w09_probe_ngram8_fp16_Triton_1800: ok=True in 29 s backend=TRITON_ATTN kv=2237600 
+2026-12-04 01:33:09Z s6c window 9 drift: draft4/fp16/Triton/1545 accept 0.5220680958385876 est ngram8 0.091
+2026-12-04 01:34:17Z   w10_draft2_fp16_Triton_1545: ok=True in 68 s backend=TRITON_ATTN kv=1662464 
+2026-12-04 01:34:17Z s6c window 10 drift: draft2/fp16/Triton/1545 accept 0.6015712682379349 est ngram8 0.091
+2026-12-04 01:35:35Z   w11_draft2_fp16_Triton_1545: ok=True in 78 s backend=TRITON_ATTN kv=1662880 
+2026-12-04 01:35:35Z s6c window 11 edit: draft2/fp16/Triton/1545 accept 0.9767309875141884 est ngram8 0.091
+2026-12-04 01:36:48Z   w12_draft2_fp16_Triton_1545: ok=True in 73 s backend=TRITON_ATTN kv=1662880 
+2026-12-04 01:37:16Z   w12_probe_ngram8_fp16_Triton_1800: ok=True in 28 s backend=TRITON_ATTN kv=2237600 
+2026-12-04 01:37:16Z s6c window 12 edit: draft2/fp16/Triton/1545 accept 0.9725675096442349 est ngram8 0.185
+2026-12-04 01:38:08Z   w13_ngram8_fp16_Triton_1800: ok=True in 52 s backend=TRITON_ATTN kv=2237600 
+2026-12-04 01:38:08Z s6c window 13 edit: ngram8/fp16/Triton/1800 accept 0.26912607449856735 est ngram8 0.210
+2026-12-04 01:40:12Z   static_ngram8_fp16_Triton_1800: ok=True in 123 s backend=TRITON_ATTN kv=2237600 
+2026-12-04 01:40:12Z ===== stage 6c DONE in 16.6 min: 17 units ok, 0 failed =====
+2026-12-04 01:40:12Z ===== stage 6e start =====
+2026-12-04 01:43:15Z   r1_draft2_fp8_FI_1545: ok=True in 183 s backend=FLASHINFER kv=3308032 
+2026-12-04 01:45:32Z   r1_ngram4_fp16_FI_1545: ok=True in 137 s backend=FLASHINFER kv=2227728 
+2026-12-04 01:47:48Z   r1_ngram4_fp8_FI_1545: ok=True in 136 s backend=FLASHINFER kv=4450816 
+2026-12-04 01:49:54Z   r1_draft2_fp16_FI_1545: ok=True in 126 s backend=FLASHINFER kv=1654016 
+2026-12-04 01:52:38Z   r1_none_fp16_Triton_default: ok=True in 164 s backend=TRITON_ATTN kv=2244176 
+2026-12-04 01:54:30Z   r2_draft2_fp16_FI_1545: ok=True in 112 s backend=FLASHINFER kv=1654432 
+2026-12-04 01:56:40Z   r2_ngram4_fp8_FI_1545: ok=True in 129 s backend=FLASHINFER kv=4456384 
+2026-12-04 01:59:15Z   r2_none_fp16_Triton_default: ok=True in 156 s backend=TRITON_ATTN kv=2244624 
+2026-12-04 02:01:19Z   r2_ngram4_fp16_FI_1545: ok=True in 124 s backend=FLASHINFER kv=2228192 
+2026-12-04 02:03:13Z   r2_draft2_fp8_FI_1545: ok=True in 114 s backend=FLASHINFER kv=3279136 
+2026-12-04 02:05:04Z   r3_draft2_fp16_FI_1545: ok=True in 111 s backend=FLASHINFER kv=1654432 
+2026-12-04 02:07:39Z   r3_none_fp16_Triton_default: ok=True in 156 s backend=TRITON_ATTN kv=2244624 
+2026-12-04 02:09:33Z   r3_draft2_fp8_FI_1545: ok=True in 114 s backend=FLASHINFER kv=3279136 
+2026-12-04 02:11:38Z   r3_ngram4_fp16_FI_1545: ok=True in 124 s backend=FLASHINFER kv=2225856 
+2026-12-04 02:13:44Z   r3_ngram4_fp8_FI_1545: ok=True in 127 s backend=FLASHINFER kv=4451728 
+2026-12-04 02:14:27Z   ppl_FI_fp16kv: ok=True in 43 s backend=FLASHINFER kv=2110816 
+2026-12-04 02:15:13Z   ppl_FI_fp8kv: ok=True in 46 s backend=FLASHINFER kv=4221632 
+2026-12-04 02:15:13Z ===== stage 6e DONE in 35.0 min: 17 units ok, 0 failed =====
+2026-12-04 02:15:13Z ===== stage 6g start =====
+2026-12-04 02:23:39Z   g_draft4_fp16_Triton_1800: ok=True in 506 s backend=TRITON_ATTN kv=1662528 
+2026-12-04 02:32:42Z   g_none_fp16_FI_1800: ok=True in 543 s backend=FLASHINFER kv=2232960 
+2026-12-04 02:34:34Z   g_ngram4_fp16_FI_1800: ok=True in 112 s backend=FLASHINFER kv=2228192 
+2026-12-04 02:41:12Z   g_ngram4_fp16_Triton_1545: ok=True in 398 s backend=TRITON_ATTN kv=2238944 
+2026-12-04 02:51:01Z   g_none_fp16_FI_1545: ok=True in 589 s backend=FLASHINFER kv=2233424 
+2026-12-04 02:57:58Z   g_draft2_fp16_Triton_1800: ok=True in 417 s backend=TRITON_ATTN kv=1662880 
+2026-12-04 03:05:54Z   g_draft2_fp16_FI_default: ok=True in 476 s backend=FLASHINFER kv=1654432 
+2026-12-04 03:14:31Z   g_draft4_fp16_Triton_1545: ok=True in 517 s backend=TRITON_ATTN kv=1662528 
+2026-12-04 03:23:52Z   g_none_fp16_Triton_1545: ok=True in 560 s backend=TRITON_ATTN kv=2244624 
+2026-12-04 03:32:27Z   g_draft4_fp16_FI_1545: ok=True in 515 s backend=FLASHINFER kv=1639952 
+2026-12-04 03:34:58Z   g_ngram8_fp16_FI_1800: ok=True in 151 s backend=FLASHINFER kv=2225936 
+2026-12-04 03:43:07Z   g_none_fp16_Triton_default: ok=True in 489 s backend=TRITON_ATTN kv=2244624 
+2026-12-04 03:50:26Z   g_draft2_fp16_Triton_1545: ok=True in 438 s backend=TRITON_ATTN kv=1662880 
+2026-12-04 03:58:23Z   g_draft4_fp16_FI_default: ok=True in 478 s backend=FLASHINFER kv=1654080 
+2026-12-04 04:04:27Z   g_ngram4_fp16_Triton_1800: ok=True in 363 s backend=TRITON_ATTN kv=2239392 
+2026-12-04 04:08:24Z   g_ngram8_fp16_Triton_1800: ok=True in 237 s backend=TRITON_ATTN kv=2237600 
+2026-12-04 04:16:37Z   g_draft4_fp16_Triton_default: ok=True in 493 s backend=TRITON_ATTN kv=1662528 
+2026-12-04 04:22:02Z   g_ngram8_fp16_Triton_default: ok=True in 325 s backend=TRITON_ATTN kv=2237600 
+2026-12-04 04:27:53Z   g_ngram4_fp16_Triton_default: ok=True in 351 s backend=TRITON_ATTN kv=2239392 
+2026-12-04 04:30:56Z   g_draft2_fp16_FI_1545: ok=True in 182 s backend=FLASHINFER kv=1654432 
+2026-12-04 04:35:48Z   g_ngram4_fp16_FI_1545: ok=True in 292 s backend=FLASHINFER kv=2228192 
+2026-12-04 04:41:40Z   g_ngram8_fp16_FI_1545: ok=True in 351 s backend=FLASHINFER kv=2226400 
+2026-12-04 04:45:21Z   g_ngram4_fp16_FI_default: ok=True in 221 s backend=FLASHINFER kv=2228192 
+2026-12-04 04:50:38Z   g_draft2_fp16_FI_1800: ok=True in 317 s backend=FLASHINFER kv=1654432 
+2026-12-04 04:57:58Z   g_draft2_fp16_Triton_default: ok=True in 440 s backend=TRITON_ATTN kv=1662880 
+2026-12-04 05:06:09Z   g_draft4_fp16_FI_1800: ok=True in 491 s backend=FLASHINFER kv=1654080 
+2026-12-04 05:11:20Z   g_ngram8_fp16_FI_default: ok=True in 311 s backend=FLASHINFER kv=2226400 
+2026-12-04 05:17:18Z   g_ngram8_fp16_Triton_1545: ok=True in 358 s backend=TRITON_ATTN kv=2237600 
+2026-12-04 05:25:39Z   g_none_fp16_FI_default: ok=True in 500 s backend=FLASHINFER kv=2233424 
+2026-12-04 05:34:08Z   g_none_fp16_Triton_1800: ok=True in 509 s backend=TRITON_ATTN kv=2244624 
+2026-12-04 05:42:17Z   g_none_fp16_Triton_default_2: ok=True in 489 s backend=TRITON_ATTN kv=2244624 
+2026-12-04 05:42:17Z ===== stage 6g DONE in 207.1 min: 31 units ok, 0 failed =====
+2026-12-04 05:42:17Z ===== stage 6t start =====
+2026-12-04 05:51:33Z pass rate: runnable 101 | s6g/g_draft2_fp16_FI_1545/edit_b16: 38/101, s6g/g_draft2_fp16_FI_1800/edit_b1: 38/101, s6g/g_draft2_fp16_FI_default/edit_b1: 38/101, s6g/g_draft2_fp16_FI_default/edit_b16: 38/101, s6g/g_draft2_fp16_Triton_1545/edit_b1: 39/101, s6g/g_draft2_fp16_Triton_1545/edit_b16: 39/101, s6g/g_draft2_fp16_Triton_1800/edit_b1: 39/101, s6g/g_draft2_fp16_Triton_1800/edit_b16: 39/101, s6g/g_draft2_fp16_Triton_default/edit_b1: 39/101, s6g/g_draft2_fp16_Triton_default/edit_b16: 39/101, s6g/g_draft4_fp16_FI_1545/edit_b1: 38/101, s6g/g_draft4_fp16_FI_1545/edit_b16: 38/101, s6g/g_draft4_fp16_FI_1800/edit_b1: 38/101,
+2026-12-04 05:51:33Z ===== stage 6t DONE in 9.3 min: 0 units ok, 0 failed =====

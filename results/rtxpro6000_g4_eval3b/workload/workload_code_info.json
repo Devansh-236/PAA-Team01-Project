@@ -1,0 +1,19 @@
+{
+ "model_tokenizer": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "edit": {
+  "source": "nuprl/CanItEdit test",
+  "n": 105,
+  "prompt_tokens_median": 376,
+  "prompt_tokens_max": 1677
+ },
+ "code_long": {
+  "source": "CPython stdlib /content/cache/uv-python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12",
+  "files": 282,
+  "tokens": 1503461
+ },
+ "edit_long": {
+  "n": 32,
+  "context_tokens": 16000,
+  "prompt_tokens_first": 16535
+ }
+}

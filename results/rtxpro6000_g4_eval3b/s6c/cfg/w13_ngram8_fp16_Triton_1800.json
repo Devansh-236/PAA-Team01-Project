@@ -1,0 +1,39 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "attention_backend": "TRITON_ATTN",
+ "max_model_len": 20480,
+ "gpu_mem": 0.9,
+ "prefix_caching": true,
+ "long_ids_path": "/content/out/workload/code_long_ids.json",
+ "warmup": true,
+ "engine": {
+  "speculative_config": {
+   "method": "ngram",
+   "num_speculative_tokens": 8,
+   "prompt_lookup_max": 4,
+   "prompt_lookup_min": 2
+  }
+ },
+ "phases": [
+  {
+   "name": "thermal_warmup",
+   "kind": "decode",
+   "batch": 16,
+   "decode_len": 256,
+   "secs": 10
+  },
+  {
+   "name": "window",
+   "kind": "edit",
+   "prompts_path": "/content/out/workload/edit_prompts.json",
+   "n": 16,
+   "batch": 1,
+   "max_tokens": 2048,
+   "keep_outputs": true,
+   "start": 16,
+   "reset_prefix": true
+  }
+ ],
+ "gap_s": 2,
+ "seed": 13
+}

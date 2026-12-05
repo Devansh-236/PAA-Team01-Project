@@ -1,0 +1,68 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "attention_backend": "TRITON_ATTN",
+ "max_model_len": 32768,
+ "gpu_mem": 0.9,
+ "prefix_caching": true,
+ "long_ids_path": "/content/out/workload/code_long_ids.json",
+ "warmup": true,
+ "engine": {},
+ "phases": [
+  {
+   "name": "thermal_warmup",
+   "kind": "decode",
+   "batch": 16,
+   "decode_len": 256,
+   "secs": 20
+  },
+  {
+   "name": "idle_loaded",
+   "kind": "idle",
+   "secs": 5
+  },
+  {
+   "name": "prefill_b1_16k",
+   "kind": "prefill",
+   "batch": 1,
+   "prompt_len": 16000,
+   "secs": 8
+  },
+  {
+   "name": "prefill_b1_32k",
+   "kind": "prefill",
+   "batch": 1,
+   "prompt_len": 32000,
+   "secs": 8
+  },
+  {
+   "name": "prefill_b8_8k",
+   "kind": "prefill",
+   "batch": 8,
+   "prompt_len": 8192,
+   "secs": 8
+  },
+  {
+   "name": "prefill_b1_8k",
+   "kind": "prefill",
+   "batch": 1,
+   "prompt_len": 8192,
+   "secs": 8
+  },
+  {
+   "name": "prefill_b1_2k",
+   "kind": "prefill",
+   "batch": 1,
+   "prompt_len": 2048,
+   "secs": 8
+  },
+  {
+   "name": "prefill_b8_2k",
+   "kind": "prefill",
+   "batch": 8,
+   "prompt_len": 2048,
+   "secs": 8
+  }
+ ],
+ "gap_s": 3,
+ "seed": 1
+}

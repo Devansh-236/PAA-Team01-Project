@@ -1,0 +1,1674 @@
+{
+ "written": "2026-12-04 05:51:00 IST",
+ "grid": {
+  "none/fp16/Triton/default": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "none/fp16/Triton/1800": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "none/fp16/Triton/1545": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "none/fp16/FI/default": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "none/fp16/FI/1800": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "none/fp16/FI/1545": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "ngram4/fp16/Triton/default": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "ngram4/fp16/Triton/1800": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "ngram4/fp16/Triton/1545": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "ngram4/fp16/FI/default": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "repo_qa",
+    1
+   ]
+  ],
+  "ngram4/fp16/FI/1800": [
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    16
+   ]
+  ],
+  "ngram4/fp16/FI/1545": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ]
+  ],
+  "ngram8/fp16/Triton/default": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "ngram8/fp16/Triton/1800": [
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "ngram8/fp16/Triton/1545": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "ngram8/fp16/FI/default": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "ngram8/fp16/FI/1800": [
+   [
+    "chat",
+    16
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "ngram8/fp16/FI/1545": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "draft2/fp16/Triton/default": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "draft2/fp16/Triton/1800": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "draft2/fp16/Triton/1545": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "draft2/fp16/FI/default": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "draft2/fp16/FI/1800": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "repo_qa",
+    1
+   ]
+  ],
+  "draft2/fp16/FI/1545": [
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "draft4/fp16/Triton/default": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "draft4/fp16/Triton/1800": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "draft4/fp16/Triton/1545": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "draft4/fp16/FI/default": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "draft4/fp16/FI/1800": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "draft4/fp16/FI/1545": [
+   [
+    "edit",
+    1
+   ],
+   [
+    "edit",
+    16
+   ],
+   [
+    "chat",
+    1
+   ],
+   [
+    "chat",
+    16
+   ],
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    1
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ]
+ },
+ "eco": {
+  "draft2/fp8/FI/1545": [
+   [
+    "long",
+    16
+   ]
+  ],
+  "draft2/fp16/FI/1545": [
+   [
+    "long",
+    16
+   ]
+  ],
+  "none/fp16/Triton/default": [
+   [
+    "long",
+    16
+   ],
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "ngram4/fp8/FI/1545": [
+   [
+    "repo_qa",
+    16
+   ]
+  ],
+  "ngram4/fp16/FI/1545": [
+   [
+    "repo_qa",
+    16
+   ]
+  ]
+ },
+ "eco_systems": [
+  {
+   "mix": "M1 edit-heavy",
+   "B": 1,
+   "mode": "eco",
+   "target": 1.2,
+   "P_host": 0.0,
+   "choices": {
+    "policy_eco": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1545",
+     "long": "draft2/fp8/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    }
+   }
+  },
+  {
+   "mix": "M1 edit-heavy",
+   "B": 16,
+   "mode": "eco",
+   "target": 1.2,
+   "P_host": 0.0,
+   "choices": {
+    "policy_eco": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1545",
+     "long": "draft2/fp8/FI/1545",
+     "repo_qa": "ngram4/fp8/FI/1545"
+    }
+   }
+  },
+  {
+   "mix": "M2 coding assistant",
+   "B": 1,
+   "mode": "eco",
+   "target": 1.2,
+   "P_host": 0.0,
+   "choices": {
+    "policy_eco": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1545",
+     "long": "draft2/fp8/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    }
+   }
+  },
+  {
+   "mix": "M2 coding assistant",
+   "B": 16,
+   "mode": "eco",
+   "target": 1.2,
+   "P_host": 0.0,
+   "choices": {
+    "policy_eco": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1545",
+     "long": "draft2/fp8/FI/1545",
+     "repo_qa": "ngram4/fp8/FI/1545"
+    }
+   }
+  },
+  {
+   "mix": "M3 even",
+   "B": 1,
+   "mode": "eco",
+   "target": 1.2,
+   "P_host": 0.0,
+   "choices": {
+    "policy_eco": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1545",
+     "long": "draft2/fp8/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    }
+   }
+  },
+  {
+   "mix": "M3 even",
+   "B": 16,
+   "mode": "eco",
+   "target": 1.2,
+   "P_host": 0.0,
+   "choices": {
+    "policy_eco": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1545",
+     "long": "draft2/fp8/FI/1545",
+     "repo_qa": "ngram4/fp8/FI/1545"
+    }
+   }
+  },
+  {
+   "mix": "M4 long-context-heavy",
+   "B": 1,
+   "mode": "eco",
+   "target": 1.2,
+   "P_host": 0.0,
+   "choices": {
+    "policy_eco": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1545",
+     "long": "draft2/fp8/FI/1545",
+     "repo_qa": "ngram4/fp16/FI/1545"
+    }
+   }
+  },
+  {
+   "mix": "M4 long-context-heavy",
+   "B": 16,
+   "mode": "eco",
+   "target": 1.2,
+   "P_host": 0.0,
+   "choices": {
+    "policy_eco": {
+     "edit": "ngram8/fp16/Triton/1800",
+     "chat": "draft2/fp16/Triton/1545",
+     "long": "draft2/fp8/FI/1545",
+     "repo_qa": "ngram4/fp8/FI/1545"
+    }
+   }
+  }
+ ],
+ "predictions": {
+  "edit|1|none/fp16/Triton/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "edit|16|none/fp16/Triton/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "chat|1|none/fp16/Triton/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "chat|16|none/fp16/Triton/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "long|16|none/fp16/Triton/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "repo_qa|1|none/fp16/Triton/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "repo_qa|16|none/fp16/Triton/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "edit|1|none/fp16/Triton/1800": {
+   "J_ratio": 0.8600734772992116,
+   "latency_ratio": 1.0758996648291703
+  },
+  "edit|16|none/fp16/Triton/1800": {
+   "J_ratio": 0.8576201386050492,
+   "latency_ratio": 1.075523313689554
+  },
+  "chat|1|none/fp16/Triton/1800": {
+   "J_ratio": 0.8605703528875566,
+   "latency_ratio": 1.0754145219543223
+  },
+  "chat|16|none/fp16/Triton/1800": {
+   "J_ratio": 0.8596966851459974,
+   "latency_ratio": 1.0753876341680209
+  },
+  "long|16|none/fp16/Triton/1800": {
+   "J_ratio": 0.8289497912650201,
+   "latency_ratio": 1.0430352887706023
+  },
+  "repo_qa|1|none/fp16/Triton/1800": {
+   "J_ratio": 0.7932751737291706,
+   "latency_ratio": 1.1553256594147014
+  },
+  "repo_qa|16|none/fp16/Triton/1800": {
+   "J_ratio": 0.7848447478876035,
+   "latency_ratio": 1.123601430321213
+  },
+  "edit|1|none/fp16/Triton/1545": {
+   "J_ratio": 0.8663143009422072,
+   "latency_ratio": 1.2231394988639266
+  },
+  "edit|16|none/fp16/Triton/1545": {
+   "J_ratio": 0.8632129813547631,
+   "latency_ratio": 1.222665615337766
+  },
+  "chat|1|none/fp16/Triton/1545": {
+   "J_ratio": 0.8669424123392695,
+   "latency_ratio": 1.2225286299385423
+  },
+  "chat|16|none/fp16/Triton/1545": {
+   "J_ratio": 0.8658379896656847,
+   "latency_ratio": 1.2224947741117835
+  },
+  "long|16|none/fp16/Triton/1545": {
+   "J_ratio": 0.8091326140884256,
+   "latency_ratio": 1.178638142339734
+  },
+  "repo_qa|1|none/fp16/Triton/1545": {
+   "J_ratio": 0.7777695085992814,
+   "latency_ratio": 1.3218589679146346
+  },
+  "repo_qa|16|none/fp16/Triton/1545": {
+   "J_ratio": 0.7703579551405295,
+   "latency_ratio": 1.281396279480758
+  },
+  "edit|1|none/fp16/FI/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "edit|16|none/fp16/FI/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "chat|1|none/fp16/FI/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "chat|16|none/fp16/FI/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "long|16|none/fp16/FI/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "repo_qa|1|none/fp16/FI/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "repo_qa|16|none/fp16/FI/default": {
+   "J_ratio": 1.0,
+   "latency_ratio": 1.0
+  },
+  "edit|1|none/fp16/FI/1800": {
+   "J_ratio": 0.8600734772992116,
+   "latency_ratio": 1.0758996648291703
+  },
+  "edit|16|none/fp16/FI/1800": {
+   "J_ratio": 0.8576201386050492,
+   "latency_ratio": 1.075523313689554
+  },
+  "chat|1|none/fp16/FI/1800": {
+   "J_ratio": 0.8605703528875566,
+   "latency_ratio": 1.0754145219543223
+  },
+  "chat|16|none/fp16/FI/1800": {
+   "J_ratio": 0.8596966851459974,
+   "latency_ratio": 1.0753876341680209
+  },
+  "long|16|none/fp16/FI/1800": {
+   "J_ratio": 0.8289497912650201,
+   "latency_ratio": 1.0430352887706023
+  },
+  "repo_qa|1|none/fp16/FI/1800": {
+   "J_ratio": 0.7932751737291706,
+   "latency_ratio": 1.1553256594147014
+  },
+  "repo_qa|16|none/fp16/FI/1800": {
+   "J_ratio": 0.7848447478876035,
+   "latency_ratio": 1.123601430321213
+  },
+  "edit|1|none/fp16/FI/1545": {
+   "J_ratio": 0.8663143009422072,
+   "latency_ratio": 1.2231394988639266
+  },
+  "edit|16|none/fp16/FI/1545": {
+   "J_ratio": 0.8632129813547631,
+   "latency_ratio": 1.222665615337766
+  },
+  "chat|1|none/fp16/FI/1545": {
+   "J_ratio": 0.8669424123392695,
+   "latency_ratio": 1.2225286299385423
+  },
+  "chat|16|none/fp16/FI/1545": {
+   "J_ratio": 0.8658379896656847,
+   "latency_ratio": 1.2224947741117835
+  },
+  "long|16|none/fp16/FI/1545": {
+   "J_ratio": 0.8091326140884256,
+   "latency_ratio": 1.178638142339734
+  },
+  "repo_qa|1|none/fp16/FI/1545": {
+   "J_ratio": 0.7777695085992814,
+   "latency_ratio": 1.3218589679146346
+  },
+  "repo_qa|16|none/fp16/FI/1545": {
+   "J_ratio": 0.7703579551405295,
+   "latency_ratio": 1.281396279480758
+  },
+  "edit|1|ngram4/fp16/Triton/default": {
+   "J_ratio": 0.36147544478424365,
+   "latency_ratio": 0.4172567794977981
+  },
+  "edit|16|ngram4/fp16/Triton/default": {
+   "J_ratio": 0.4698365488882117,
+   "latency_ratio": 0.46732719605068973
+  },
+  "chat|1|ngram4/fp16/Triton/default": {
+   "J_ratio": 1.0234874326829766,
+   "latency_ratio": 1.1914219062413445
+  },
+  "chat|16|ngram4/fp16/Triton/default": {
+   "J_ratio": 1.2827054803167517,
+   "latency_ratio": 1.3392609129730646
+  },
+  "long|16|ngram4/fp16/Triton/default": {
+   "J_ratio": 1.188982669143878,
+   "latency_ratio": 1.6251748673221256
+  },
+  "repo_qa|1|ngram4/fp16/Triton/default": {
+   "J_ratio": 0.9922149668091415,
+   "latency_ratio": 1.1842964953987627
+  },
+  "repo_qa|16|ngram4/fp16/Triton/default": {
+   "J_ratio": 1.014775076699848,
+   "latency_ratio": 1.3620744276529597
+  },
+  "edit|1|ngram4/fp16/Triton/1800": {
+   "J_ratio": 0.3060366032992872,
+   "latency_ratio": 0.4585035198144314
+  },
+  "edit|16|ngram4/fp16/Triton/1800": {
+   "J_ratio": 0.3958589855700405,
+   "latency_ratio": 0.5131406186629895
+  },
+  "chat|1|ngram4/fp16/Triton/1800": {
+   "J_ratio": 0.8678400082650034,
+   "latency_ratio": 1.3078615662210955
+  },
+  "chat|16|ngram4/fp16/Triton/1800": {
+   "J_ratio": 1.086920025245948,
+   "latency_ratio": 1.4701163700637063
+  },
+  "long|16|ngram4/fp16/Triton/1800": {
+   "J_ratio": 0.9856069354045441,
+   "latency_ratio": 1.6951147370400588
+  },
+  "repo_qa|1|ngram4/fp16/Triton/1800": {
+   "J_ratio": 0.786608737471501,
+   "latency_ratio": 1.3475534077123599
+  },
+  "repo_qa|16|ngram4/fp16/Triton/1800": {
+   "J_ratio": 0.7968291668665353,
+   "latency_ratio": 1.5012578355246686
+  },
+  "edit|1|ngram4/fp16/Triton/1545": {
+   "J_ratio": 0.3076913440854076,
+   "latency_ratio": 0.5174022199447237
+  },
+  "edit|16|ngram4/fp16/Triton/1545": {
+   "J_ratio": 0.39744618539652343,
+   "latency_ratio": 0.5789739147184023
+  },
+  "chat|1|ngram4/fp16/Triton/1545": {
+   "J_ratio": 0.8729137060582951,
+   "latency_ratio": 1.4755746734499837
+  },
+  "chat|16|ngram4/fp16/Triton/1545": {
+   "J_ratio": 1.0930681346799365,
+   "latency_ratio": 1.658628963156495
+  },
+  "long|16|ngram4/fp16/Triton/1545": {
+   "J_ratio": 0.9620446551902198,
+   "latency_ratio": 1.9154930865977744
+  },
+  "repo_qa|1|ngram4/fp16/Triton/1545": {
+   "J_ratio": 0.771283096357846,
+   "latency_ratio": 1.5390778468911555
+  },
+  "repo_qa|16|ngram4/fp16/Triton/1545": {
+   "J_ratio": 0.7820814047412753,
+   "latency_ratio": 1.7081510102783652
+  },
+  "edit|1|ngram4/fp16/FI/default": {
+   "J_ratio": 0.36147544478424365,
+   "latency_ratio": 0.4172567794977981
+  },
+  "chat|1|ngram4/fp16/FI/default": {
+   "J_ratio": 1.0234874326829766,
+   "latency_ratio": 1.1914219062413445
+  },
+  "repo_qa|1|ngram4/fp16/FI/default": {
+   "J_ratio": 0.9260872942218513,
+   "latency_ratio": 0.8420591443730125
+  },
+  "edit|16|ngram4/fp16/FI/1800": {
+   "J_ratio": 0.3958589855700405,
+   "latency_ratio": 0.5131406186629895
+  },
+  "chat|16|ngram4/fp16/FI/1800": {
+   "J_ratio": 1.086920025245948,
+   "latency_ratio": 1.4701163700637063
+  },
+  "edit|1|ngram4/fp16/FI/1545": {
+   "J_ratio": 0.3076913440854076,
+   "latency_ratio": 0.5174022199447237
+  },
+  "edit|16|ngram4/fp16/FI/1545": {
+   "J_ratio": 0.39744618539652343,
+   "latency_ratio": 0.5789739147184023
+  },
+  "chat|1|ngram4/fp16/FI/1545": {
+   "J_ratio": 0.8729137060582951,
+   "latency_ratio": 1.4755746734499837
+  },
+  "chat|16|ngram4/fp16/FI/1545": {
+   "J_ratio": 1.0930681346799365,
+   "latency_ratio": 1.658628963156495
+  },
+  "long|16|ngram4/fp16/FI/1545": {
+   "J_ratio": 0.6697778622858642,
+   "latency_ratio": 0.8187728998844377
+  },
+  "edit|1|ngram8/fp16/Triton/default": {
+   "J_ratio": 0.2787367698856336,
+   "latency_ratio": 0.3117610613674515
+  },
+  "edit|16|ngram8/fp16/Triton/default": {
+   "J_ratio": 0.3997566296974405,
+   "latency_ratio": 0.3571941649691849
+  },
+  "chat|1|ngram8/fp16/Triton/default": {
+   "J_ratio": 1.0618814313283,
+   "latency_ratio": 1.2018509066461658
+  },
+  "chat|16|ngram8/fp16/Triton/default": {
+   "J_ratio": 1.452625177786837,
+   "latency_ratio": 1.384967421616509
+  },
+  "long|16|ngram8/fp16/Triton/default": {
+   "J_ratio": 1.303040413308536,
+   "latency_ratio": 1.6245703435925367
+  },
+  "repo_qa|1|ngram8/fp16/Triton/default": {
+   "J_ratio": 0.992852889114978,
+   "latency_ratio": 1.1694093428324848
+  },
+  "repo_qa|16|ngram8/fp16/Triton/default": {
+   "J_ratio": 1.020261654509608,
+   "latency_ratio": 1.3617243134771755
+  },
+  "chat|1|ngram8/fp16/Triton/1800": {
+   "J_ratio": 0.9003980315481712,
+   "latency_ratio": 1.319309130023978
+  },
+  "chat|16|ngram8/fp16/Triton/1800": {
+   "J_ratio": 1.2310115411520086,
+   "latency_ratio": 1.5202868709355777
+  },
+  "long|16|ngram8/fp16/Triton/1800": {
+   "J_ratio": 1.0801550786219964,
+   "latency_ratio": 1.694484197457198
+  },
+  "repo_qa|1|ngram8/fp16/Triton/1800": {
+   "J_ratio": 0.7871375430337675,
+   "latency_ratio": 1.3320255822364202
+  },
+  "repo_qa|16|ngram8/fp16/Triton/1800": {
+   "J_ratio": 0.8013772643966951,
+   "latency_ratio": 1.5008926540842267
+  },
+  "edit|1|ngram8/fp16/Triton/1545": {
+   "J_ratio": 0.23711719888057103,
+   "latency_ratio": 0.38675516865427995
+  },
+  "edit|16|ngram8/fp16/Triton/1545": {
+   "J_ratio": 0.3376696613106175,
+   "latency_ratio": 0.4425839643443079
+  },
+  "chat|1|ngram8/fp16/Triton/1545": {
+   "J_ratio": 0.9056628845858675,
+   "latency_ratio": 1.4884900616282342
+  },
+  "chat|16|ngram8/fp16/Triton/1545": {
+   "J_ratio": 1.238005643252692,
+   "latency_ratio": 1.71523240341811
+  },
+  "long|16|ngram8/fp16/Triton/1545": {
+   "J_ratio": 1.0543324958831983,
+   "latency_ratio": 1.9147805718721314
+  },
+  "repo_qa|1|ngram8/fp16/Triton/1545": {
+   "J_ratio": 0.7717992601007531,
+   "latency_ratio": 1.5215312810457093
+  },
+  "repo_qa|16|ngram8/fp16/Triton/1545": {
+   "J_ratio": 0.7865207737868858,
+   "latency_ratio": 1.7077383523566119
+  },
+  "edit|1|ngram8/fp16/FI/default": {
+   "J_ratio": 0.2787367698856336,
+   "latency_ratio": 0.3117610613674515
+  },
+  "edit|16|ngram8/fp16/FI/default": {
+   "J_ratio": 0.3997566296974405,
+   "latency_ratio": 0.3571941649691849
+  },
+  "chat|1|ngram8/fp16/FI/default": {
+   "J_ratio": 1.0618814313283,
+   "latency_ratio": 1.2018509066461658
+  },
+  "chat|16|ngram8/fp16/FI/default": {
+   "J_ratio": 1.452625177786837,
+   "latency_ratio": 1.384967421616509
+  },
+  "long|16|ngram8/fp16/FI/default": {
+   "J_ratio": 0.9071799503166686,
+   "latency_ratio": 0.6944186750640209
+  },
+  "repo_qa|1|ngram8/fp16/FI/default": {
+   "J_ratio": 0.9265314173049147,
+   "latency_ratio": 0.8356956669149114
+  },
+  "repo_qa|16|ngram8/fp16/FI/default": {
+   "J_ratio": 1.0012193768640236,
+   "latency_ratio": 0.8230204233872086
+  },
+  "chat|16|ngram8/fp16/FI/1800": {
+   "J_ratio": 1.2310115411520086,
+   "latency_ratio": 1.5202868709355777
+  },
+  "repo_qa|16|ngram8/fp16/FI/1800": {
+   "J_ratio": 0.7855921723171774,
+   "latency_ratio": 0.9390054865223912
+  },
+  "edit|1|ngram8/fp16/FI/1545": {
+   "J_ratio": 0.23711719888057103,
+   "latency_ratio": 0.38675516865427995
+  },
+  "edit|16|ngram8/fp16/FI/1545": {
+   "J_ratio": 0.3376696613106175,
+   "latency_ratio": 0.4425839643443079
+  },
+  "chat|1|ngram8/fp16/FI/1545": {
+   "J_ratio": 0.9056628845858675,
+   "latency_ratio": 1.4884900616282342
+  },
+  "chat|16|ngram8/fp16/FI/1545": {
+   "J_ratio": 1.238005643252692,
+   "latency_ratio": 1.71523240341811
+  },
+  "long|16|ngram8/fp16/FI/1545": {
+   "J_ratio": 0.7340288846483342,
+   "latency_ratio": 0.818468337183477
+  },
+  "repo_qa|1|ngram8/fp16/FI/1545": {
+   "J_ratio": 0.7181363942448845,
+   "latency_ratio": 1.1282036139888567
+  },
+  "repo_qa|16|ngram8/fp16/FI/1545": {
+   "J_ratio": 0.7711130458973167,
+   "latency_ratio": 1.072801400069785
+  },
+  "edit|1|draft2/fp16/Triton/default": {
+   "J_ratio": 0.6074178434452929,
+   "latency_ratio": 0.7779117996202424
+  },
+  "edit|16|draft2/fp16/Triton/default": {
+   "J_ratio": 0.6802448068916082,
+   "latency_ratio": 0.7729502824781318
+  },
+  "chat|1|draft2/fp16/Triton/default": {
+   "J_ratio": 0.8043285162753474,
+   "latency_ratio": 1.0359237996193298
+  },
+  "chat|16|draft2/fp16/Triton/default": {
+   "J_ratio": 0.8832362733615015,
+   "latency_ratio": 1.0300133758106373
+  },
+  "long|16|draft2/fp16/Triton/default": {
+   "J_ratio": 1.1487704513742465,
+   "latency_ratio": 1.7056799593354475
+  },
+  "repo_qa|1|draft2/fp16/Triton/default": {
+   "J_ratio": 1.1555919488865949,
+   "latency_ratio": 1.295810956435728
+  },
+  "repo_qa|16|draft2/fp16/Triton/default": {
+   "J_ratio": 1.1852722299572882,
+   "latency_ratio": 1.4086995187074491
+  },
+  "edit|1|draft2/fp16/Triton/1800": {
+   "J_ratio": 0.48590437990055974,
+   "latency_ratio": 0.8002539359637333
+  },
+  "edit|16|draft2/fp16/Triton/1800": {
+   "J_ratio": 0.5435246350545028,
+   "latency_ratio": 0.7946658600192388
+  },
+  "long|16|draft2/fp16/Triton/1800": {
+   "J_ratio": 0.9522730258781046,
+   "latency_ratio": 1.7790843889356782
+  },
+  "repo_qa|1|draft2/fp16/Triton/1800": {
+   "J_ratio": 0.9155777661105124,
+   "latency_ratio": 1.463866925782149
+  },
+  "repo_qa|16|draft2/fp16/Triton/1800": {
+   "J_ratio": 0.9301733285492906,
+   "latency_ratio": 1.5498894508366439
+  },
+  "edit|1|draft2/fp16/Triton/1545": {
+   "J_ratio": 0.4774519983861537,
+   "latency_ratio": 0.8583288016348894
+  },
+  "edit|16|draft2/fp16/Triton/1545": {
+   "J_ratio": 0.5340477308180895,
+   "latency_ratio": 0.8521028788400429
+  },
+  "long|16|draft2/fp16/Triton/1545": {
+   "J_ratio": 0.9172009203102857,
+   "latency_ratio": 1.8419231690109752
+  },
+  "repo_qa|1|draft2/fp16/Triton/1545": {
+   "J_ratio": 0.8952074840219636,
+   "latency_ratio": 1.6004657079931552
+  },
+  "repo_qa|16|draft2/fp16/Triton/1545": {
+   "J_ratio": 0.9124203714770472,
+   "latency_ratio": 1.6655424743389473
+  },
+  "edit|1|draft2/fp16/FI/default": {
+   "J_ratio": 0.6074178434452929,
+   "latency_ratio": 0.7779117996202424
+  },
+  "edit|16|draft2/fp16/FI/default": {
+   "J_ratio": 0.6802448068916082,
+   "latency_ratio": 0.7729502824781318
+  },
+  "chat|1|draft2/fp16/FI/default": {
+   "J_ratio": 0.8043285162753474,
+   "latency_ratio": 1.0359237996193298
+  },
+  "chat|16|draft2/fp16/FI/default": {
+   "J_ratio": 0.8832362733615015,
+   "latency_ratio": 1.0300133758106373
+  },
+  "long|16|draft2/fp16/FI/default": {
+   "J_ratio": 0.780175166096038,
+   "latency_ratio": 0.7929369431875093
+  },
+  "repo_qa|1|draft2/fp16/FI/default": {
+   "J_ratio": 1.0780800326208884,
+   "latency_ratio": 0.9162750130592019
+  },
+  "repo_qa|16|draft2/fp16/FI/default": {
+   "J_ratio": 1.1675415030539924,
+   "latency_ratio": 0.8800779722566408
+  },
+  "edit|1|draft2/fp16/FI/1800": {
+   "J_ratio": 0.48590437990055974,
+   "latency_ratio": 0.8002539359637333
+  },
+  "repo_qa|1|draft2/fp16/FI/1800": {
+   "J_ratio": 0.8513242793015033,
+   "latency_ratio": 1.067997543483591
+  },
+  "edit|16|draft2/fp16/FI/1545": {
+   "J_ratio": 0.5340477308180895,
+   "latency_ratio": 0.8521028788400429
+  },
+  "chat|16|draft2/fp16/FI/1545": {
+   "J_ratio": 0.6942249240507437,
+   "latency_ratio": 1.1350828727876865
+  },
+  "repo_qa|16|draft2/fp16/FI/1545": {
+   "J_ratio": 0.8982638104216871,
+   "latency_ratio": 1.0946966549242003
+  },
+  "edit|1|draft4/fp16/Triton/default": {
+   "J_ratio": 0.5950399536741456,
+   "latency_ratio": 0.9240685879357216
+  },
+  "edit|16|draft4/fp16/Triton/default": {
+   "J_ratio": 0.6649061844537387,
+   "latency_ratio": 0.8754173972332332
+  },
+  "chat|1|draft4/fp16/Triton/default": {
+   "J_ratio": 1.0097913677884145,
+   "latency_ratio": 1.578932307135382
+  },
+  "chat|16|draft4/fp16/Triton/default": {
+   "J_ratio": 1.1015779571657676,
+   "latency_ratio": 1.4960963433185435
+  },
+  "long|16|draft4/fp16/Triton/default": {
+   "J_ratio": 1.2365085577495734,
+   "latency_ratio": 2.1312944908769467
+  },
+  "repo_qa|1|draft4/fp16/Triton/default": {
+   "J_ratio": 1.174978119264562,
+   "latency_ratio": 1.5165854274107347
+  },
+  "repo_qa|16|draft4/fp16/Triton/default": {
+   "J_ratio": 1.189492740813739,
+   "latency_ratio": 1.6551971723459593
+  },
+  "edit|1|draft4/fp16/Triton/1800": {
+   "J_ratio": 0.47599948238869616,
+   "latency_ratio": 0.9504679880105733
+  },
+  "edit|16|draft4/fp16/Triton/1800": {
+   "J_ratio": 0.5312505329232649,
+   "latency_ratio": 0.8999774277289008
+  },
+  "chat|1|draft4/fp16/Triton/1800": {
+   "J_ratio": 0.8080202207379363,
+   "latency_ratio": 1.6228803714482805
+  },
+  "chat|16|draft4/fp16/Triton/1800": {
+   "J_ratio": 0.8812348671262216,
+   "latency_ratio": 1.5377099853211882
+  },
+  "long|16|draft4/fp16/Triton/1800": {
+   "J_ratio": 1.02500351084392,
+   "latency_ratio": 2.22301536474703
+  },
+  "repo_qa|1|draft4/fp16/Triton/1800": {
+   "J_ratio": 0.9316479279987565,
+   "latency_ratio": 1.6941424898687423
+  },
+  "repo_qa|16|draft4/fp16/Triton/1800": {
+   "J_ratio": 0.9336719201427772,
+   "latency_ratio": 1.8069952021807634
+  },
+  "edit|1|draft4/fp16/Triton/1545": {
+   "J_ratio": 0.46771928682720443,
+   "latency_ratio": 1.019376560493111
+  },
+  "edit|16|draft4/fp16/Triton/1545": {
+   "J_ratio": 0.5219870007049975,
+   "latency_ratio": 0.9650097056673916
+  },
+  "chat|1|draft4/fp16/Triton/1545": {
+   "J_ratio": 0.7939728321804973,
+   "latency_ratio": 1.7399818253170556
+  },
+  "chat|16|draft4/fp16/Triton/1545": {
+   "J_ratio": 0.8659065813487187,
+   "latency_ratio": 1.6486520215371603
+  },
+  "long|16|draft4/fp16/Triton/1545": {
+   "J_ratio": 0.9872527499142444,
+   "latency_ratio": 2.301534166034986
+  },
+  "repo_qa|1|draft4/fp16/Triton/1545": {
+   "J_ratio": 0.9106857837037602,
+   "latency_ratio": 1.8388748016741536
+  },
+  "repo_qa|16|draft4/fp16/Triton/1545": {
+   "J_ratio": 0.9157901103461881,
+   "latency_ratio": 1.9317294204061974
+  },
+  "edit|1|draft4/fp16/FI/default": {
+   "J_ratio": 0.5950399536741456,
+   "latency_ratio": 0.9240685879357216
+  },
+  "edit|16|draft4/fp16/FI/default": {
+   "J_ratio": 0.6649061844537387,
+   "latency_ratio": 0.8754173972332332
+  },
+  "chat|1|draft4/fp16/FI/default": {
+   "J_ratio": 1.0097913677884145,
+   "latency_ratio": 1.578932307135382
+  },
+  "chat|16|draft4/fp16/FI/default": {
+   "J_ratio": 1.1015779571657676,
+   "latency_ratio": 1.4960963433185435
+  },
+  "long|16|draft4/fp16/FI/default": {
+   "J_ratio": 0.839761562692883,
+   "latency_ratio": 0.9907967373239122
+  },
+  "repo_qa|1|draft4/fp16/FI/default": {
+   "J_ratio": 1.0912459429004429,
+   "latency_ratio": 1.0189087065552354
+  },
+  "repo_qa|16|draft4/fp16/FI/default": {
+   "J_ratio": 1.170407817864321,
+   "latency_ratio": 0.9946698656005513
+  },
+  "edit|1|draft4/fp16/FI/1800": {
+   "J_ratio": 0.47599948238869616,
+   "latency_ratio": 0.9504679880105733
+  },
+  "edit|16|draft4/fp16/FI/1800": {
+   "J_ratio": 0.5312505329232649,
+   "latency_ratio": 0.8999774277289008
+  },
+  "chat|1|draft4/fp16/FI/1800": {
+   "J_ratio": 0.8080202207379363,
+   "latency_ratio": 1.6228803714482805
+  },
+  "chat|16|draft4/fp16/FI/1800": {
+   "J_ratio": 0.8812348671262216,
+   "latency_ratio": 1.5377099853211882
+  },
+  "long|16|draft4/fp16/FI/1800": {
+   "J_ratio": 0.6961201721066524,
+   "latency_ratio": 1.0334359610276174
+  },
+  "repo_qa|1|draft4/fp16/FI/1800": {
+   "J_ratio": 0.862238157879554,
+   "latency_ratio": 1.17504810761682
+  },
+  "repo_qa|16|draft4/fp16/FI/1800": {
+   "J_ratio": 0.917851477247548,
+   "latency_ratio": 1.118041912048698
+  },
+  "edit|1|draft4/fp16/FI/1545": {
+   "J_ratio": 0.46771928682720443,
+   "latency_ratio": 1.019376560493111
+  },
+  "edit|16|draft4/fp16/FI/1545": {
+   "J_ratio": 0.5219870007049975,
+   "latency_ratio": 0.9650097056673916
+  },
+  "chat|1|draft4/fp16/FI/1545": {
+   "J_ratio": 0.7939728321804973,
+   "latency_ratio": 1.7399818253170556
+  },
+  "chat|16|draft4/fp16/FI/1545": {
+   "J_ratio": 0.8659065813487187,
+   "latency_ratio": 1.6486520215371603
+  },
+  "long|16|draft4/fp16/FI/1545": {
+   "J_ratio": 0.6704821465608801,
+   "latency_ratio": 1.0699378017951415
+  },
+  "repo_qa|1|draft4/fp16/FI/1545": {
+   "J_ratio": 0.8438323674021134,
+   "latency_ratio": 1.3014455624994716
+  },
+  "repo_qa|16|draft4/fp16/FI/1545": {
+   "J_ratio": 0.9005523325357326,
+   "latency_ratio": 1.2184417116540798
+  },
+  "long|16|draft2/fp8/FI/1545": {
+   "J_ratio": 0.4642654267772117,
+   "latency_ratio": 0.6185441877866946
+  },
+  "long|16|draft2/fp16/FI/1545": {
+   "J_ratio": 0.622907195680815,
+   "latency_ratio": 0.8562737219418651
+  },
+  "repo_qa|16|ngram4/fp8/FI/1545": {
+   "J_ratio": 0.6950405257337599,
+   "latency_ratio": 0.9388738065566206
+  },
+  "repo_qa|16|ngram4/fp16/FI/1545": {
+   "J_ratio": 0.7680223462159395,
+   "latency_ratio": 1.0729777897031478
+  }
+ },
+ "note": "Second Eval 3 session, frozen before it runs. grid: lever combination -> cells not measured in the first session (stock: all). eco: eco-mode choices with FP16 twins and stock. Model not refitted."
+}

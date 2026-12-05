@@ -1,0 +1,18 @@
+{
+ "ncu": "/usr/local/cuda/bin/ncu",
+ "nsys": "/usr/local/bin/nsys",
+ "ncu_ok": true,
+ "nsys_ok": true,
+ "ncu_check": "ess 3264\n[3264] python3.12@127.0.0.1\n  void vectorized_elementwise_kernel<4, FillFunctor<float>, array<char *, 1>>(int, T2, T3) (1, 1, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 12.0\n    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.\n    Section: Command line profiler metrics\n    ---------------------- ----------- ------------\n    Metric Name            Metric Unit Metric Value\n    ---------------------- ----------- ------------\n    gpu__time_duration.sum          us         1.76\n    ---------------------- ----------- ------------",
+ "ncu_version": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2025 NVIDIA Corporation\nVersion 2025.3.1.0 (build 36398880) (public-release)",
+ "nsys_check": "Generating SQLite file /content/out/s5p/nsys_smoke.sqlite from /content/out/s5p/nsys_smoke.nsys-rep\nProcessing [/content/out/s5p/nsys_smoke.sqlite] with [/opt/nvidia/nsight-compute/2025.3.1/host/target-linux-x64/reports/cuda_gpu_kern_sum.py] to [/content/out/s5p/nsys_smoke_cuda_gpu_kern_sum.csv]... PROCESSED",
+ "nsys_version": "NVIDIA Nsight Systems version 2025.3.1.0",
+ "draft_spec": {
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "num_speculative_tokens": 2
+ },
+ "flashinfer_spec_ok": true,
+ "kv_scales_ok": false,
+ "kv_scales_note": null,
+ "e2b_backend": "TRITON_ATTN"
+}

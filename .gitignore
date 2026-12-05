@@ -9,3 +9,21 @@ results/rtxpro5000/runs/baseline_3b_fp16_rtxpro5000_v2/profiles/nsys_baseline.ns
 *.json.probe
 # Eval 2 Nsight Compute reports (120-160 MB, over the GitHub file limit); per-kernel metrics are committed as *_raw.csv
 results/rtxpro6000_g4_eval2/s5c/profiles/*.ncu-rep
+# LaTeX build files (scoped: results/ keeps its *.log and *.out run logs)
+docs/**/*.aux
+docs/**/*.log
+docs/**/*.out
+docs/**/*.fls
+docs/**/*.fdb_latexmk
+docs/**/*.synctex.gz
+docs/**/*.toc
+slides/**/*.aux
+slides/**/*.log
+slides/**/*.out
+slides/**/*.fls
+slides/**/*.fdb_latexmk
+slides/**/*.nav
+slides/**/*.snm
+slides/**/*.toc
+slides/**/*.vrb
+slides/**/*.synctex.gz

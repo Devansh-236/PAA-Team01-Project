@@ -1,0 +1,11 @@
+{
+ "vllm": "0.32.0",
+ "torch": "2.13.0+cu132",
+ "torch_cuda": "13.2",
+ "pinned_stack": true,
+ "flashinfer-python": "0.7.0.post1",
+ "transformers": "5.19.0",
+ "nvidia-ml-py": "13.615.71",
+ "triton": "3.7.1",
+ "datasets": "5.2.0"
+}

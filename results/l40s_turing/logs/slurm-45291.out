@@ -5,13 +5,13 @@ SLURM_JOB_GPUS = 0
 ==========================================
 job 45291 on node13 | CUDA_VISIBLE_DEVICES=0 | Fri Oct 16 02:09:58 AM IST 2026
 GPU 0: NVIDIA L40S (UUID: GPU-57be09b6-395c-8b67-e191-d3906b3c8fc6)
-[NbConvertApp] Converting notebook /home/cs3.406-a/team01_PAA/baseline_l40s.ipynb to notebook
+[NbConvertApp] Converting notebook /home/<user>/team01_PAA/baseline_l40s.ipynb to notebook
 [IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
-[NbConvertApp] Writing 99825 bytes to /home/cs3.406-a/team01_PAA/baseline_l40s_executed.ipynb
+[NbConvertApp] Writing 99825 bytes to /home/<user>/team01_PAA/baseline_l40s_executed.ipynb
 finished Fri Oct 16 03:39:26 AM IST 2026
 ```
 ========================== BASELINE RUN STATUS ==========================
-run: /home/cs3.406-a/team01_PAA/runs/baseline_3b_fp16_l40s_v1
+run: /home/<user>/team01_PAA/runs/baseline_3b_fp16_l40s_v1
 this session: 89 min used, 391 min left in slot
 repeats complete: 5/5
   install      ok               24.7 min

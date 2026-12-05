@@ -1,6 +1,6 @@
 # Eval 2 experiment design
 
-The design written before the Eval 2 GPU run (2026-11-17): why each experiment was chosen, the decisions taken, the planned run order and budget, and the risks. It is kept as written. What actually happened is in [PROJECT_HANDOFF.md](../../PROJECT_HANDOFF.md), and every change from this plan (moved thresholds, mid-run additions, the dropped E5) is listed in [ERRATA.md](ERRATA.md). In particular, the predictions were checksummed before the run but first committed after it.
+The design written before the Eval 2 GPU run (2026-11-17): why each experiment was chosen, the decisions taken, the planned run order and budget, and the risks. It is kept as written. What actually happened is in [docs/methodology.md](../methodology.md), and every change from this plan (moved thresholds, mid-run additions, the dropped E5) is listed in [ERRATA.md](ERRATA.md). In particular, the predictions were checksummed before the run but first committed after it.
 
 Team01 · written 2026-11-17 · status: **draft, awaiting team approval**
 

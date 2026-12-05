@@ -1,0 +1,5477 @@
+{
+ "cells": {
+  "chat|1|draft2/fp16/FI/1545": {
+   "J_ratio": {
+    "mean": 0.5982047376645678,
+    "ci95": 0.007006458913463634,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.352323946241069,
+    "ci95": 0.011830122984908984,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.6485875706214689,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.632417776607358,
+    "latency_ratio": 1.141649690461665
+   }
+  },
+  "chat|1|draft2/fp16/FI/1800": {
+   "J_ratio": {
+    "mean": 0.612183745502866,
+    "ci95": 0.014714110895219892,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.2705724405347993,
+    "ci95": 0.02738645932201251,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.6485875706214689,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.6436070191051392,
+    "latency_ratio": 1.0647981287417023
+   }
+  },
+  "chat|1|draft2/fp16/Triton/1545": {
+   "J_ratio": {
+    "mean": 0.5298546097516265,
+    "ci95": 0.02665932969466497,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.0502861157185395,
+    "ci95": 0.1622548357010765,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.6437816544738323,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.632417776607358,
+    "latency_ratio": 1.141649690461665
+   }
+  },
+  "chat|1|draft2/fp16/Triton/1800": {
+   "J_ratio": {
+    "mean": 0.5490803513388025,
+    "ci95": 0.00921155302891309,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.0100885888161748,
+    "ci95": 0.0042417934777901085,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.6437816544738323,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.6436070191051392,
+    "latency_ratio": 1.0647981287417023
+   }
+  },
+  "chat|1|ngram4/fp16/FI/1800": {
+   "J_ratio": {
+    "mean": 0.6999671261905476,
+    "ci95": 0.07466125203760846,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.1099047762003822,
+    "ci95": 0.19529883299301795,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.05280074101268921,
+    "ci95": 0.0023891634279010693,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.8678400082650034,
+    "latency_ratio": 1.3078615662210955
+   }
+  },
+  "chat|1|ngram8/fp16/FI/1800": {
+   "J_ratio": {
+    "mean": 0.7371722630462811,
+    "ci95": 0.0037134747873969237,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.1565283381439777,
+    "ci95": 0.0038829842959650493,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.02857142857142857,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.9003980315481712,
+    "latency_ratio": 1.319309130023978
+   }
+  },
+  "chat|1|none/fp16/Triton/default": {
+   "J_ratio": {
+    "mean": 1.0,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.0,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "accept": null,
+   "pred": {
+    "J_ratio": 1.0,
+    "latency_ratio": 1.0
+   }
+  },
+  "chat|16|draft2/fp16/FI/1800": {
+   "J_ratio": {
+    "mean": 0.7644917549182885,
+    "ci95": 0.08534400589177968,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.3439387288142643,
+    "ci95": 0.04140219927172312,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.6206816059757236,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.7065159093204975,
+    "latency_ratio": 1.0586887099750375
+   }
+  },
+  "chat|16|draft2/fp16/Triton/1545": {
+   "J_ratio": {
+    "mean": 0.6581723340832323,
+    "ci95": 0.09597945288128615,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.0913423679957859,
+    "ci95": 0.17384799742518578,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.6212099821474919,
+    "ci95": 0.0015008762025759755,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.6942249240507437,
+    "latency_ratio": 1.1350828727876865
+   }
+  },
+  "chat|16|draft2/fp16/Triton/1800": {
+   "J_ratio": {
+    "mean": 0.6841374804842947,
+    "ci95": 0.06067846854226668,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.0526230556549472,
+    "ci95": 0.015025522689777481,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.6212099821474919,
+    "ci95": 0.0015008762025759755,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.7065159093204975,
+    "latency_ratio": 1.0586887099750375
+   }
+  },
+  "chat|16|ngram4/fp16/FI/default": {
+   "J_ratio": {
+    "mean": 1.3111205897790217,
+    "ci95": 0.011586538281107306,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.2090608244845513,
+    "ci95": 0.0062030281253006945,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.04383028193662549,
+    "ci95": 3.455551403901662e-05,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 1.2827054803167517,
+    "latency_ratio": 1.3392609129730646
+   }
+  },
+  "chat|16|none/fp16/Triton/default": {
+   "J_ratio": {
+    "mean": 1.0,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.0,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "accept": null,
+   "pred": {
+    "J_ratio": 1.0,
+    "latency_ratio": 1.0
+   }
+  },
+  "edit|1|draft2/fp16/FI/1545": {
+   "J_ratio": {
+    "mean": 0.49465493613056005,
+    "ci95": 0.041258505667260026,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.0450648153987538,
+    "ci95": 0.011318583636223187,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.9710356714628298,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.4774519983861537,
+    "latency_ratio": 0.8583288016348894
+   }
+  },
+  "edit|1|ngram4/fp16/FI/1800": {
+   "J_ratio": {
+    "mean": 0.2880591485445036,
+    "ci95": 0.002843987398316603,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.42809586908205605,
+    "ci95": 0.06356278850614015,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.5574547327837622,
+    "ci95": 0.002909625300799926,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.3060366032992872,
+    "latency_ratio": 0.4585035198144314
+   }
+  },
+  "edit|1|ngram8/fp16/FI/1800": {
+   "J_ratio": {
+    "mean": 0.2303301993582653,
+    "ci95": 0.02049793251375205,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.3353279744128972,
+    "ci95": 0.001482000259717529,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.4207648756660746,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.2358743956935545,
+    "latency_ratio": 0.34270440989496603
+   }
+  },
+  "edit|1|ngram8/fp16/Triton/1800": {
+   "J_ratio": {
+    "mean": 0.2241582120187329,
+    "ci95": 0.019189324155941927,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.3406077093704641,
+    "ci95": 0.0010543064617913698,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.42041694242223693,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.2358743956935545,
+    "latency_ratio": 0.34270440989496603
+   }
+  },
+  "edit|1|none/fp16/Triton/default": {
+   "J_ratio": {
+    "mean": 1.0,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.0,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "accept": null,
+   "pred": {
+    "J_ratio": 1.0,
+    "latency_ratio": 1.0
+   }
+  },
+  "edit|16|draft2/fp16/FI/1800": {
+   "J_ratio": {
+    "mean": 0.5363400138142008,
+    "ci95": 0.06973210541827375,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.9475613195826297,
+    "ci95": 0.024283445227959853,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.9706058563618662,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.5435246350545028,
+    "latency_ratio": 0.7946658600192388
+   }
+  },
+  "edit|16|ngram4/fp16/FI/default": {
+   "J_ratio": {
+    "mean": 0.4286638911591684,
+    "ci95": 0.03616673224432214,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.398677976402261,
+    "ci95": 0.002663950568444619,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.556467498358503,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.4698365488882117,
+    "latency_ratio": 0.46732719605068973
+   }
+  },
+  "edit|16|ngram8/fp16/FI/1800": {
+   "J_ratio": {
+    "mean": 0.29876964495916924,
+    "ci95": 0.03749536373158944,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.3509398693182648,
+    "ci95": 0.003647658796308287,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.4207648756660746,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.3364313739327834,
+    "latency_ratio": 0.39225128592046465
+   }
+  },
+  "edit|16|ngram8/fp16/Triton/1800": {
+   "J_ratio": {
+    "mean": 0.31139303692501924,
+    "ci95": 0.04007965027603851,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.41095627834276277,
+    "ci95": 0.004850815172626763,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.4205825510767532,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.3364313739327834,
+    "latency_ratio": 0.39225128592046465
+   }
+  },
+  "edit|16|none/fp16/Triton/default": {
+   "J_ratio": {
+    "mean": 1.0,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.0,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "accept": null,
+   "pred": {
+    "J_ratio": 1.0,
+    "latency_ratio": 1.0
+   }
+  },
+  "long|16|draft2/fp16/FI/1545": {
+   "J_ratio": {
+    "mean": 0.6316525739131503,
+    "ci95": 0.02347616848953714,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.9257522448656371,
+    "ci95": 0.03415586106126483,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.786099673936975,
+    "ci95": 0.05563728815213417,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.622907195680815,
+    "latency_ratio": 0.8562737219418651
+   }
+  },
+  "long|16|draft2/fp16/FI/1800": {
+   "J_ratio": {
+    "mean": 0.6514885867186939,
+    "ci95": 0.026394585845822858,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.8332653022822787,
+    "ci95": 0.038476986695970855,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.7866482196690011,
+    "ci95": 0.05414497993907096,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.646726041085463,
+    "latency_ratio": 0.8270612135144626
+   }
+  },
+  "long|16|ngram4/fp16/FI/1800": {
+   "J_ratio": {
+    "mean": 0.767206260752935,
+    "ci95": 0.07840555324713344,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.8625038333643721,
+    "ci95": 0.08788855018396655,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.21235855577695134,
+    "ci95": 0.03053479640730484,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.6861819798986899,
+    "latency_ratio": 0.7245727058969942
+   }
+  },
+  "long|16|ngram4/fp16/FI/default": {
+   "J_ratio": {
+    "mean": 0.9281149450082297,
+    "ci95": 0.0757919125282507,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.8067996388814963,
+    "ci95": 0.08990152536442034,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.2125823652293776,
+    "ci95": 0.02861696331670959,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.8277726674513554,
+    "latency_ratio": 0.6946770772741817
+   }
+  },
+  "long|16|ngram8/fp16/FI/1800": {
+   "J_ratio": {
+    "mean": 0.8976929376257691,
+    "ci95": 0.05952262380822657,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.9049930969545623,
+    "ci95": 0.11314572833531417,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.12791403157880335,
+    "ci95": 0.018960708742486346,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.7520066304548138,
+    "latency_ratio": 0.7243031832731002
+   }
+  },
+  "long|16|none/fp16/Triton/default": {
+   "J_ratio": {
+    "mean": 1.0,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.0,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "accept": null,
+   "pred": {
+    "J_ratio": 1.0,
+    "latency_ratio": 1.0
+   }
+  },
+  "repo_qa|1|draft2/fp16/FI/1545": {
+   "J_ratio": {
+    "mean": 0.5865429328989762,
+    "ci95": 0.014692419331711401,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.1385696812701234,
+    "ci95": 0.025682369012859505,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.78,
+    "ci95": 0.049686764166459244,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.8333204457116798,
+    "latency_ratio": 1.1906138810126534
+   }
+  },
+  "repo_qa|1|ngram4/fp16/FI/1545": {
+   "J_ratio": {
+    "mean": 0.5420586132873567,
+    "ci95": 0.02184089665507846,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.0306806848949976,
+    "ci95": 0.020612483153810396,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.08867978466440539,
+    "ci95": 0.009053982125473882,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.7177770397737085,
+    "latency_ratio": 1.1357038512388937
+   }
+  },
+  "repo_qa|1|ngram4/fp16/FI/1800": {
+   "J_ratio": {
+    "mean": 0.5415558181314422,
+    "ci95": 0.041231398342826936,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.8893714550888826,
+    "ci95": 0.07627102195893,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.08867978466440539,
+    "ci95": 0.009053982125473882,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.7317922170834251,
+    "latency_ratio": 0.9905877734571304
+   }
+  },
+  "repo_qa|1|ngram8/fp16/FI/1800": {
+   "J_ratio": {
+    "mean": 0.5495073843377508,
+    "ci95": 0.022996578952133737,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.9111249699033773,
+    "ci95": 0.017117333691248796,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.048022664199814984,
+    "ci95": 0.004736697839621489,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.7321603728204266,
+    "latency_ratio": 0.9839504419090348
+   }
+  },
+  "repo_qa|1|none/fp16/Triton/default": {
+   "J_ratio": {
+    "mean": 1.0,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.0,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "accept": null,
+   "pred": {
+    "J_ratio": 1.0,
+    "latency_ratio": 1.0
+   }
+  },
+  "repo_qa|16|draft2/fp16/FI/1800": {
+   "J_ratio": {
+    "mean": 0.6168504683171873,
+    "ci95": 0.022759165662551806,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.0135448300885237,
+    "ci95": 0.004270756070153961,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.7870230743777895,
+    "ci95": 0.01758737539480946,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.9154754461838265,
+    "latency_ratio": 0.9985185234839622
+   }
+  },
+  "repo_qa|16|ngram4/fp16/FI/1545": {
+   "J_ratio": {
+    "mean": 0.5253747647458459,
+    "ci95": 0.033009168616053484,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.9851492806020349,
+    "ci95": 0.0010601394549384783,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.1745893965154363,
+    "ci95": 0.01205944868802518,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.7680223462159395,
+    "latency_ratio": 1.0729777897031478
+   }
+  },
+  "repo_qa|16|ngram4/fp16/FI/1800": {
+   "J_ratio": {
+    "mean": 0.5248684020758123,
+    "ci95": 0.024038891228645963,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.8538378044507507,
+    "ci95": 0.005549308278023531,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.17442332006409295,
+    "ci95": 0.011102047638779403,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.7824257755966263,
+    "latency_ratio": 0.9391615824483265
+   }
+  },
+  "repo_qa|16|ngram4/fp16/FI/default": {
+   "J_ratio": {
+    "mean": 0.6745058609445796,
+    "ci95": 0.0071262313662084275,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 0.6760752188435364,
+    "ci95": 0.003003644024273586,
+    "n": 3
+   },
+   "accept": {
+    "mean": 0.17453379035569822,
+    "ci95": 0.011233751523888216,
+    "n": 3
+   },
+   "pred": {
+    "J_ratio": 0.9973996078576053,
+    "latency_ratio": 0.8231700788472065
+   }
+  },
+  "repo_qa|16|none/fp16/Triton/default": {
+   "J_ratio": {
+    "mean": 1.0,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "latency_ratio": {
+    "mean": 1.0,
+    "ci95": 0.0,
+    "n": 3
+   },
+   "accept": null,
+   "pred": {
+    "J_ratio": 1.0,
+    "latency_ratio": 1.0
+   }
+  }
+ },
+ "systems": [
+  {
+   "mix": "M1 edit-heavy",
+   "B": 1,
+   "P_host": 0.0,
+   "systems": {
+    "policy": {
+     "ratio": {
+      "mean": 0.32726732810832637,
+      "ci95": 0.016038849331176507,
+      "n": 3
+     },
+     "worst_latency": 1.1256303767428062,
+     "choices": {
+      "edit": "ngram8/fp16/Triton/1800",
+      "chat": "draft2/fp16/Triton/1545",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "ngram4/fp16/FI/1545"
+     }
+    },
+    "oracle": {
+     "ratio": {
+      "mean": 0.3384227320372932,
+      "ci95": 0.015000909974069807,
+      "n": 3
+     },
+     "worst_latency": 1.35781041388518,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1545",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "ngram4/fp16/FI/1545"
+     }
+    },
+    "best_fixed": {
+     "ratio": {
+      "mean": 0.3796683980517658,
+      "ci95": 0.015803168423728718,
+      "n": 3
+     },
+     "worst_latency": 1.1574884963633667,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "ngram8/fp16/FI/1800",
+      "long": "ngram8/fp16/FI/1800",
+      "repo_qa": "ngram8/fp16/FI/1800"
+     }
+    },
+    "stock": {
+     "ratio": {
+      "mean": 0.9999999999999999,
+      "ci95": 0.0,
+      "n": 3
+     },
+     "worst_latency": 1.0,
+     "choices": {
+      "edit": "none/fp16/Triton/default",
+      "chat": "none/fp16/Triton/default",
+      "long": "none/fp16/Triton/default",
+      "repo_qa": "none/fp16/Triton/default"
+     }
+    }
+   },
+   "sim": {
+    "policy": 0.3616846294161935,
+    "best_fixed": 0.3968176721952212,
+    "oracle": 0.3616846294161935
+   },
+   "policy_vs_best_fixed": -0.13801799204866871
+  },
+  {
+   "mix": "M1 edit-heavy",
+   "B": 1,
+   "P_host": 300.0,
+   "systems": {
+    "policy": {
+     "ratio": {
+      "mean": 0.4272443041562246,
+      "ci95": 0.007884251226234323,
+      "n": 3
+     },
+     "worst_latency": 1.011717591219223,
+     "choices": {
+      "edit": "ngram8/fp16/Triton/1800",
+      "chat": "draft2/fp16/Triton/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram8/fp16/FI/1800"
+     }
+    },
+    "oracle": {
+     "ratio": {
+      "mean": 0.44362307660757566,
+      "ci95": 0.009230602827184306,
+      "n": 3
+     },
+     "worst_latency": 1.282853752595669,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram8/fp16/FI/1800"
+     }
+    },
+    "best_fixed": {
+     "ratio": {
+      "mean": 0.45295546066368797,
+      "ci95": 0.0139371273541785,
+      "n": 3
+     },
+     "worst_latency": 1.1574884963633667,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "ngram8/fp16/FI/1800",
+      "long": "ngram8/fp16/FI/1800",
+      "repo_qa": "ngram8/fp16/FI/1800"
+     }
+    },
+    "stock": {
+     "ratio": {
+      "mean": 0.9999999999999999,
+      "ci95": 0.0,
+      "n": 3
+     },
+     "worst_latency": 1.0,
+     "choices": {
+      "edit": "none/fp16/Triton/default",
+      "chat": "none/fp16/Triton/default",
+      "long": "none/fp16/Triton/default",
+      "repo_qa": "none/fp16/Triton/default"
+     }
+    }
+   },
+   "sim": {
+    "policy": 0.4430663619617753,
+    "best_fixed": 0.45831853533704037,
+    "oracle": 0.4430663619617753
+   },
+   "policy_vs_best_fixed": -0.05676310087925729
+  },
+  {
+   "mix": "M1 edit-heavy",
+   "B": 16,
+   "P_host": 0.0,
+   "systems": {
+    "policy": {
+     "ratio": {
+      "mean": 0.39949509312173626,
+      "ci95": 0.036656114755221174,
+      "n": 3
+     },
+     "worst_latency": 1.171912832929782,
+     "choices": {
+      "edit": "ngram8/fp16/Triton/1800",
+      "chat": "draft2/fp16/Triton/1545",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "ngram4/fp16/FI/1545"
+     }
+    },
+    "oracle": {
+     "ratio": {
+      "mean": 0.40129066082914694,
+      "ci95": 0.03317203484704819,
+      "n": 3
+     },
+     "worst_latency": 1.3618430423016665,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "ngram4/fp16/FI/1545"
+     }
+    },
+    "best_fixed": {
+     "ratio": {
+      "mean": 0.5787210906653575,
+      "ci95": 0.058667558676025716,
+      "n": 3
+     },
+     "worst_latency": 1.3618430423016665,
+     "choices": {
+      "edit": "draft2/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "draft2/fp16/FI/1800",
+      "repo_qa": "draft2/fp16/FI/1800"
+     }
+    },
+    "stock": {
+     "ratio": {
+      "mean": 0.9999999999999999,
+      "ci95": 0.0,
+      "n": 3
+     },
+     "worst_latency": 1.0,
+     "choices": {
+      "edit": "none/fp16/Triton/default",
+      "chat": "none/fp16/Triton/default",
+      "long": "none/fp16/Triton/default",
+      "repo_qa": "none/fp16/Triton/default"
+     }
+    }
+   },
+   "sim": {
+    "policy": 0.45021537184183663,
+    "best_fixed": 0.6131185534030148,
+    "oracle": 0.45154670133949054
+   },
+   "policy_vs_best_fixed": -0.3096932191248889
+  },
+  {
+   "mix": "M1 edit-heavy",
+   "B": 16,
+   "P_host": 300.0,
+   "systems": {
+    "policy": {
+     "ratio": {
+      "mean": 0.48568372969240114,
+      "ci95": 0.021376837295611014,
+      "n": 3
+     },
+     "worst_latency": 1.0594644637516024,
+     "choices": {
+      "edit": "ngram8/fp16/Triton/1800",
+      "chat": "draft2/fp16/Triton/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram4/fp16/FI/1800"
+     }
+    },
+    "oracle": {
+     "ratio": {
+      "mean": 0.47890857071154785,
+      "ci95": 0.022528644403520606,
+      "n": 3
+     },
+     "worst_latency": 1.3618430423016665,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram4/fp16/FI/1800"
+     }
+    },
+    "best_fixed": {
+     "ratio": {
+      "mean": 0.5697107352443568,
+      "ci95": 0.015619210310333163,
+      "n": 3
+     },
+     "worst_latency": 1.2107616951799531,
+     "choices": {
+      "edit": "ngram4/fp16/FI/default",
+      "chat": "ngram4/fp16/FI/default",
+      "long": "ngram4/fp16/FI/default",
+      "repo_qa": "ngram4/fp16/FI/default"
+     }
+    },
+    "stock": {
+     "ratio": {
+      "mean": 0.9999999999999999,
+      "ci95": 0.0,
+      "n": 3
+     },
+     "worst_latency": 1.0,
+     "choices": {
+      "edit": "none/fp16/Triton/default",
+      "chat": "none/fp16/Triton/default",
+      "long": "none/fp16/Triton/default",
+      "repo_qa": "none/fp16/Triton/default"
+     }
+    }
+   },
+   "sim": {
+    "policy": 0.518853015549154,
+    "best_fixed": 0.6342027231556006,
+    "oracle": 0.518853015549154
+   },
+   "policy_vs_best_fixed": -0.14749064806706735
+  },
+  {
+   "mix": "M2 coding assistant",
+   "B": 1,
+   "P_host": 0.0,
+   "systems": {
+    "policy": {
+     "ratio": {
+      "mean": 0.39919660424784403,
+      "ci95": 0.014774643261576749,
+      "n": 3
+     },
+     "worst_latency": 1.1256303767428062,
+     "choices": {
+      "edit": "ngram8/fp16/Triton/1800",
+      "chat": "draft2/fp16/Triton/1545",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "ngram4/fp16/FI/1545"
+     }
+    },
+    "oracle": {
+     "ratio": {
+      "mean": 0.4125351171045514,
+      "ci95": 0.01246403699959406,
+      "n": 3
+     },
+     "worst_latency": 1.35781041388518,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1545",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "ngram4/fp16/FI/1545"
+     }
+    },
+    "best_fixed": {
+     "ratio": {
+      "mean": 0.4877056343118913,
+      "ci95": 0.01742120934656031,
+      "n": 3
+     },
+     "worst_latency": 1.1574884963633667,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "ngram8/fp16/FI/1800",
+      "long": "ngram8/fp16/FI/1800",
+      "repo_qa": "ngram8/fp16/FI/1800"
+     }
+    },
+    "stock": {
+     "ratio": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 3
+     },
+     "worst_latency": 1.0,
+     "choices": {
+      "edit": "none/fp16/Triton/default",
+      "chat": "none/fp16/Triton/default",
+      "long": "none/fp16/Triton/default",
+      "repo_qa": "none/fp16/Triton/default"
+     }
+    }
+   },
+   "sim": {
+    "policy": 0.44419902147889195,
+    "best_fixed": 0.5033365384528866,
+    "oracle": 0.44419902147889195
+   },
+   "policy_vs_best_fixed": -0.18148043376395584
+  },
+  {
+   "mix": "M2 coding assistant",
+   "B": 1,
+   "P_host": 300.0,
+   "systems": {
+    "policy": {
+     "ratio": {
+      "mean": 0.5252297853626828,
+      "ci95": 0.011036018764640257,
+      "n": 3
+     },
+     "worst_latency": 1.011717591219223,
+     "choices": {
+      "edit": "ngram8/fp16/Triton/1800",
+      "chat": "draft2/fp16/Triton/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram8/fp16/FI/1800"
+     }
+    },
+    "oracle": {
+     "ratio": {
+      "mean": 0.5496554562404216,
+      "ci95": 0.011773283511504489,
+      "n": 3
+     },
+     "worst_latency": 1.282853752595669,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram8/fp16/FI/1800"
+     }
+    },
+    "best_fixed": {
+     "ratio": {
+      "mean": 0.5680574802592712,
+      "ci95": 0.019909597806409884,
+      "n": 3
+     },
+     "worst_latency": 1.1574884963633667,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "ngram8/fp16/FI/1800",
+      "long": "ngram8/fp16/FI/1800",
+      "repo_qa": "ngram8/fp16/FI/1800"
+     }
+    },
+    "stock": {
+     "ratio": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 3
+     },
+     "worst_latency": 1.0,
+     "choices": {
+      "edit": "none/fp16/Triton/default",
+      "chat": "none/fp16/Triton/default",
+      "long": "none/fp16/Triton/default",
+      "repo_qa": "none/fp16/Triton/default"
+     }
+    }
+   },
+   "sim": {
+    "policy": 0.5397722862159596,
+    "best_fixed": 0.5643488318920677,
+    "oracle": 0.5397722862159596
+   },
+   "policy_vs_best_fixed": -0.07539324167871364
+  },
+  {
+   "mix": "M2 coding assistant",
+   "B": 16,
+   "P_host": 0.0,
+   "systems": {
+    "policy": {
+     "ratio": {
+      "mean": 0.4595590980695014,
+      "ci95": 0.034166987370622896,
+      "n": 3
+     },
+     "worst_latency": 1.171912832929782,
+     "choices": {
+      "edit": "ngram8/fp16/Triton/1800",
+      "chat": "draft2/fp16/Triton/1545",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "ngram4/fp16/FI/1545"
+     }
+    },
+    "oracle": {
+     "ratio": {
+      "mean": 0.46919531521183483,
+      "ci95": 0.030812708879409505,
+      "n": 3
+     },
+     "worst_latency": 1.3618430423016665,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "ngram4/fp16/FI/1545"
+     }
+    },
+    "best_fixed": {
+     "ratio": {
+      "mean": 0.6056690577361605,
+      "ci95": 0.05160537461911061,
+      "n": 3
+     },
+     "worst_latency": 1.3618430423016665,
+     "choices": {
+      "edit": "draft2/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "draft2/fp16/FI/1800",
+      "repo_qa": "draft2/fp16/FI/1800"
+     }
+    },
+    "stock": {
+     "ratio": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 3
+     },
+     "worst_latency": 1.0,
+     "choices": {
+      "edit": "none/fp16/Triton/default",
+      "chat": "none/fp16/Triton/default",
+      "long": "none/fp16/Triton/default",
+      "repo_qa": "none/fp16/Triton/default"
+     }
+    }
+   },
+   "sim": {
+    "policy": 0.5209400274547654,
+    "best_fixed": 0.6529873321453945,
+    "oracle": 0.5229370217012462
+   },
+   "policy_vs_best_fixed": -0.2412372859409091
+  },
+  {
+   "mix": "M2 coding assistant",
+   "B": 16,
+   "P_host": 300.0,
+   "systems": {
+    "policy": {
+     "ratio": {
+      "mean": 0.5702010766175524,
+      "ci95": 0.021105760150975223,
+      "n": 3
+     },
+     "worst_latency": 1.0594644637516024,
+     "choices": {
+      "edit": "ngram8/fp16/Triton/1800",
+      "chat": "draft2/fp16/Triton/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram4/fp16/FI/1800"
+     }
+    },
+    "oracle": {
+     "ratio": {
+      "mean": 0.5802006998779411,
+      "ci95": 0.02505090517967284,
+      "n": 3
+     },
+     "worst_latency": 1.3618430423016665,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram4/fp16/FI/1800"
+     }
+    },
+    "best_fixed": {
+     "ratio": {
+      "mean": 0.6706782083561562,
+      "ci95": 0.019073769539991178,
+      "n": 3
+     },
+     "worst_latency": 1.2107616951799531,
+     "choices": {
+      "edit": "ngram4/fp16/FI/default",
+      "chat": "ngram4/fp16/FI/default",
+      "long": "ngram4/fp16/FI/default",
+      "repo_qa": "ngram4/fp16/FI/default"
+     }
+    },
+    "stock": {
+     "ratio": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 3
+     },
+     "worst_latency": 1.0,
+     "choices": {
+      "edit": "none/fp16/Triton/default",
+      "chat": "none/fp16/Triton/default",
+      "long": "none/fp16/Triton/default",
+      "repo_qa": "none/fp16/Triton/default"
+     }
+    }
+   },
+   "sim": {
+    "policy": 0.6079166219387844,
+    "best_fixed": 0.7287224735459169,
+    "oracle": 0.6079166219387844
+   },
+   "policy_vs_best_fixed": -0.14981421863232292
+  },
+  {
+   "mix": "M3 even",
+   "B": 1,
+   "P_host": 0.0,
+   "systems": {
+    "policy": {
+     "ratio": {
+      "mean": 0.48193100224271657,
+      "ci95": 0.01213145957688151,
+      "n": 3
+     },
+     "worst_latency": 1.1256303767428062,
+     "choices": {
+      "edit": "ngram8/fp16/Triton/1800",
+      "chat": "draft2/fp16/Triton/1545",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "ngram4/fp16/FI/1545"
+     }
+    },
+    "oracle": {
+     "ratio": {
+      "mean": 0.500561531055835,
+      "ci95": 0.007616506974881115,
+      "n": 3
+     },
+     "worst_latency": 1.35781041388518,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1545",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "ngram4/fp16/FI/1545"
+     }
+    },
+    "best_fixed": {
+     "ratio": {
+      "mean": 0.5741970884048571,
+      "ci95": 0.04666785588390926,
+      "n": 3
+     },
+     "worst_latency": 1.1558557221315124,
+     "choices": {
+      "edit": "ngram4/fp16/FI/1800",
+      "chat": "ngram4/fp16/FI/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram4/fp16/FI/1800"
+     }
+    },
+    "stock": {
+     "ratio": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 3
+     },
+     "worst_latency": 1.0,
+     "choices": {
+      "edit": "none/fp16/Triton/default",
+      "chat": "none/fp16/Triton/default",
+      "long": "none/fp16/Triton/default",
+      "repo_qa": "none/fp16/Triton/default"
+     }
+    }
+   },
+   "sim": {
+    "policy": 0.551274007520283,
+    "best_fixed": 0.6317305892524557,
+    "oracle": 0.551274007520283
+   },
+   "policy_vs_best_fixed": -0.16068713691749892
+  },
+  {
+   "mix": "M3 even",
+   "B": 1,
+   "P_host": 300.0,
+   "systems": {
+    "policy": {
+     "ratio": {
+      "mean": 0.6418594036948815,
+      "ci95": 0.014269652365119642,
+      "n": 3
+     },
+     "worst_latency": 1.011717591219223,
+     "choices": {
+      "edit": "ngram8/fp16/Triton/1800",
+      "chat": "draft2/fp16/Triton/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram8/fp16/FI/1800"
+     }
+    },
+    "oracle": {
+     "ratio": {
+      "mean": 0.6824177317342921,
+      "ci95": 0.014204453698224342,
+      "n": 3
+     },
+     "worst_latency": 1.282853752595669,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram8/fp16/FI/1800"
+     }
+    },
+    "best_fixed": {
+     "ratio": {
+      "mean": 0.7057486918745728,
+      "ci95": 0.022451110854182818,
+      "n": 3
+     },
+     "worst_latency": 1.1574884963633667,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "ngram8/fp16/FI/1800",
+      "long": "ngram8/fp16/FI/1800",
+      "repo_qa": "ngram8/fp16/FI/1800"
+     }
+    },
+    "stock": {
+     "ratio": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 3
+     },
+     "worst_latency": 1.0,
+     "choices": {
+      "edit": "none/fp16/Triton/default",
+      "chat": "none/fp16/Triton/default",
+      "long": "none/fp16/Triton/default",
+      "repo_qa": "none/fp16/Triton/default"
+     }
+    }
+   },
+   "sim": {
+    "policy": 0.6712358131299784,
+    "best_fixed": 0.7093662465681412,
+    "oracle": 0.6712358131299784
+   },
+   "policy_vs_best_fixed": -0.0905269664900007
+  },
+  {
+   "mix": "M3 even",
+   "B": 16,
+   "P_host": 0.0,
+   "systems": {
+    "policy": {
+     "ratio": {
+      "mean": 0.5316481774168119,
+      "ci95": 0.03191352940253813,
+      "n": 3
+     },
+     "worst_latency": 1.171912832929782,
+     "choices": {
+      "edit": "ngram8/fp16/Triton/1800",
+      "chat": "draft2/fp16/Triton/1545",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "ngram4/fp16/FI/1545"
+     }
+    },
+    "oracle": {
+     "ratio": {
+      "mean": 0.5550721846341136,
+      "ci95": 0.02910179205259917,
+      "n": 3
+     },
+     "worst_latency": 1.3618430423016665,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "ngram4/fp16/FI/1545"
+     }
+    },
+    "best_fixed": {
+     "ratio": {
+      "mean": 0.6422927059420926,
+      "ci95": 0.04541255527276115,
+      "n": 3
+     },
+     "worst_latency": 1.3618430423016665,
+     "choices": {
+      "edit": "draft2/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "draft2/fp16/FI/1800",
+      "repo_qa": "draft2/fp16/FI/1800"
+     }
+    },
+    "stock": {
+     "ratio": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 3
+     },
+     "worst_latency": 1.0,
+     "choices": {
+      "edit": "none/fp16/Triton/default",
+      "chat": "none/fp16/Triton/default",
+      "long": "none/fp16/Triton/default",
+      "repo_qa": "none/fp16/Triton/default"
+     }
+    }
+   },
+   "sim": {
+    "policy": 0.6197232972318691,
+    "best_fixed": 0.717446686660638,
+    "oracle": 0.623051620976004
+   },
+   "policy_vs_best_fixed": -0.17226496191170526
+  },
+  {
+   "mix": "M3 even",
+   "B": 16,
+   "P_host": 300.0,
+   "systems": {
+    "policy": {
+     "ratio": {
+      "mean": 0.6715365664915172,
+      "ci95": 0.02125260575471167,
+      "n": 3
+     },
+     "worst_latency": 1.0594644637516024,
+     "choices": {
+      "edit": "ngram8/fp16/Triton/1800",
+      "chat": "draft2/fp16/Triton/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram4/fp16/FI/1800"
+     }
+    },
+    "oracle": {
+     "ratio": {
+      "mean": 0.7095869283075713,
+      "ci95": 0.029287262106553552,
+      "n": 3
+     },
+     "worst_latency": 1.3618430423016665,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram4/fp16/FI/1800"
+     }
+    },
+    "best_fixed": {
+     "ratio": {
+      "mean": 0.82480685654573,
+      "ci95": 0.041606856311104,
+      "n": 3
+     },
+     "worst_latency": 1.3618430423016665,
+     "choices": {
+      "edit": "draft2/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "draft2/fp16/FI/1800",
+      "repo_qa": "draft2/fp16/FI/1800"
+     }
+    },
+    "stock": {
+     "ratio": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 3
+     },
+     "worst_latency": 1.0,
+     "choices": {
+      "edit": "none/fp16/Triton/default",
+      "chat": "none/fp16/Triton/default",
+      "long": "none/fp16/Triton/default",
+      "repo_qa": "none/fp16/Triton/default"
+     }
+    }
+   },
+   "sim": {
+    "policy": 0.7365143253032163,
+    "best_fixed": 0.8426981020856081,
+    "oracle": 0.7365143253032163
+   },
+   "policy_vs_best_fixed": -0.18582567402034567
+  },
+  {
+   "mix": "M4 long-context-heavy",
+   "B": 1,
+   "P_host": 0.0,
+   "systems": {
+    "policy": {
+     "ratio": {
+      "mean": 0.5328602348483108,
+      "ci95": 0.012670477388691422,
+      "n": 3
+     },
+     "worst_latency": 1.1256303767428062,
+     "choices": {
+      "edit": "ngram8/fp16/Triton/1800",
+      "chat": "draft2/fp16/Triton/1545",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "ngram4/fp16/FI/1545"
+     }
+    },
+    "oracle": {
+     "ratio": {
+      "mean": 0.5440385521361818,
+      "ci95": 0.010105431442769255,
+      "n": 3
+     },
+     "worst_latency": 1.35781041388518,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1545",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "ngram4/fp16/FI/1545"
+     }
+    },
+    "best_fixed": {
+     "ratio": {
+      "mean": 0.5948083425549309,
+      "ci95": 0.01476294523452209,
+      "n": 3
+     },
+     "worst_latency": 1.35781041388518,
+     "choices": {
+      "edit": "draft2/fp16/FI/1545",
+      "chat": "draft2/fp16/FI/1545",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "draft2/fp16/FI/1545"
+     }
+    },
+    "stock": {
+     "ratio": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 3
+     },
+     "worst_latency": 1.0,
+     "choices": {
+      "edit": "none/fp16/Triton/default",
+      "chat": "none/fp16/Triton/default",
+      "long": "none/fp16/Triton/default",
+      "repo_qa": "none/fp16/Triton/default"
+     }
+    }
+   },
+   "sim": {
+    "policy": 0.5890372178615927,
+    "best_fixed": 0.6542412934117939,
+    "oracle": 0.5890372178615927
+   },
+   "policy_vs_best_fixed": -0.1041480141998834
+  },
+  {
+   "mix": "M4 long-context-heavy",
+   "B": 1,
+   "P_host": 300.0,
+   "systems": {
+    "policy": {
+     "ratio": {
+      "mean": 0.6980655156114062,
+      "ci95": 0.025837324529738415,
+      "n": 3
+     },
+     "worst_latency": 1.011717591219223,
+     "choices": {
+      "edit": "ngram8/fp16/Triton/1800",
+      "chat": "draft2/fp16/Triton/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram8/fp16/FI/1800"
+     }
+    },
+    "oracle": {
+     "ratio": {
+      "mean": 0.7224005124350527,
+      "ci95": 0.025695834450463913,
+      "n": 3
+     },
+     "worst_latency": 1.282853752595669,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram8/fp16/FI/1800"
+     }
+    },
+    "best_fixed": {
+     "ratio": {
+      "mean": 0.7249336706519512,
+      "ci95": 0.04858055162434904,
+      "n": 3
+     },
+     "worst_latency": 1.1558557221315124,
+     "choices": {
+      "edit": "ngram4/fp16/FI/1800",
+      "chat": "ngram4/fp16/FI/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram4/fp16/FI/1800"
+     }
+    },
+    "stock": {
+     "ratio": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 3
+     },
+     "worst_latency": 1.0,
+     "choices": {
+      "edit": "none/fp16/Triton/default",
+      "chat": "none/fp16/Triton/default",
+      "long": "none/fp16/Triton/default",
+      "repo_qa": "none/fp16/Triton/default"
+     }
+    }
+   },
+   "sim": {
+    "policy": 0.6963561114438634,
+    "best_fixed": 0.7252152252933615,
+    "oracle": 0.6963561114438634
+   },
+   "policy_vs_best_fixed": -0.03706291503384285
+  },
+  {
+   "mix": "M4 long-context-heavy",
+   "B": 16,
+   "P_host": 0.0,
+   "systems": {
+    "policy": {
+     "ratio": {
+      "mean": 0.5610221550986169,
+      "ci95": 0.02317812318882915,
+      "n": 3
+     },
+     "worst_latency": 1.171912832929782,
+     "choices": {
+      "edit": "ngram8/fp16/Triton/1800",
+      "chat": "draft2/fp16/Triton/1545",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "ngram4/fp16/FI/1545"
+     }
+    },
+    "oracle": {
+     "ratio": {
+      "mean": 0.5750765594289977,
+      "ci95": 0.02192799285131693,
+      "n": 3
+     },
+     "worst_latency": 1.3618430423016665,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "draft2/fp16/FI/1545",
+      "repo_qa": "ngram4/fp16/FI/1545"
+     }
+    },
+    "best_fixed": {
+     "ratio": {
+      "mean": 0.6425072464125825,
+      "ci95": 0.03599543501638118,
+      "n": 3
+     },
+     "worst_latency": 1.3618430423016665,
+     "choices": {
+      "edit": "draft2/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "draft2/fp16/FI/1800",
+      "repo_qa": "draft2/fp16/FI/1800"
+     }
+    },
+    "stock": {
+     "ratio": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 3
+     },
+     "worst_latency": 1.0,
+     "choices": {
+      "edit": "none/fp16/Triton/default",
+      "chat": "none/fp16/Triton/default",
+      "long": "none/fp16/Triton/default",
+      "repo_qa": "none/fp16/Triton/default"
+     }
+    }
+   },
+   "sim": {
+    "policy": 0.6351313223327675,
+    "best_fixed": 0.7156419019231768,
+    "oracle": 0.6371283165792483
+   },
+   "policy_vs_best_fixed": -0.12682361447117507
+  },
+  {
+   "mix": "M4 long-context-heavy",
+   "B": 16,
+   "P_host": 300.0,
+   "systems": {
+    "policy": {
+     "ratio": {
+      "mean": 0.710630423429656,
+      "ci95": 0.027435120163261235,
+      "n": 3
+     },
+     "worst_latency": 1.0594644637516024,
+     "choices": {
+      "edit": "ngram8/fp16/Triton/1800",
+      "chat": "draft2/fp16/Triton/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram4/fp16/FI/1800"
+     }
+    },
+    "oracle": {
+     "ratio": {
+      "mean": 0.7334606405192885,
+      "ci95": 0.03173728455445031,
+      "n": 3
+     },
+     "worst_latency": 1.3618430423016665,
+     "choices": {
+      "edit": "ngram8/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "ngram4/fp16/FI/1800",
+      "repo_qa": "ngram4/fp16/FI/1800"
+     }
+    },
+    "best_fixed": {
+     "ratio": {
+      "mean": 0.791916714383169,
+      "ci95": 0.03497405660715505,
+      "n": 3
+     },
+     "worst_latency": 1.3618430423016665,
+     "choices": {
+      "edit": "draft2/fp16/FI/1800",
+      "chat": "draft2/fp16/FI/1800",
+      "long": "draft2/fp16/FI/1800",
+      "repo_qa": "draft2/fp16/FI/1800"
+     }
+    },
+    "stock": {
+     "ratio": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 3
+     },
+     "worst_latency": 1.0,
+     "choices": {
+      "edit": "none/fp16/Triton/default",
+      "chat": "none/fp16/Triton/default",
+      "long": "none/fp16/Triton/default",
+      "repo_qa": "none/fp16/Triton/default"
+     }
+    }
+   },
+   "sim": {
+    "policy": 0.7442007871446265,
+    "best_fixed": 0.8258620914487953,
+    "oracle": 0.7442007871446265
+   },
+   "policy_vs_best_fixed": -0.10264499975458607
+  }
+ ],
+ "predictions": [
+  {
+   "type": "chat",
+   "B": 1,
+   "cfg": "draft2/fp16/FI/1545",
+   "pred": 0.632417776607358,
+   "meas": {
+    "mean": 0.5982047376645678,
+    "ci95": 0.007006458913463634,
+    "n": 3
+   },
+   "err": 0.0571928585459891
+  },
+  {
+   "type": "chat",
+   "B": 1,
+   "cfg": "draft2/fp16/FI/1800",
+   "pred": 0.6436070191051392,
+   "meas": {
+    "mean": 0.612183745502866,
+    "ci95": 0.014714110895219892,
+    "n": 3
+   },
+   "err": 0.05132980715856994
+  },
+  {
+   "type": "chat",
+   "B": 1,
+   "cfg": "draft2/fp16/Triton/1545",
+   "pred": 0.632417776607358,
+   "meas": {
+    "mean": 0.5298546097516265,
+    "ci95": 0.02665932969466497,
+    "n": 3
+   },
+   "err": 0.19356850911197854
+  },
+  {
+   "type": "chat",
+   "B": 1,
+   "cfg": "draft2/fp16/Triton/1800",
+   "pred": 0.6436070191051392,
+   "meas": {
+    "mean": 0.5490803513388025,
+    "ci95": 0.00921155302891309,
+    "n": 3
+   },
+   "err": 0.17215452626533767
+  },
+  {
+   "type": "chat",
+   "B": 1,
+   "cfg": "ngram4/fp16/FI/1800",
+   "pred": 0.8678400082650034,
+   "meas": {
+    "mean": 0.6999671261905476,
+    "ci95": 0.07466125203760846,
+    "n": 3
+   },
+   "err": 0.23982966598456645
+  },
+  {
+   "type": "chat",
+   "B": 1,
+   "cfg": "ngram8/fp16/FI/1800",
+   "pred": 0.9003980315481712,
+   "meas": {
+    "mean": 0.7371722630462811,
+    "ci95": 0.0037134747873969237,
+    "n": 3
+   },
+   "err": 0.2214214732217108
+  },
+  {
+   "type": "chat",
+   "B": 16,
+   "cfg": "draft2/fp16/FI/1800",
+   "pred": 0.7065159093204975,
+   "meas": {
+    "mean": 0.7644917549182885,
+    "ci95": 0.08534400589177968,
+    "n": 3
+   },
+   "err": -0.07583580231547127
+  },
+  {
+   "type": "chat",
+   "B": 16,
+   "cfg": "draft2/fp16/Triton/1545",
+   "pred": 0.6942249240507437,
+   "meas": {
+    "mean": 0.6581723340832323,
+    "ci95": 0.09597945288128615,
+    "n": 3
+   },
+   "err": 0.054776823789971285
+  },
+  {
+   "type": "chat",
+   "B": 16,
+   "cfg": "draft2/fp16/Triton/1800",
+   "pred": 0.7065159093204975,
+   "meas": {
+    "mean": 0.6841374804842947,
+    "ci95": 0.06067846854226668,
+    "n": 3
+   },
+   "err": 0.03271042659490209
+  },
+  {
+   "type": "chat",
+   "B": 16,
+   "cfg": "ngram4/fp16/FI/default",
+   "pred": 1.2827054803167517,
+   "meas": {
+    "mean": 1.3111205897790217,
+    "ci95": 0.011586538281107306,
+    "n": 3
+   },
+   "err": -0.021672384434950454
+  },
+  {
+   "type": "edit",
+   "B": 1,
+   "cfg": "draft2/fp16/FI/1545",
+   "pred": 0.4774519983861537,
+   "meas": {
+    "mean": 0.49465493613056005,
+    "ci95": 0.041258505667260026,
+    "n": 3
+   },
+   "err": -0.0347776530422933
+  },
+  {
+   "type": "edit",
+   "B": 1,
+   "cfg": "ngram4/fp16/FI/1800",
+   "pred": 0.3060366032992872,
+   "meas": {
+    "mean": 0.2880591485445036,
+    "ci95": 0.002843987398316603,
+    "n": 3
+   },
+   "err": 0.062408900552610724
+  },
+  {
+   "type": "edit",
+   "B": 1,
+   "cfg": "ngram8/fp16/FI/1800",
+   "pred": 0.2358743956935545,
+   "meas": {
+    "mean": 0.2303301993582653,
+    "ci95": 0.02049793251375205,
+    "n": 3
+   },
+   "err": 0.024070644451904988
+  },
+  {
+   "type": "edit",
+   "B": 1,
+   "cfg": "ngram8/fp16/Triton/1800",
+   "pred": 0.2358743956935545,
+   "meas": {
+    "mean": 0.2241582120187329,
+    "ci95": 0.019189324155941927,
+    "n": 3
+   },
+   "err": 0.05226747469703441
+  },
+  {
+   "type": "edit",
+   "B": 16,
+   "cfg": "draft2/fp16/FI/1800",
+   "pred": 0.5435246350545028,
+   "meas": {
+    "mean": 0.5363400138142008,
+    "ci95": 0.06973210541827375,
+    "n": 3
+   },
+   "err": 0.013395646521333182
+  },
+  {
+   "type": "edit",
+   "B": 16,
+   "cfg": "ngram4/fp16/FI/default",
+   "pred": 0.4698365488882117,
+   "meas": {
+    "mean": 0.4286638911591684,
+    "ci95": 0.03616673224432214,
+    "n": 3
+   },
+   "err": 0.09604881255033293
+  },
+  {
+   "type": "edit",
+   "B": 16,
+   "cfg": "ngram8/fp16/FI/1800",
+   "pred": 0.3364313739327834,
+   "meas": {
+    "mean": 0.29876964495916924,
+    "ci95": 0.03749536373158944,
+    "n": 3
+   },
+   "err": 0.12605607567248378
+  },
+  {
+   "type": "edit",
+   "B": 16,
+   "cfg": "ngram8/fp16/Triton/1800",
+   "pred": 0.3364313739327834,
+   "meas": {
+    "mean": 0.31139303692501924,
+    "ci95": 0.04007965027603851,
+    "n": 3
+   },
+   "err": 0.08040750446771594
+  },
+  {
+   "type": "long",
+   "B": 16,
+   "cfg": "draft2/fp16/FI/1545",
+   "pred": 0.622907195680815,
+   "meas": {
+    "mean": 0.6316525739131503,
+    "ci95": 0.02347616848953714,
+    "n": 3
+   },
+   "err": -0.013845234854592436
+  },
+  {
+   "type": "long",
+   "B": 16,
+   "cfg": "draft2/fp16/FI/1800",
+   "pred": 0.646726041085463,
+   "meas": {
+    "mean": 0.6514885867186939,
+    "ci95": 0.026394585845822858,
+    "n": 3
+   },
+   "err": -0.0073102518299177355
+  },
+  {
+   "type": "long",
+   "B": 16,
+   "cfg": "ngram4/fp16/FI/1800",
+   "pred": 0.6861819798986899,
+   "meas": {
+    "mean": 0.767206260752935,
+    "ci95": 0.07840555324713344,
+    "n": 3
+   },
+   "err": -0.10560951467565971
+  },
+  {
+   "type": "long",
+   "B": 16,
+   "cfg": "ngram4/fp16/FI/default",
+   "pred": 0.8277726674513554,
+   "meas": {
+    "mean": 0.9281149450082297,
+    "ci95": 0.0757919125282507,
+    "n": 3
+   },
+   "err": -0.10811406291489523
+  },
+  {
+   "type": "long",
+   "B": 16,
+   "cfg": "ngram8/fp16/FI/1800",
+   "pred": 0.7520066304548138,
+   "meas": {
+    "mean": 0.8976929376257691,
+    "ci95": 0.05952262380822657,
+    "n": 3
+   },
+   "err": -0.162289688449893
+  },
+  {
+   "type": "repo_qa",
+   "B": 1,
+   "cfg": "draft2/fp16/FI/1545",
+   "pred": 0.8333204457116798,
+   "meas": {
+    "mean": 0.5865429328989762,
+    "ci95": 0.014692419331711401,
+    "n": 3
+   },
+   "err": 0.4207322243113747
+  },
+  {
+   "type": "repo_qa",
+   "B": 1,
+   "cfg": "ngram4/fp16/FI/1545",
+   "pred": 0.7177770397737085,
+   "meas": {
+    "mean": 0.5420586132873567,
+    "ci95": 0.02184089665507846,
+    "n": 3
+   },
+   "err": 0.32416868246165076
+  },
+  {
+   "type": "repo_qa",
+   "B": 1,
+   "cfg": "ngram4/fp16/FI/1800",
+   "pred": 0.7317922170834251,
+   "meas": {
+    "mean": 0.5415558181314422,
+    "ci95": 0.041231398342826936,
+    "n": 3
+   },
+   "err": 0.35127754625250884
+  },
+  {
+   "type": "repo_qa",
+   "B": 1,
+   "cfg": "ngram8/fp16/FI/1800",
+   "pred": 0.7321603728204266,
+   "meas": {
+    "mean": 0.5495073843377508,
+    "ci95": 0.022996578952133737,
+    "n": 3
+   },
+   "err": 0.3323940563652361
+  },
+  {
+   "type": "repo_qa",
+   "B": 16,
+   "cfg": "draft2/fp16/FI/1800",
+   "pred": 0.9154754461838265,
+   "meas": {
+    "mean": 0.6168504683171873,
+    "ci95": 0.022759165662551806,
+    "n": 3
+   },
+   "err": 0.484112427897331
+  },
+  {
+   "type": "repo_qa",
+   "B": 16,
+   "cfg": "ngram4/fp16/FI/1545",
+   "pred": 0.7680223462159395,
+   "meas": {
+    "mean": 0.5253747647458459,
+    "ci95": 0.033009168616053484,
+    "n": 3
+   },
+   "err": 0.4618561791552287
+  },
+  {
+   "type": "repo_qa",
+   "B": 16,
+   "cfg": "ngram4/fp16/FI/1800",
+   "pred": 0.7824257755966263,
+   "meas": {
+    "mean": 0.5248684020758123,
+    "ci95": 0.024038891228645963,
+    "n": 3
+   },
+   "err": 0.49070847569065945
+  },
+  {
+   "type": "repo_qa",
+   "B": 16,
+   "cfg": "ngram4/fp16/FI/default",
+   "pred": 0.9973996078576053,
+   "meas": {
+    "mean": 0.6745058609445796,
+    "ci95": 0.0071262313662084275,
+    "n": 3
+   },
+   "err": 0.4787115510914086
+  }
+ ],
+ "prediction_error": {
+  "median_abs": 0.10560951467565971,
+  "max_abs": 0.49070847569065945,
+  "n": 31
+ },
+ "claims": {
+  "policy_beats_best_fixed": 16,
+  "policy_within_5pct_of_oracle": 16,
+  "latency_ok": 16,
+  "n": 16
+ },
+ "passrate": {
+  "s6h/r1_draft2_fp16_FI_1545/edit_b1": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r1_draft2_fp16_FI_1800/edit_b16": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r1_ngram4_fp16_FI_1800/edit_b1": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r1_ngram4_fp16_FI_default/edit_b16": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r1_ngram8_fp16_FI_1800/edit_b1": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r1_ngram8_fp16_FI_1800/edit_b16": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r1_ngram8_fp16_Triton_1800/edit_b1": {
+   "pass": 39,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "pass",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r1_ngram8_fp16_Triton_1800/edit_b16": {
+   "pass": 39,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "pass",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r1_none_fp16_Triton_default/edit_b1": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r1_none_fp16_Triton_default/edit_b16": {
+   "pass": 39,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "pass",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r2_draft2_fp16_FI_1545/edit_b1": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r2_draft2_fp16_FI_1800/edit_b16": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r2_ngram4_fp16_FI_1800/edit_b1": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r2_ngram4_fp16_FI_default/edit_b16": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r2_ngram8_fp16_FI_1800/edit_b16": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r2_ngram8_fp16_FI_1800/edit_b1": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r2_ngram8_fp16_Triton_1800/edit_b1": {
+   "pass": 39,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "pass",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r2_ngram8_fp16_Triton_1800/edit_b16": {
+   "pass": 39,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "pass",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r2_none_fp16_Triton_default/edit_b1": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r2_none_fp16_Triton_default/edit_b16": {
+   "pass": 39,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "pass",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r3_draft2_fp16_FI_1545/edit_b1": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r3_draft2_fp16_FI_1800/edit_b16": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r3_ngram4_fp16_FI_1800/edit_b1": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r3_ngram4_fp16_FI_default/edit_b16": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r3_ngram8_fp16_FI_1800/edit_b1": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r3_ngram8_fp16_FI_1800/edit_b16": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r3_ngram8_fp16_Triton_1800/edit_b1": {
+   "pass": 39,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "pass",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r3_ngram8_fp16_Triton_1800/edit_b16": {
+   "pass": 39,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "pass",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r3_none_fp16_Triton_default/edit_b16": {
+   "pass": 39,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "pass",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  },
+  "s6h/r3_none_fp16_Triton_default/edit_b1": {
+   "pass": 38,
+   "n": 101,
+   "per_id": {
+    "10": "pass",
+    "11": "fail",
+    "13": "fail",
+    "14": "pass",
+    "15": "fail",
+    "16": "pass",
+    "17": "fail",
+    "18": "pass",
+    "19": "fail",
+    "1": "fail",
+    "20": "fail",
+    "21": "timeout",
+    "22": "fail",
+    "23": "fail",
+    "24": "fail",
+    "26": "fail",
+    "28": "pass",
+    "29": "timeout",
+    "30": "fail",
+    "31": "pass",
+    "32": "fail",
+    "33": "fail",
+    "34": "pass",
+    "35": "fail",
+    "36": "fail",
+    "37": "fail",
+    "38": "fail",
+    "39": "fail",
+    "3": "pass",
+    "40": "pass",
+    "41": "pass",
+    "44": "fail",
+    "45": "fail",
+    "46": "fail",
+    "47": "fail",
+    "48": "fail",
+    "49": "fail",
+    "4": "pass",
+    "50": "fail",
+    "51": "pass",
+    "55": "fail",
+    "56": "pass",
+    "57": "fail",
+    "58": "fail",
+    "60": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "fail",
+    "59": "fail",
+    "61": "fail",
+    "65": "fail",
+    "63": "fail",
+    "66": "fail",
+    "68": "pass",
+    "67": "fail",
+    "12": "pass",
+    "70": "pass",
+    "71": "pass",
+    "72": "pass",
+    "73": "fail",
+    "76": "fail",
+    "77": "pass",
+    "79": "fail",
+    "80": "fail",
+    "81": "pass",
+    "85": "fail",
+    "86": "fail",
+    "87": "fail",
+    "88": "fail",
+    "89": "pass",
+    "90": "pass",
+    "91": "pass",
+    "92": "pass",
+    "94": "pass",
+    "95": "pass",
+    "96": "fail",
+    "101": "fail",
+    "102": "fail",
+    "2": "fail",
+    "97": "fail",
+    "98": "fail",
+    "99": "fail",
+    "103": "fail",
+    "104": "fail",
+    "105": "fail",
+    "106": "pass",
+    "107": "pass",
+    "54": "fail",
+    "110": "fail",
+    "100": "pass",
+    "111": "pass",
+    "112": "fail",
+    "113": "fail",
+    "114": "pass",
+    "115": "pass",
+    "116": "fail",
+    "117": "pass",
+    "118": "fail",
+    "119": "pass",
+    "120": "fail"
+   }
+  }
+ }
+}

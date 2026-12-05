@@ -1,0 +1,12 @@
+setup start Fri Dec  4 12:52:55 AM UTC 2026
+versions: {'vllm': '0.32.0', 'torch': '2.13.0+cu132', 'torch_cuda': '13.2', 'pinned_stack': True, 'flashinfer-python': '0.7.0.post1', 'transformers': '5.19.0', 'nvidia-ml-py': '13.615.71', 'triton': '3.7.1', 'datasets': '5.2.0'}
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 9 files:  11%|█         | 1/9 [00:00<00:01,  7.42it/s]Fetching 9 files:  78%|███████▊  | 7/9 [00:00<00:00, 29.59it/s]Fetching 9 files:  78%|███████▊  | 7/9 [00:20<00:00, 29.59it/s]Fetching 9 files:  89%|████████▉ | 8/9 [00:21<00:03,  3.80s/it]Fetching 9 files: 100%|██████████| 9/9 [00:21<00:00,  2.41s/it]
+Qwen/Qwen2.5-Coder-3B-Instruct /content/cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-3B-Instruct/snapshots/488639f1ff808d1d3d0ba301aef8c11461451ec5
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:00,  7.92it/s]Fetching 7 files: 100%|██████████| 7/7 [00:04<00:00,  1.42it/s]Fetching 7 files: 100%|██████████| 7/7 [00:04<00:00,  1.47it/s]
+Qwen/Qwen2.5-Coder-0.5B-Instruct /content/cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-0.5B-Instruct/snapshots/ea3f2471cf1b1f0db85067f1ef93848e38e88c25
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files:  11%|█         | 1/9 [00:00<00:00,  8.64it/s]Fetching 9 files:  78%|███████▊  | 7/9 [00:00<00:00, 31.34it/s]Fetching 9 files:  78%|███████▊  | 7/9 [00:13<00:00, 31.34it/s]Fetching 9 files:  89%|████████▉ | 8/9 [00:19<00:03,  3.48s/it]Fetching 9 files: 100%|██████████| 9/9 [00:19<00:00,  2.21s/it]
+Qwen/Qwen2.5-3B-Instruct /content/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1
+ncu: /usr/local/cuda/bin/ncu
+nsys: /usr/local/bin/nsys
+setup done in 1 min

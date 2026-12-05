@@ -2,7 +2,7 @@
  "unit": "nsys",
  "status": "ok",
  "finished": "2026-10-16 02:52:26",
- "report": "/home/cs3.406-a/team01_PAA/runs/baseline_3b_fp16_l40s_v1/profiles/nsys_baseline.nsys-rep",
+ "report": "/home/<user>/team01_PAA/runs/baseline_3b_fp16_l40s_v1/profiles/nsys_baseline.nsys-rep",
  "tried": [
   {
    "gpu_metrics": "--gpu-metrics-devices=cuda-visible",

@@ -141,6 +141,9 @@ class Eval2DryRunFailures(unittest.TestCase):
     def test_profiling_skipped_without_tools(self):
         out, p = dry("5p,5c", tools=False)
         ch = json.load(open(f"{out}/s5p/choice.json"))
+        if ch["ncu"] and not ch["ncu"].startswith(FAKE_BIN):
+            # the test hides CUDA folders from PATH, but a distro-installed Nsight (e.g. /usr/bin/ncu) cannot be hidden
+            self.skipTest(f"a real ncu is installed at {ch['ncu']}; this test needs a machine without Nsight Compute")
         self.assertIsNone(ch["ncu"])
         self.assertEqual(units(out, "5c"), {})
         self.assertTrue(os.path.exists(f"{out}/markers/5c.DONE"), p.stdout[-1500:])

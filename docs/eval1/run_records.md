@@ -2,7 +2,7 @@
 
 Detailed records of every Eval 1 run: the Colab T4 feasibility check, the L40S (turing) and RTX PRO 5000 runs, the dropped A100 check, and the full RTX PRO 6000 (Colab G4) study, plus the cross-GPU findings and the open items as they stood after Eval 1.
 
-This is a historical record written on 2026-10-26, kept unchanged apart from removing account details. Several open items in section 9 were resolved in Eval 2; see [PROJECT_HANDOFF.md](../../PROJECT_HANDOFF.md) for the current state. Section numbers follow the original document. A few files it mentions were later removed from the repo (they remain in git history): `baseline_rtxpro5000.ipynb` (v1, never run), the A100 check scripts, and the root copy of `optimizations_grid.ipynb` (identical to `team01_PAA/optimizations_grid.ipynb`).
+This is a historical record written on 2026-10-26, kept unchanged apart from removing account details. Several open items in section 9 were resolved in Eval 2; see [docs/methodology.md](../methodology.md) for the current state. Files have since moved: `week1_feasibility.ipynb` and the `team01_PAA/` notebooks and job scripts are in `notebooks/eval1/`, and `main.tex` is in `docs/proposal/`. Section numbers follow the original document. A few files it mentions were later removed from the repo (they remain in git history): `baseline_rtxpro5000.ipynb` (v1, never run), the A100 check scripts, and the root copy of `optimizations_grid.ipynb` (identical to `team01_PAA/optimizations_grid.ipynb`).
 
 ## Hardware timeline
 
@@ -11,7 +11,7 @@ This is a historical record written on 2026-10-26, kept unchanged apart from rem
 | W1 | Oct 9 | Tesla T4 | Colab | 7-check feasibility | `week1_feasibility.ipynb` (outputs inside) |
 | 1a | Oct 16 | L40S | turing node13 (slurm) | Baseline, 5 repeats + look-aheads | `results/l40s_turing/runs/baseline_3b_fp16_l40s_v1/` |
 | 1b | Oct 16 | L40S | turing node13 | 6-cell optimization grid + AWQ | `results/l40s_turing/runs/opt_grid_v1_turing/` |
-| 2a | Oct 16 | RTX PRO 5000 Blackwell (300 W) | team01@10.4.25.63 | Baseline + cap/clock sweep + perplexity | `results/rtxpro5000/runs/baseline_3b_fp16_rtxpro5000_v2/` |
+| 2a | Oct 16 | RTX PRO 5000 Blackwell (300 W) | team account on the lab server | Baseline + cap/clock sweep + perplexity | `results/rtxpro5000/runs/baseline_3b_fp16_rtxpro5000_v2/` |
 | 2b | Oct 16 | RTX PRO 5000 | same | Grid + sudo cap/clock overlay + AWQ | `results/rtxpro5000/runs/opt_grid_v1_rtx/` |
 | 3 | Oct 23 | A100 40GB | Colab (and a turing node10 script) | FP8-KV backend check: **FAILED (setup bug), never re-run** | none |
 | 4 | Oct 25 | RTX PRO 6000 Blackwell Server (600 W, 96 GB) | Colab G4 | Full fresh study, stages 0/1/1b/2/3/4 | `results/rtxpro6000_g4/` |
@@ -46,7 +46,7 @@ This is a historical record written on 2026-10-26, kept unchanged apart from rem
 
 ### Environment
 
-- **Login:** `cs3.406-a@turing.iiit.ac.in`, home `/home/cs3.406-a`, team folder `~/team01_PAA`.
+- **Login:** the course account on the cluster login node (not given here); team folder `~/team01_PAA`.
 - **Slurm:**
   - partition `u22`, reservation `cs3406` (node13, 4× L40S, valid until 2026-12-15), account `cs3406`;
   - QoS medium; interactive `srun` limited to 6 h or less.
@@ -98,7 +98,7 @@ This is a historical record written on 2026-10-26, kept unchanged apart from rem
     - `profiles/` (nsys and ncu reps, CSVs)
   - Executed notebooks: `results/l40s_turing/baseline_l40s_steps1to4_executed.ipynb` and `baseline_l40s_executed.ipynb`.
   - Slurm logs: `results/l40s_turing/logs/slurm-{45286,45291,45329}.out`.
-  - Remote: `/home/cs3.406-a/team01_PAA/runs/baseline_3b_fp16_l40s_v1/`.
+  - Remote: `~/team01_PAA/runs/baseline_3b_fp16_l40s_v1/`.
   - The folder is 1.2 GB, and `nsys_baseline.sqlite` (~0.4 GB) can be regenerated.
 
 ### 4b. Optimization grid: `opt_grid_v1_turing` (2026-10-16 05:24 → ~07:30 IST)
@@ -148,7 +148,7 @@ This is a historical record written on 2026-10-26, kept unchanged apart from rem
 
 ---
 
-## 5. RTX PRO 5000 runs (team01@10.4.25.63)
+## 5. RTX PRO 5000 runs (lab server)
 
 ### Environment
 

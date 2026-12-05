@@ -67,6 +67,10 @@ class LLM:
         print(f"Using {be} backend.", flush=True)
         print("GPU KV cache size: 2,244,176 tokens", flush=True)
 
+    def reset_prefix_cache(self):
+        self.seen = set()
+        return True
+
     def get_tokenizer(self):
         return _Tok()
 

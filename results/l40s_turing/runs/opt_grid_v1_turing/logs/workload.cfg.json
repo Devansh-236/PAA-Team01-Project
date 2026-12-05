@@ -1,7 +1,7 @@
 {
  "model": "Qwen/Qwen2.5-3B-Instruct",
- "out_dir": "/home/cs3.406-a/team01_PAA/runs/opt_grid_v1_turing/workload",
- "text_path": "/home/cs3.406-a/team01_PAA/cache/wikitext2_test.txt",
+ "out_dir": "/home/<user>/team01_PAA/runs/opt_grid_v1_turing/workload",
+ "text_path": "/home/<user>/team01_PAA/cache/wikitext2_test.txt",
  "n_serve": 128,
  "n_longctx": 64,
  "longctx_tokens": 3072

@@ -1,0 +1,1277 @@
+{
+ "F1": {
+  "grid": [
+   {
+    "B": 1,
+    "L_in": 512,
+    "L_out": 16,
+    "decode_share": 0.8169128173130363
+   },
+   {
+    "B": 1,
+    "L_in": 512,
+    "L_out": 64,
+    "decode_share": 0.9469426080136327
+   },
+   {
+    "B": 1,
+    "L_in": 512,
+    "L_out": 256,
+    "decode_share": 0.986185948858664
+   },
+   {
+    "B": 1,
+    "L_in": 512,
+    "L_out": 1024,
+    "decode_share": 0.9965103323794334
+   },
+   {
+    "B": 1,
+    "L_in": 512,
+    "L_out": 4096,
+    "decode_share": 0.9991323028584321
+   },
+   {
+    "B": 1,
+    "L_in": 2048,
+    "L_out": 16,
+    "decode_share": 0.5273269457404487
+   },
+   {
+    "B": 1,
+    "L_in": 2048,
+    "L_out": 64,
+    "decode_share": 0.8169967966623854
+   },
+   {
+    "B": 1,
+    "L_in": 2048,
+    "L_out": 256,
+    "decode_share": 0.947052737934387
+   },
+   {
+    "B": 1,
+    "L_in": 2048,
+    "L_out": 1024,
+    "decode_share": 0.9862952197150993
+   },
+   {
+    "B": 1,
+    "L_in": 2048,
+    "L_out": 4096,
+    "decode_share": 0.9965955335275976
+   },
+   {
+    "B": 1,
+    "L_in": 4096,
+    "L_out": 16,
+    "decode_share": 0.3223788349077092
+   },
+   {
+    "B": 1,
+    "L_in": 4096,
+    "L_out": 64,
+    "decode_share": 0.6555756870602716
+   },
+   {
+    "B": 1,
+    "L_in": 4096,
+    "L_out": 256,
+    "decode_share": 0.8839875789219015
+   },
+   {
+    "B": 1,
+    "L_in": 4096,
+    "L_out": 1024,
+    "decode_share": 0.9683270656641351
+   },
+   {
+    "B": 1,
+    "L_in": 4096,
+    "L_out": 4096,
+    "decode_share": 0.9919697467996812
+   },
+   {
+    "B": 1,
+    "L_in": 8192,
+    "L_out": 16,
+    "decode_share": 0.17264452626675553
+   },
+   {
+    "B": 1,
+    "L_in": 8192,
+    "L_out": 64,
+    "decode_share": 0.45503800569870473
+   },
+   {
+    "B": 1,
+    "L_in": 8192,
+    "L_out": 256,
+    "decode_share": 0.7698435736744391
+   },
+   {
+    "B": 1,
+    "L_in": 8192,
+    "L_out": 1024,
+    "decode_share": 0.9308237883509622
+   },
+   {
+    "B": 1,
+    "L_in": 8192,
+    "L_out": 4096,
+    "decode_share": 0.9821183957265917
+   },
+   {
+    "B": 1,
+    "L_in": 16384,
+    "L_out": 16,
+    "decode_share": 0.06737603400289786
+   },
+   {
+    "B": 1,
+    "L_in": 16384,
+    "L_out": 64,
+    "decode_share": 0.22421883938009257
+   },
+   {
+    "B": 1,
+    "L_in": 16384,
+    "L_out": 256,
+    "decode_share": 0.5363669901689891
+   },
+   {
+    "B": 1,
+    "L_in": 16384,
+    "L_out": 1024,
+    "decode_share": 0.822691737371449
+   },
+   {
+    "B": 1,
+    "L_in": 16384,
+    "L_out": 4096,
+    "decode_share": 0.9493594754042868
+   },
+   {
+    "B": 1,
+    "L_in": 32000,
+    "L_out": 16,
+    "decode_share": 0.028665859714188564
+   },
+   {
+    "B": 1,
+    "L_in": 32000,
+    "L_out": 64,
+    "decode_share": 0.10558351239354069
+   },
+   {
+    "B": 1,
+    "L_in": 32000,
+    "L_out": 256,
+    "decode_share": 0.32073960681910857
+   },
+   {
+    "B": 1,
+    "L_in": 32000,
+    "L_out": 1024,
+    "decode_share": 0.6538304565733504
+   },
+   {
+    "B": 1,
+    "L_in": 32000,
+    "L_out": 4096,
+    "decode_share": 0.8831097240511719
+   },
+   {
+    "B": 16,
+    "L_in": 512,
+    "L_out": 16,
+    "decode_share": 0.2671956914885821
+   },
+   {
+    "B": 16,
+    "L_in": 512,
+    "L_out": 64,
+    "decode_share": 0.5932451343054133
+   },
+   {
+    "B": 16,
+    "L_in": 512,
+    "L_out": 256,
+    "decode_share": 0.8536713727256713
+   },
+   {
+    "B": 16,
+    "L_in": 512,
+    "L_out": 1024,
+    "decode_share": 0.9589081586261055
+   },
+   {
+    "B": 16,
+    "L_in": 512,
+    "L_out": 4096,
+    "decode_share": 0.9901088252005853
+   },
+   {
+    "B": 16,
+    "L_in": 2048,
+    "L_out": 16,
+    "decode_share": 0.08363691023836882
+   },
+   {
+    "B": 16,
+    "L_in": 2048,
+    "L_out": 64,
+    "decode_share": 0.26817922846479053
+   },
+   {
+    "B": 16,
+    "L_in": 2048,
+    "L_out": 256,
+    "decode_share": 0.5979363517167674
+   },
+   {
+    "B": 16,
+    "L_in": 2048,
+    "L_out": 1024,
+    "decode_share": 0.8621880365137604
+   },
+   {
+    "B": 16,
+    "L_in": 2048,
+    "L_out": 4096,
+    "decode_share": 0.9661970931292803
+   },
+   {
+    "B": 16,
+    "L_in": 4096,
+    "L_out": 16,
+    "decode_share": 0.044410646991134874
+   },
+   {
+    "B": 16,
+    "L_in": 4096,
+    "L_out": 64,
+    "decode_share": 0.15696147259635362
+   },
+   {
+    "B": 16,
+    "L_in": 4096,
+    "L_out": 256,
+    "decode_share": 0.42833199771159497
+   },
+   {
+    "B": 16,
+    "L_in": 4096,
+    "L_out": 1024,
+    "decode_share": 0.7540326283598323
+   },
+   {
+    "B": 16,
+    "L_in": 4096,
+    "L_out": 4096,
+    "decode_share": 0.9294203450379752
+   },
+   {
+    "B": 16,
+    "L_in": 8192,
+    "L_out": 16,
+    "decode_share": 0.023015575829087725
+   },
+   {
+    "B": 16,
+    "L_in": 8192,
+    "L_out": 64,
+    "decode_share": 0.08633126347067813
+   },
+   {
+    "B": 16,
+    "L_in": 8192,
+    "L_out": 256,
+    "decode_share": 0.2764342585064647
+   },
+   {
+    "B": 16,
+    "L_in": 8192,
+    "L_out": 1024,
+    "decode_share": 0.6141654053826008
+   },
+   {
+    "B": 16,
+    "L_in": 8192,
+    "L_out": 4096,
+    "decode_share": 0.8792788317771904
+   },
+   {
+    "B": 16,
+    "L_in": 16384,
+    "L_out": 16,
+    "decode_share": 0.012203007187378979
+   },
+   {
+    "B": 16,
+    "L_in": 16384,
+    "L_out": 64,
+    "decode_share": 0.04712542963463505
+   },
+   {
+    "B": 16,
+    "L_in": 16384,
+    "L_out": 256,
+    "decode_share": 0.16560860117310294
+   },
+   {
+    "B": 16,
+    "L_in": 16384,
+    "L_out": 1024,
+    "decode_share": 0.44574634522442835
+   },
+   {
+    "B": 16,
+    "L_in": 16384,
+    "L_out": 4096,
+    "decode_share": 0.7713277562799469
+   },
+   {
+    "B": 16,
+    "L_in": 32000,
+    "L_out": 16,
+    "decode_share": 0.006417564654890355
+   },
+   {
+    "B": 16,
+    "L_in": 32000,
+    "L_out": 64,
+    "decode_share": 0.025185372353257858
+   },
+   {
+    "B": 16,
+    "L_in": 32000,
+    "L_out": 256,
+    "decode_share": 0.09366455902684692
+   },
+   {
+    "B": 16,
+    "L_in": 32000,
+    "L_out": 1024,
+    "decode_share": 0.2924746958636483
+   },
+   {
+    "B": 16,
+    "L_in": 32000,
+    "L_out": 4096,
+    "decode_share": 0.6231403928324861
+   },
+   {
+    "B": 32,
+    "L_in": 512,
+    "L_out": 16,
+    "decode_share": 0.20035705962012149
+   },
+   {
+    "B": 32,
+    "L_in": 512,
+    "L_out": 64,
+    "decode_share": 0.5005575323958671
+   },
+   {
+    "B": 32,
+    "L_in": 512,
+    "L_out": 256,
+    "decode_share": 0.8003565821660237
+   },
+   {
+    "B": 32,
+    "L_in": 512,
+    "L_out": 1024,
+    "decode_share": 0.9412998166122467
+   },
+   {
+    "B": 32,
+    "L_in": 512,
+    "L_out": 4096,
+    "decode_share": 0.9861414349479016
+   },
+   {
+    "B": 32,
+    "L_in": 2048,
+    "L_out": 16,
+    "decode_share": 0.05905309605695593
+   },
+   {
+    "B": 32,
+    "L_in": 2048,
+    "L_out": 64,
+    "decode_share": 0.20157258086090016
+   },
+   {
+    "B": 32,
+    "L_in": 2048,
+    "L_out": 256,
+    "decode_share": 0.5078765132490194
+   },
+   {
+    "B": 32,
+    "L_in": 2048,
+    "L_out": 1024,
+    "decode_share": 0.8164243793730044
+   },
+   {
+    "B": 32,
+    "L_in": 2048,
+    "L_out": 4096,
+    "decode_share": 0.9555221460642475
+   },
+   {
+    "B": 32,
+    "L_in": 4096,
+    "L_out": 16,
+    "decode_share": 0.03375768114355518
+   },
+   {
+    "B": 32,
+    "L_in": 4096,
+    "L_out": 64,
+    "decode_share": 0.12284255127307617
+   },
+   {
+    "B": 32,
+    "L_in": 4096,
+    "L_out": 256,
+    "decode_share": 0.36097438387204145
+   },
+   {
+    "B": 32,
+    "L_in": 4096,
+    "L_out": 1024,
+    "decode_share": 0.699758391803337
+   },
+   {
+    "B": 32,
+    "L_in": 4096,
+    "L_out": 4096,
+    "decode_share": 0.9112151363853624
+   },
+   {
+    "B": 32,
+    "L_in": 8192,
+    "L_out": 16,
+    "decode_share": 0.018412611453183788
+   },
+   {
+    "B": 32,
+    "L_in": 8192,
+    "L_out": 64,
+    "decode_share": 0.0700261979046019
+   },
+   {
+    "B": 32,
+    "L_in": 8192,
+    "L_out": 256,
+    "decode_share": 0.23397446906123273
+   },
+   {
+    "B": 32,
+    "L_in": 8192,
+    "L_out": 1024,
+    "decode_share": 0.5628881016671131
+   },
+   {
+    "B": 32,
+    "L_in": 8192,
+    "L_out": 4096,
+    "decode_share": 0.8591880012739587
+   },
+   {
+    "B": 32,
+    "L_in": 16384,
+    "L_out": 16,
+    "decode_share": 0.010887892405342934
+   },
+   {
+    "B": 32,
+    "L_in": 16384,
+    "L_out": 64,
+    "decode_share": 0.0422130572776019
+   },
+   {
+    "B": 32,
+    "L_in": 16384,
+    "L_out": 256,
+    "decode_share": 0.1503625874187825
+   },
+   {
+    "B": 32,
+    "L_in": 16384,
+    "L_out": 1024,
+    "decode_share": 0.4181280673618222
+   },
+   {
+    "B": 32,
+    "L_in": 16384,
+    "L_out": 4096,
+    "decode_share": 0.7522523285376548
+   },
+   {
+    "B": 32,
+    "L_in": 32000,
+    "L_out": 16,
+    "decode_share": 0.0059794184603833905
+   },
+   {
+    "B": 32,
+    "L_in": 32000,
+    "L_out": 64,
+    "decode_share": 0.023496193128706003
+   },
+   {
+    "B": 32,
+    "L_in": 32000,
+    "L_out": 256,
+    "decode_share": 0.08779614684793788
+   },
+   {
+    "B": 32,
+    "L_in": 32000,
+    "L_out": 1024,
+    "decode_share": 0.2779703977983109
+   },
+   {
+    "B": 32,
+    "L_in": 32000,
+    "L_out": 4096,
+    "decode_share": 0.6062897675731672
+   }
+  ],
+  "crossover": [
+   {
+    "B": 1,
+    "L_in": 2048,
+    "L_out_where_equal": 14.343733435970279
+   },
+   {
+    "B": 1,
+    "L_in": 8192,
+    "L_out_where_equal": 76.68546052209008
+   },
+   {
+    "B": 1,
+    "L_in": 16384,
+    "L_out_where_equal": 221.48575892477191
+   },
+   {
+    "B": 1,
+    "L_in": 32000,
+    "L_out_where_equal": 542.155246677656
+   },
+   {
+    "B": 16,
+    "L_in": 2048,
+    "L_out_where_equal": 175.52482034215316
+   },
+   {
+    "B": 16,
+    "L_in": 8192,
+    "L_out_where_equal": 679.8018080028542
+   },
+   {
+    "B": 16,
+    "L_in": 16384,
+    "L_out_where_equal": 1295.5111091519782
+   },
+   {
+    "B": 16,
+    "L_in": 32000,
+    "L_out_where_equal": 2477.157585534814
+   },
+   {
+    "B": 32,
+    "L_in": 2048,
+    "L_out_where_equal": 255.42972272274554
+   },
+   {
+    "B": 32,
+    "L_in": 8192,
+    "L_out_where_equal": 853.9850468897486
+   },
+   {
+    "B": 32,
+    "L_in": 16384,
+    "L_out_where_equal": 1453.9911865267236
+   },
+   {
+    "B": 32,
+    "L_in": 32000,
+    "L_out_where_equal": 2659.8455033725986
+   }
+  ],
+  "anchors": [
+   {
+    "what": "Eval 1 capacity run: 96 requests x 32k prompt, 256 output tokens each (end to end, measured)",
+    "decode_share": 0.08734208234108487,
+    "prefill_J_per_request": 1080.8853333333332,
+    "total_J_per_request": 1184.326912
+   },
+   {
+    "what": "Eval 2 code edit, batch 1 (376-token median prompt, 544 J per edit measured)",
+    "decode_share": 0.9924355015943095,
+    "prefill_J_per_request": 4.112061333333333,
+    "total_J_per_request": 543.6
+   }
+  ],
+  "note": "prefill J/token from Eval 1 fill phases (0.011 at 2k, 0.033 at 32k); decode J/token from Eval 1 stage 2 (batch 1/16/32 x 2k/8k/32k). Shares are of GPU energy; decode levers act only on the decode share.",
+  "amdahl": [
+   {
+    "decode_share": 1.0,
+    "best_decode_lever_ratio": 0.3,
+    "request_ratio": 0.3
+   },
+   {
+    "decode_share": 0.9,
+    "best_decode_lever_ratio": 0.3,
+    "request_ratio": 0.37
+   },
+   {
+    "decode_share": 0.5,
+    "best_decode_lever_ratio": 0.3,
+    "request_ratio": 0.65
+   },
+   {
+    "decode_share": 0.2,
+    "best_decode_lever_ratio": 0.3,
+    "request_ratio": 0.8600000000000001
+   },
+   {
+    "decode_share": 0.05,
+    "best_decode_lever_ratio": 0.3,
+    "request_ratio": 0.965
+   }
+  ]
+ },
+ "F2": {
+  "rows": [
+   {
+    "cfg": "draft2 @ default",
+    "gpu_J_per_edit": 327.7817982205263,
+    "seconds_per_edit": 1.5460122051716805,
+    "total_J_at": {
+     "0": 327.7817982205263,
+     "50": 405.0824084791103,
+     "100": 482.38301873769433,
+     "200": 636.9842392548624,
+     "300": 791.5854597720304
+    }
+   },
+   {
+    "cfg": "draft4 @ default",
+    "gpu_J_per_edit": 320.8813055970921,
+    "seconds_per_edit": 1.8371432033251611,
+    "total_J_at": {
+     "0": 320.8813055970921,
+     "50": 412.7384657633501,
+     "100": 504.5956259296082,
+     "200": 688.3099462621243,
+     "300": 872.0242665946405
+    }
+   },
+   {
+    "cfg": "ngram4 @ default",
+    "gpu_J_per_edit": 193.6246249597086,
+    "seconds_per_edit": 0.8250190814492911,
+    "total_J_at": {
+     "0": 193.6246249597086,
+     "50": 234.87557903217316,
+     "100": 276.1265331046377,
+     "200": 358.62844124956683,
+     "300": 441.13034939449597
+    }
+   },
+   {
+    "cfg": "ngram8 @ default",
+    "gpu_J_per_edit": 148.15482435267876,
+    "seconds_per_edit": 0.613754773445211,
+    "total_J_at": {
+     "0": 148.15482435267876,
+     "50": 178.8425630249393,
+     "100": 209.53030169719986,
+     "200": 270.90577904172096,
+     "300": 332.28125638624203
+    }
+   },
+   {
+    "cfg": "none @ default",
+    "gpu_J_per_edit": 543.6,
+    "seconds_per_edit": 1.9896130043430325,
+    "total_J_at": {
+     "0": 543.6,
+     "50": 643.0806502171516,
+     "100": 742.5613004343032,
+     "200": 941.5226008686066,
+     "300": 1140.4839013029098
+    }
+   },
+   {
+    "cfg": "none @ 1800",
+    "gpu_J_per_edit": 467.8544205282208,
+    "seconds_per_edit": 2.1394788378534617,
+    "total_J_at": {
+     "0": 467.8544205282208,
+     "50": 574.8283624208939,
+     "100": 681.802304313567,
+     "200": 895.7501880989132,
+     "300": 1109.6980718842594
+    }
+   },
+   {
+    "cfg": "none @ 1545",
+    "gpu_J_per_edit": 471.3310493999111,
+    "seconds_per_edit": 2.4321323638242878,
+    "total_J_at": {
+     "0": 471.3310493999111,
+     "50": 592.9376675911254,
+     "100": 714.5442857823399,
+     "200": 957.7575221647687,
+     "300": 1200.9707585471974
+    }
+   },
+   {
+    "cfg": "ngram4 @ 1800",
+    "gpu_J_per_edit": 164.19324035165866,
+    "seconds_per_edit": 0.9055957624778813,
+    "total_J_at": {
+     "0": 164.19324035165866,
+     "50": 209.47302847555272,
+     "100": 254.7528165994468,
+     "200": 345.31239284723495,
+     "300": 435.871969095023
+    }
+   },
+   {
+    "cfg": "ngram4 @ 1545",
+    "gpu_J_per_edit": 165.1572546198473,
+    "seconds_per_edit": 1.021712654882577,
+    "total_J_at": {
+     "0": 165.1572546198473,
+     "50": 216.24288736397614,
+     "100": 267.328520108105,
+     "200": 369.4997855963627,
+     "300": 471.67105108462044
+    }
+   },
+   {
+    "cfg": "draft2 @ 1800",
+    "gpu_J_per_edit": 262.29391096991003,
+    "seconds_per_edit": 1.5889289887202132,
+    "total_J_at": {
+     "0": 262.29391096991003,
+     "50": 341.7403604059207,
+     "100": 421.18680984193134,
+     "200": 580.0797087139526,
+     "300": 738.972607585974
+    }
+   },
+   {
+    "cfg": "draft2 @ 1545",
+    "gpu_J_per_edit": 257.73421442081417,
+    "seconds_per_edit": 1.7035253968014787,
+    "total_J_at": {
+     "0": 257.73421442081417,
+     "50": 342.9104842608881,
+     "100": 428.086754100962,
+     "200": 598.4392937811099,
+     "300": 768.7918334612577
+    }
+   }
+  ],
+  "breakeven": [
+   {
+    "slower": "none @ 1545",
+    "faster": "none @ 1800",
+    "gpu_J_saved_by_slower": -3.4766288716902523,
+    "seconds_added": 0.29265352597082606,
+    "host_W_where_equal": -11.879675326504794
+   },
+   {
+    "slower": "ngram4 @ 1545",
+    "faster": "ngram4 @ 1800",
+    "gpu_J_saved_by_slower": -0.9640142681886346,
+    "seconds_added": 0.11611689240469569,
+    "host_W_where_equal": -8.302101858089774
+   },
+   {
+    "slower": "draft2 @ 1545",
+    "faster": "draft2 @ 1800",
+    "gpu_J_saved_by_slower": 4.559696549095861,
+    "seconds_added": 0.11459640808126559,
+    "host_W_where_equal": 39.78917511849386
+   },
+   {
+    "slower": "draft4 @ default",
+    "faster": "draft2 @ default",
+    "gpu_J_saved_by_slower": 6.900492623434218,
+    "seconds_added": 0.29113099815348065,
+    "host_W_where_equal": 23.702363084663226
+   },
+   {
+    "slower": "none @ 1800",
+    "faster": "none @ default",
+    "gpu_J_saved_by_slower": 75.7455794717792,
+    "seconds_added": 0.14986583351042926,
+    "host_W_where_equal": 505.42260165328486
+   },
+   {
+    "slower": "draft2 @ 1800",
+    "faster": "draft2 @ default",
+    "gpu_J_saved_by_slower": 65.48788725061627,
+    "seconds_added": 0.04291678354853268,
+    "host_W_where_equal": 1525.9271976092741
+   }
+  ],
+  "ngram_cpu": {
+   "gpu_J_saved_per_edit": 395.44517564732126,
+   "seconds_per_edit": 0.613754773445211,
+   "extra_cpu_W_to_erase_saving": 644.3048474027422
+  },
+  "note": "Edits at batch 1 (Eval 2 E2/E4). Total = GPU energy + host power x wall time. RAPL was not available; host power is swept. A slower setting wins only while host power is below its break-even."
+ },
+ "F3": {
+  "rows": [
+   {
+    "where": "edit, batch 1 (Eval 2 E4)",
+    "combination": "ngram4 x 1800 MHz",
+    "singles": {
+     "ngram4": 0.35618952347260596,
+     "1800 MHz": 0.8606593460784048
+    },
+    "product": 0.30655784235191164,
+    "measured": 0.30204790351666416,
+    "gap": -0.01471154285484011,
+    "gap_ci95": 0.018992427360366586,
+    "corrected": null,
+    "gap_after_correction": null,
+    "mechanism": "prompt lookup's verify step behaves like a plain step: product holds"
+   },
+   {
+    "where": "edit, batch 1 (Eval 2 E4)",
+    "combination": "ngram4 x 1545 MHz",
+    "singles": {
+     "ngram4": 0.35618952347260596,
+     "1545 MHz": 0.8670549105958629
+    },
+    "product": 0.3088358754297234,
+    "measured": 0.30382129253099205,
+    "gap": -0.01623704788750313,
+    "gap_ci95": 0.018623237288006442,
+    "corrected": null,
+    "gap_after_correction": null,
+    "mechanism": "prompt lookup's verify step behaves like a plain step: product holds"
+   },
+   {
+    "where": "edit, batch 1 (Eval 2 E4)",
+    "combination": "draft2 x 1800 MHz",
+    "singles": {
+     "draft2": 0.6029834404351109,
+     "1800 MHz": 0.8606593460784048
+    },
+    "product": 0.5189633335409892,
+    "measured": 0.482512713336847,
+    "gap": -0.0702373710208628,
+    "gap_ci95": 0.01564026639451312,
+    "corrected": null,
+    "gap_after_correction": null,
+    "mechanism": "draft-model steps stretch least under a lower clock (speed 0.97x at 1800 MHz vs 0.93x plain): consistent with kernel-launch-bound draft steps; to be confirmed by a timeline"
+   },
+   {
+    "where": "edit, batch 1 (Eval 2 E4)",
+    "combination": "draft2 x 1545 MHz",
+    "singles": {
+     "draft2": 0.6029834404351109,
+     "1545 MHz": 0.8670549105958629
+    },
+    "product": 0.5228197530372509,
+    "measured": 0.4741247505901659,
+    "gap": -0.09313917877853306,
+    "gap_ci95": 0.01835495396998025,
+    "corrected": null,
+    "gap_after_correction": null,
+    "mechanism": "draft-model steps stretch least under a lower clock (speed 0.97x at 1800 MHz vs 0.93x plain): consistent with kernel-launch-bound draft steps; to be confirmed by a timeline"
+   },
+   {
+    "where": "edit, batch 1 (Eval 2 E2)",
+    "combination": "ngram4 x FP8",
+    "singles": {
+     "ngram4": 0.35618952347260596,
+     "FP8": 0.9960059584146618
+    },
+    "product": 0.35476688770359455,
+    "measured": 0.37095750065089483,
+    "gap": 0.04563732836540102,
+    "gap_ci95": 0.017411521604060308,
+    "corrected": 0.37327790771724173,
+    "gap_after_correction": -0.006216298951462695,
+    "mechanism": "FP8 changes the model's outputs, so lookup acceptance falls (0.555 -> 0.515); correcting for tokens per step closes the gap"
+   },
+   {
+    "where": "long context 16k x 16, FlashInfer (Eval 2 E3b)",
+    "combination": "draft2 x FP8",
+    "singles": {
+     "draft2": 0.7562006310838922,
+     "FP8": 0.7215153360657722
+    },
+    "product": 0.5456103524696435,
+    "measured": 0.6243192049320985,
+    "gap": 0.14425835599744086,
+    "gap_ci95": 0.2619997090547989,
+    "corrected": 0.5832569915863594,
+    "gap_after_correction": 0.07040157930050173,
+    "mechanism": "FP8 shifts draft acceptance (0.824 -> 0.739); correcting for tokens per step"
+   },
+   {
+    "where": "long context 16k x 16, FlashInfer (Eval 2 E3b)",
+    "combination": "(draft2 x FP8) x 1545 MHz",
+    "singles": {
+     "draft2 x FP8": 0.6243192049320985,
+     "1545 MHz (Eval 1, long context)": 0.8091326140884256
+    },
+    "product": 0.5051570303123163,
+    "measured": 0.4984723411849816,
+    "gap": -0.013232893390005551,
+    "gap_ci95": 0.33913447160452154,
+    "corrected": null,
+    "gap_after_correction": null,
+    "mechanism": "clock acts on power only: product holds"
+   },
+   {
+    "where": "long context 32k x 4, FlashInfer (Eval 2 E3b)",
+    "combination": "draft2 x FP8",
+    "singles": {
+     "draft2": 0.7037042557477335,
+     "FP8": 0.7881935487609755
+    },
+    "product": 0.5546551546160071,
+    "measured": 0.6097634134690886,
+    "gap": 0.09935589418840518,
+    "gap_ci95": 0.3523409944841552,
+    "corrected": 0.546582407590133,
+    "gap_after_correction": 0.11559282736068832,
+    "mechanism": "FP8 shifts draft acceptance (0.782 -> 0.801); correcting for tokens per step"
+   },
+   {
+    "where": "long context 32k x 4, FlashInfer (Eval 2 E3b)",
+    "combination": "(draft2 x FP8) x 1545 MHz",
+    "singles": {
+     "draft2 x FP8": 0.6097634134690886,
+     "1545 MHz (Eval 1, long context)": 0.8091326140884256
+    },
+    "product": 0.49337946471572514,
+    "measured": 0.4819255847016497,
+    "gap": -0.023215153514090647,
+    "gap_ci95": 0.24532037058295486,
+    "corrected": null,
+    "gap_after_correction": null,
+    "mechanism": "clock acts on power only: product holds"
+   },
+   {
+    "where": "chat, batch 1 (Eval 1)",
+    "combination": "draft2 x FP8",
+    "singles": {
+     "draft2": 0.8012930285276358,
+     "FP8": 1.0082930607773555
+    },
+    "product": 0.8079382003136868,
+    "measured": 0.7990789594270108,
+    "gap": -0.01096524571215518,
+    "gap_ci95": 0.0855650687147465,
+    "corrected": null,
+    "gap_after_correction": null,
+    "mechanism": "short context: FP8 does nothing, product holds"
+   },
+   {
+    "where": "chat, batch 1 (Eval 1)",
+    "combination": "(draft2 x FP8) x 1545 MHz",
+    "singles": {
+     "draft2 x FP8": 0.7990789594270108,
+     "1545 MHz": 0.8352808071101856
+    },
+    "product": 0.6674553181749608,
+    "measured": 0.5848313071682845,
+    "gap": -0.12378957625597653,
+    "gap_ci95": 0.1965064440796749,
+    "corrected": 0.6283142901350565,
+    "gap_after_correction": -0.06920578387199394,
+    "mechanism": "same draft x clock interaction as on edits; using the draft-specific clock factor measured on edits (out of sample)"
+   },
+   {
+    "where": "long context 16k x 16, Triton (Eval 1)",
+    "combination": "FP8 x 1545 MHz",
+    "singles": {
+     "FP8": 0.7135542199098468,
+     "1545 MHz": 0.8091326140884256
+    },
+    "product": 0.5773599912494817,
+    "measured": 0.5873450743695445,
+    "gap": 0.017294380059923897,
+    "gap_ci95": 0.30732680991159783,
+    "corrected": null,
+    "gap_after_correction": null,
+    "mechanism": "FP8 saves bytes but adds conversion work on the SMs, which a lower clock makes relatively dearer: predicted sign (+), small"
+   }
+  ],
+  "note": "gap = measured / product - 1; ci95 combines the repeat-to-repeat intervals of the three cells (relative, in quadrature). 'corrected' replaces the product with a mechanism-based prediction."
+ },
+ "F4": {
+  "points": [
+   {
+    "source": "Eval 1 stage 2 ctx_b1_2k (Triton, Qwen2.5-3B)",
+    "kv_over_w": 0.013000982820097245,
+    "measured": 0.9993578981889262,
+    "ci95": 0.038571832202763466,
+    "bytes_model": 0.9935829367194178,
+    "with_overhead": 1.0157510569594361
+   },
+   {
+    "source": "Eval 1 stage 2 ctx_b16_2k (Triton, Qwen2.5-3B)",
+    "kv_over_w": 0.20801572512155592,
+    "measured": 0.9094342857327572,
+    "ci95": 0.012211499981071183,
+    "bytes_model": 0.9139018968065897,
+    "with_overhead": 0.9360700170466081
+   },
+   {
+    "source": "Eval 1 stage 2 ctx_b32_2k (Triton, Qwen2.5-3B)",
+    "kv_over_w": 0.41603145024311183,
+    "measured": 0.8775399734879531,
+    "ci95": 0.030722244981833974,
+    "bytes_model": 0.853099502072611,
+    "with_overhead": 0.8752676223126293
+   },
+   {
+    "source": "Eval 1 stage 2 ctx_b1_8k (Triton, Qwen2.5-3B)",
+    "kv_over_w": 0.049709640194489466,
+    "measured": 0.9754035019596345,
+    "ci95": 0.011779290088427817,
+    "bytes_model": 0.9763221950665903,
+    "with_overhead": 0.9984903153066087
+   },
+   {
+    "source": "Eval 1 stage 2 ctx_b16_8k (Triton, Qwen2.5-3B)",
+    "kv_over_w": 0.7953542431118314,
+    "measured": 0.8096221352098825,
+    "ci95": 0.05818692897642448,
+    "bytes_model": 0.7784965707566245,
+    "with_overhead": 0.8006646909966428
+   },
+   {
+    "source": "Eval 1 stage 2 ctx_b32_8k (Triton, Qwen2.5-3B)",
+    "kv_over_w": 1.590708486223663,
+    "measured": 0.7482051493671806,
+    "ci95": 0.006666110412909523,
+    "bytes_model": 0.6929973992283567,
+    "with_overhead": 0.715165519468375
+   },
+   {
+    "source": "Eval 1 stage 2 ctx_b1_32k (Triton, Qwen2.5-3B)",
+    "kv_over_w": 0.19195568752025932,
+    "measured": 0.9074965268615742,
+    "ci95": 0.005469881508296564,
+    "bytes_model": 0.9194786813259799,
+    "with_overhead": 0.9416468015659982
+   },
+   {
+    "source": "Eval 1 stage 2 ctx_b16_32k (Triton, Qwen2.5-3B)",
+    "kv_over_w": 3.071291000324149,
+    "measured": 0.6459337539261519,
+    "ci95": 0.00831458900349771,
+    "bytes_model": 0.6228111672587862,
+    "with_overhead": 0.6449792874988045
+   },
+   {
+    "source": "Eval 1 stage 2 ctx_b32_32k (Triton, Qwen2.5-3B)",
+    "kv_over_w": 6.142582000648298,
+    "measured": 0.6284605952672875,
+    "ci95": 0.0133579703793776,
+    "bytes_model": 0.5700026964975156,
+    "with_overhead": 0.5921708167375339
+   },
+   {
+    "source": "Eval 2 E3b ctx_b16_16k (FlashInfer, Coder-3B)",
+    "kv_over_w": 1.5295273905996758,
+    "measured": 0.7215153360657722,
+    "ci95": 0.017984180619595544,
+    "bytes_model": 0.697665382813453,
+    "with_overhead": 0.7198335030534714
+   },
+   {
+    "source": "Eval 2 E3b ctx_b4_32k (FlashInfer, Coder-3B)",
+    "kv_over_w": 0.7647636952998379,
+    "measured": 0.7881935487609755,
+    "ci95": 0.053867358008514325,
+    "bytes_model": 0.7833240514476068,
+    "with_overhead": 0.8054921716876251
+   }
+  ],
+  "median_abs_err": 0.02147584239137479,
+  "max_abs_err": 0.06128261897417708,
+  "fp8_delta": 0.022168120240018314,
+  "model_size_predictions": [
+   {
+    "model": "Qwen2.5-Coder-1.5B",
+    "batch": 1,
+    "context": 2048,
+    "kv_over_w": 0.019003319093851133,
+    "fp8_ratio_predicted": 1.012843656453801
+   },
+   {
+    "model": "Qwen2.5-Coder-1.5B",
+    "batch": 16,
+    "context": 16000,
+    "kv_over_w": 2.3754148867313916,
+    "fp8_ratio_predicted": 0.670298058863409
+   },
+   {
+    "model": "Qwen2.5-Coder-1.5B",
+    "batch": 4,
+    "context": 32000,
+    "kv_over_w": 1.1877074433656958,
+    "fp8_ratio_predicted": 0.7507178751518411
+   },
+   {
+    "model": "Qwen2.5-Coder-1.5B",
+    "batch": 32,
+    "context": 32000,
+    "kv_over_w": 9.501659546925566,
+    "fp8_ratio_predicted": 0.569779642758512
+   },
+   {
+    "model": "Qwen2.5-Coder-3B",
+    "batch": 1,
+    "context": 2048,
+    "kv_over_w": 0.012236219124797406,
+    "fp8_ratio_predicted": 1.016123968245844
+   },
+   {
+    "model": "Qwen2.5-Coder-3B",
+    "batch": 16,
+    "context": 16000,
+    "kv_over_w": 1.5295273905996758,
+    "fp8_ratio_predicted": 0.7198335030534714
+   },
+   {
+    "model": "Qwen2.5-Coder-3B",
+    "batch": 4,
+    "context": 32000,
+    "kv_over_w": 0.7647636952998379,
+    "fp8_ratio_predicted": 0.8054921716876251
+   },
+   {
+    "model": "Qwen2.5-Coder-3B",
+    "batch": 32,
+    "context": 32000,
+    "kv_over_w": 6.118109562398703,
+    "fp8_ratio_predicted": 0.5924114897213258
+   },
+   {
+    "model": "Qwen2.5-Coder-7B",
+    "batch": 1,
+    "context": 2048,
+    "kv_over_w": 0.0077111301378857515,
+    "fp8_ratio_predicted": 1.0183420584315956
+   },
+   {
+    "model": "Qwen2.5-Coder-7B",
+    "batch": 16,
+    "context": 16000,
+    "kv_over_w": 0.9638912672357189,
+    "fp8_ratio_predicted": 0.7767647001737825
+   },
+   {
+    "model": "Qwen2.5-Coder-7B",
+    "batch": 4,
+    "context": 32000,
+    "kv_over_w": 0.48194563361785947,
+    "fp8_ratio_predicted": 0.8595624136995934
+   },
+   {
+    "model": "Qwen2.5-Coder-7B",
+    "batch": 32,
+    "context": 32000,
+    "kv_over_w": 3.8555650689428758,
+    "fp8_ratio_predicted": 0.625142746859296
+   }
+  ],
+  "gpu_predictions": [
+   {
+    "gpu": "RTX PRO 6000 (96 GB, this GPU)",
+    "model": "Qwen2.5-Coder-1.5B",
+    "max_kv_over_w": 26.313915857605178,
+    "best_fp8_ratio_predicted": 0.5404738074438098
+   },
+   {
+    "gpu": "RTX PRO 6000 (96 GB, this GPU)",
+    "model": "Qwen2.5-Coder-3B",
+    "max_kv_over_w": 12.679092382495948,
+    "best_fp8_ratio_predicted": 0.5587202529414401
+   },
+   {
+    "gpu": "RTX PRO 6000 (96 GB, this GPU)",
+    "model": "Qwen2.5-Coder-7B",
+    "max_kv_over_w": 4.541694024950755,
+    "best_fp8_ratio_predicted": 0.6123932387234307
+   },
+   {
+    "gpu": "H100 / A100 80 GB",
+    "model": "Qwen2.5-Coder-1.5B",
+    "max_kv_over_w": 21.653721682847895,
+    "best_fp8_ratio_predicted": 0.5442395488114469
+   },
+   {
+    "gpu": "H100 / A100 80 GB",
+    "model": "Qwen2.5-Coder-3B",
+    "max_kv_over_w": 10.345218800648299,
+    "best_fp8_ratio_predicted": 0.5662395488114469
+   },
+   {
+    "gpu": "H100 / A100 80 GB",
+    "model": "Qwen2.5-Coder-7B",
+    "max_kv_over_w": 3.5961917268548915,
+    "best_fp8_ratio_predicted": 0.6309538345257326
+   },
+   {
+    "gpu": "L40S (48 GB)",
+    "model": "Qwen2.5-Coder-1.5B",
+    "max_kv_over_w": 12.333333333333334,
+    "best_fp8_ratio_predicted": 0.5596681202400183
+   },
+   {
+    "gpu": "L40S (48 GB)",
+    "model": "Qwen2.5-Coder-3B",
+    "max_kv_over_w": 5.6774716369529985,
+    "best_fp8_ratio_predicted": 0.5970467610167174
+   },
+   {
+    "gpu": "L40S (48 GB)",
+    "model": "Qwen2.5-Coder-7B",
+    "max_kv_over_w": 1.7051871306631647,
+    "best_fp8_ratio_predicted": 0.706998217327397
+   },
+   {
+    "gpu": "L4 (24 GB)",
+    "model": "Qwen2.5-Coder-1.5B",
+    "max_kv_over_w": 5.343042071197411,
+    "best_fp8_ratio_predicted": 0.6009946508522632
+   },
+   {
+    "gpu": "L4 (24 GB)",
+    "model": "Qwen2.5-Coder-3B",
+    "max_kv_over_w": 2.1766612641815235,
+    "best_fp8_ratio_predicted": 0.6795660794236918
+   },
+   {
+    "gpu": "L4 (24 GB)",
+    "model": "Qwen2.5-Coder-7B",
+    "max_kv_over_w": 0.28693368351936965,
+    "best_fp8_ratio_predicted": 0.9106885284032836
+   }
+  ],
+  "note": "FP8 J/token ratio = (1 + r/2) / (1 + r) + delta, r = KV bytes / weight bytes (16-bit KV). The GPU enters only through how large r can get (memory) and through delta; joules per byte cancel in the ratio. Model sizes and other GPUs are PREDICTIONS, not measurements."
+ }
+}

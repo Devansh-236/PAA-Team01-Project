@@ -11,7 +11,7 @@
   {
    "name": "ppl_wikitext2",
    "kind": "ppl",
-   "text_path": "/home/cs3.406-a/team01_PAA/cache/wikitext2_test.txt",
+   "text_path": "/home/<user>/team01_PAA/cache/wikitext2_test.txt",
    "chunk": 1024,
    "max_tokens": 65536,
    "batch": 8,

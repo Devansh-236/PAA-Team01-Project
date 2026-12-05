@@ -1,0 +1,130 @@
+{
+ "ok": true,
+ "phases": [
+  {
+   "name": "ctx_b4_8k_fill",
+   "kind": "prefill_long",
+   "batch": 4,
+   "ctx": 8192,
+   "prompt_tokens": 32768,
+   "t_start": 1796345892.9449956,
+   "t_end": 1796345893.7668204,
+   "dur": 0.822,
+   "metrics_delta": {
+    "vllm:spec_decode_num_drafts": 0,
+    "vllm:spec_decode_num_draft_tokens": 0,
+    "vllm:spec_decode_num_accepted_tokens": 0,
+    "vllm:spec_decode_num_accepted_tokens_per_pos": [
+     0,
+     0
+    ],
+    "vllm:prefix_cache_queries": 32768,
+    "vllm:prefix_cache_hits": 0,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   },
+   "steady_W": 559.46,
+   "peak_W": 639.74,
+   "power_source": "instant",
+   "n_samples": 36,
+   "energy_J": 462.364,
+   "avg_W_energy": 562.61,
+   "J_per_token": 0.01411,
+   "sm_MHz": 2341.3,
+   "mem_MHz": 12481.0,
+   "temp_C": 48.2,
+   "util_gpu": 85.2,
+   "mem_used_MB": 92221.0,
+   "enforced_limit_W": 600.0,
+   "throttle": {
+    "SwPowerCap": 0.86
+   },
+   "tok_per_s": 39863.7
+  },
+  {
+   "name": "ctx_b4_8k",
+   "kind": "ctx",
+   "batch": 4,
+   "ctx": 8192,
+   "decode_len": 128,
+   "output_tokens": 3072,
+   "calls": 6,
+   "call_s_mean": 1.0105,
+   "call_s_p50": 1.0104,
+   "call_s_p90": 1.0154,
+   "tpot_ms": 7.894,
+   "t_start": 1796345895.7691894,
+   "t_end": 1796345901.8322515,
+   "dur": 6.063,
+   "metrics_delta": {
+    "vllm:spec_decode_num_drafts": 1223,
+    "vllm:spec_decode_num_draft_tokens": 2446,
+    "vllm:spec_decode_num_accepted_tokens": 1849,
+    "vllm:spec_decode_num_accepted_tokens_per_pos": [
+     972,
+     877
+    ],
+    "vllm:prefix_cache_queries": 196608,
+    "vllm:prefix_cache_hits": 196224,
+    "vllm:external_prefix_cache_queries": 0,
+    "vllm:external_prefix_cache_hits": 0,
+    "vllm:num_preemptions": 0,
+    "vllm:request_num_preemptions": null
+   },
+   "steady_W": 240.49,
+   "peak_W": 270.17,
+   "power_source": "instant",
+   "n_samples": 257,
+   "energy_J": 1447.707,
+   "avg_W_energy": 238.77,
+   "J_per_token": 0.471259,
+   "sm_MHz": 2332.7,
+   "mem_MHz": 12481.0,
+   "temp_C": 39.7,
+   "util_gpu": 67.4,
+   "mem_used_MB": 92221.0,
+   "enforced_limit_W": 600.0,
+   "throttle": {},
+   "tok_per_s": 506.7
+  }
+ ],
+ "events": {
+  "load_start": 1796345802.9673154,
+  "load_end": 1796345892.3034618,
+  "warm_end": 1796345892.8838756
+ },
+ "pid": 3786,
+ "vllm_version": "0.32.0",
+ "backend_pin_method": "kwarg",
+ "backend_pin_errors": [],
+ "engine_kwargs": {
+  "dtype": "float16",
+  "seed": 0,
+  "gpu_memory_utilization": 0.92,
+  "max_model_len": 32768,
+  "enable_prefix_caching": true,
+  "disable_log_stats": false,
+  "speculative_config": {
+   "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+   "num_speculative_tokens": 2
+  }
+ },
+ "load_s": 89.3,
+ "kv_cache_dtype_effective": "auto",
+ "num_gpu_blocks": 105969,
+ "block_size": 16,
+ "smoke_text": " Paris\nYou are given a question and an answer. Your task is to determine if the answer is correct for the question",
+ "rc": 0,
+ "wall_s": 108,
+ "name": "pre_flashinfer_draft2",
+ "cfg_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "applied": {
+  "setting": null
+ },
+ "restored": null,
+ "other_gpu_pids": [],
+ "attention_backend": "FLASHINFER",
+ "kv_cache_tokens": 1695504
+}

@@ -1,6 +1,6 @@
 ```
 ========================== BASELINE RUN STATUS ==========================
-run: /home/cs3.406-a/team01_PAA/runs/baseline_3b_fp16_l40s_v1
+run: /home/<user>/team01_PAA/runs/baseline_3b_fp16_l40s_v1
 this session: 5 min used, 475 min left in slot
 repeats complete: 5/5
   install      ok               24.7 min

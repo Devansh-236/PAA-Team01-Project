@@ -1,0 +1,571 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs,tabularx,xcolor,amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\definecolor{note}{HTML}{8A3B12}
+\newcommand{\cfg}[1]{\texttt{#1}}
+\newcommand{\caveat}[1]{\par\smallskip{\color{note}\textbf{Caveat.} #1}\par}
+
+\title{\textbf{Eval 3: choosing the levers for each request}\\[0.3em]\large What we built, why, and what two GPU runs showed}
+\author{Team01 --- Joules per Code Edit}
+\date{4 December 2026 (eval on the morning of 5 December)}
+
+\begin{document}
+\maketitle
+
+\section*{The one-paragraph version}
+In Evals 1 and 2 we measured what each energy lever does on the RTX PRO 6000 when serving Qwen2.5-Coder-3B with
+stock vLLM 0.32: speculative decoding, 8-bit (FP8) KV cache, the attention kernel, and the SM clock. The answer always was
+``it depends'' --- on the request type, the batch size and the context length. Eval 3 turns those measurements into a
+\textbf{policy}: a small algorithm that looks at what kind of request is coming and how busy the server is, and picks the
+lever combination predicted to use the fewest joules per request while staying within a latency budget. We then
+\textbf{measure} the policy's choices on the GPU against three baselines: stock vLLM, the best single setting chosen in
+hindsight, and an oracle that knows the best setting for each type. The same work answers the four Eval 2 feedback
+points (Section~\ref{sec:feedback}).
+
+\textbf{Result (Sections~\ref{sec:results} and~\ref{sec:results2}).} On the GPU the policy used 0.33--0.56 of stock vLLM's GPU
+energy per request, at no more than 1.17$\times$ stock latency and with an unchanged edit pass rate. We then measured all 30
+lossless lever combinations. Against the true best single setting, the policy uses \textbf{10--19\% less energy} even when that
+setting is allowed to break the latency target (27--51\% less when it must meet it). It is \textbf{within 0.5--3.5\% of the
+measured oracle} on every mix and picks the measured best of 30 options for 4 of 7 request cells. Its out-of-sample
+prediction error is a median of 6.1\%. Two lessons came back: long prefill runs at the 600\,W power limit, so the kernel and
+the clock matter there (61\% less prefill energy at 32k); and FP8 KV saves 16\% on long requests but raises perplexity
+most at exactly those lengths. The live online correction worked mechanically but did not save energy, because it was too
+slow to react.
+
+\section{The levers the policy can pull}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+Lever & Options & What it changes \\
+\midrule
+Speculation & none; prompt lookup (\cfg{ngram}) guessing 4 or 8 tokens; a 0.5B draft model guessing 2 or 4 & tokens per forward pass \\
+KV precision & 16-bit; FP8 & bytes read per decode step at long context \\
+Attention kernel & Triton (vLLM default); FlashInfer & cost of verifying guesses at long context \\
+SM clock & default boost; locked at 1800 or 1545 MHz & power per step \\
+\bottomrule
+\end{tabularx}
+
+Power capping is not a lever: Eval 1 showed it never binds during decode. Settings are written
+\cfg{spec/kv/kernel/clock}, e.g.\ \cfg{ngram8/fp16/Triton/1800}. \textbf{Stock} is \cfg{none/fp16/Triton/default}.
+We stay on the RTX PRO 6000 only: Eval 1 showed no useful power asymmetry on the RTX 5000 or L40S.
+
+\section{Request types and workload mixes}
+The policy distinguishes four request types, each built from data we already measured:
+
+\begin{tabularx}{\textwidth}{@{}llllX@{}}
+\toprule
+Type & Prompt & Answer & Context & Example \\
+\midrule
+\cfg{edit} & $\sim$376 tok & $\sim$374 tok & short & ``rewrite this function so that \dots'' (CanItEdit) \\
+\cfg{chat} & $\sim$40 tok & $\le$256 tok & short & a general question (Eval 1 chat prompts) \\
+\cfg{long} & cached 16k & 512 tok & 16k & generate with a whole repository already in the cache \\
+\cfg{repo\_qa} & 16k & 64 tok & 16k & a short answer about a long file: mostly prefill \\
+\bottomrule
+\end{tabularx}
+
+A \textbf{mix} says what share of stock energy each type accounts for: M1 edit-heavy (70/10/10/10 for
+edit/chat/long/repo\_qa), M2 coding assistant (50/15/20/15), M3 even (25 each), M4 long-context-heavy (15/15/45/25).
+Each mix is evaluated at \textbf{low load} (batch 1) and \textbf{high load} (batch 16; long-context requests always batch 16).
+
+\section{How the policy decides}
+\subsection{Step 1: predict energy with a model built from Evals 1 and 2}
+For a lever combination, the predicted decode energy per token relative to stock is a product of factors, each fitted
+to a measurement we already have:
+\[
+\frac{J}{J_{\text{stock}}} \;=\; \underbrace{\frac{C_{\text{step}}(\text{spec},B)\;m_E(\text{kernel},L)}{\tau}}_{\text{speculation}}
+\;\times\; \underbrace{\beta(\text{kv},B,L)}_{\text{KV bytes}} \;\times\; \underbrace{\varphi_E(\text{clock},\text{family})}_{\text{clock}}
+\]
+\begin{itemize}
+\item $\tau = 1 + k\,a$ is the number of tokens produced per forward pass with $k$ guesses and acceptance rate $a$. For example,
+the draft model with $k{=}2$ and $a{=}0.97$ gives $\tau{=}2.94$, which matches vLLM's own counter.
+\item $C_{\text{step}}$ is how much dearer one speculative step is than a plain step: 1.77$\times$ for the draft model at batch 1, measured in Eval 2.
+\item $m_E$ is the kernel penalty at long context. Triton verifies guesses badly at 16k tokens; FlashInfer barely pays.
+\item $\beta = (W + KV/2)/(W+KV) + 0.022$ is the bytes model for FP8. It halves the KV bytes but not the weight bytes $W$,
+so it only helps when the KV cache is large next to the weights. At a short edit, $\beta \approx 1$.
+\item $\varphi_E$ is the clock's energy factor, fitted separately for plain decoding, prompt lookup and the draft model, because
+they respond differently. This is the ``levers do not simply multiply'' finding (F3).
+\end{itemize}
+Prefill energy comes from the Eval 1 fill phases. In whole-system mode, host energy (host power $\times$ time) is added.
+
+\subsection{Step 2: rules that encode what we learned the hard way}
+\begin{enumerate}
+\item No speculation on Triton at 8k tokens of context or more: verification becomes so dear that it costs more energy than it saves.
+\item In \emph{lossless} mode (the default) FP8 KV is forbidden, because it changes outputs. In \emph{eco} mode it is allowed only where the bytes model predicts at least a 10\% saving.
+\item Speculate only if the expected tokens per step beat the step cost with a 10\% margin ($\tau > 1.1\,C_{\text{step}}$).
+\item The predicted latency must be within the target (default 1.2$\times$ stock).
+\end{enumerate}
+Among the combinations that pass all four rules, the policy picks the one with the lowest predicted energy. If none
+passes, it falls back to a safe default.
+
+\subsection{Step 3: correct itself online}
+Prompt lookup only pays when the answer copies the prompt (edits do; chat mostly does not). The policy therefore tracks the
+\textbf{acceptance rate} it actually sees per request type, with an exponentially weighted average (weight 0.3) that is
+shared across guess lengths of the same method. If acceptance falls, the model's predicted energy rises and the choice moves.
+Every 60 s it briefly re-tries a setting it had dropped, so it can come back. In simulation, when edits stop matching their
+prompts, the policy leaves prompt lookup within 6 windows and settles on \cfg{draft4/fp16/Triton/1545}.
+
+\section{What the simulation says (before any new GPU time)}
+The simulator lets the policy choose from its model, then scores the outcome on \emph{measured} Eval 1/2 cells, or on the
+nearest measured cell scaled by the model where that exact combination was never measured (``anchored'').
+
+\begin{tabularx}{\textwidth}{@{}Xccccc@{}}
+\toprule
+Mix (lossless, latency $\le$1.2$\times$) & Load & Best fixed & \textbf{Policy} & Oracle & Policy vs best fixed \\
+\midrule
+M1 edit-heavy & batch 1 & 0.397 & \textbf{0.362} & 0.362 & $-8.9\%$ \\
+M1 edit-heavy & batch 16 & 0.613 & \textbf{0.450} & 0.452 & $-26.6\%$ \\
+M2 coding assistant & batch 1 & 0.503 & \textbf{0.444} & 0.444 & $-11.7\%$ \\
+M2 coding assistant & batch 16 & 0.653 & \textbf{0.521} & 0.523 & $-20.2\%$ \\
+M3 even & batch 1 & 0.632 & \textbf{0.551} & 0.551 & $-12.7\%$ \\
+M3 even & batch 16 & 0.717 & \textbf{0.620} & 0.623 & $-13.6\%$ \\
+M4 long-context-heavy & batch 1 & 0.654 & \textbf{0.589} & 0.589 & $-10.0\%$ \\
+M4 long-context-heavy & batch 16 & 0.716 & \textbf{0.635} & 0.637 & $-11.3\%$ \\
+\bottomrule
+\end{tabularx}
+\smallskip
+Numbers are GPU energy per request relative to stock (1.0); lower is better. Typical policy choices:
+\begin{itemize}
+\item edits $\rightarrow$ \cfg{ngram8/fp16/Triton/1800}; chat $\rightarrow$ \cfg{draft2/fp16/Triton/1545};
+\item long $\rightarrow$ \cfg{draft2/fp16/FI/1545}; repo\_qa $\rightarrow$ \cfg{ngram4/fp16/FI/1545}.
+\end{itemize}
+With 300\,W of host power counted, the 1545\,MHz choices move to 1800\,MHz, because running slower stops paying.
+
+\caveat{These are not yet results we can claim. (1) None of the policy's exact choices was ever measured: they combine
+levers in ways Eval 2 did not test, so 0\% of the policy's score is ``measured''. (2) The policy matches the oracle partly
+because both are judged by the same model. (3) The model's error on held-out cells is a median of 6.8\% (maximum 12\%). (4) At
+batch 16 the chat choice is scored at 1.23$\times$ stock latency, just over the 1.2$\times$ target. The GPU run exists to
+replace all of this with measurements --- see Section~\ref{sec:results}.}
+
+\section{The GPU run}
+\subsection{What gets measured}
+Before the run, \cfg{python3 -m policy.plan} \textbf{freezes} every system's choice for every mix and load, and the
+policy's predicted energy and latency for every cell, in \cfg{eval3\_plan.json} (pre-registration). The union of all
+choices is \textbf{10 lever combinations}. Each becomes one engine ``unit'' that runs a timed phase for every (request type,
+batch) that some system uses it for:
+
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Unit (lever combination) & Phases it runs \\
+\midrule
+\cfg{none/fp16/Triton/default} (stock) & all seven: edit b1, edit b16, chat b1, chat b16, long b16, repo\_qa b1, repo\_qa b16 \\
+\cfg{draft2/fp16/FI/1545} & chat b1, edit b1, long b16, repo\_qa b1 \\
+\cfg{draft2/fp16/FI/1800} & chat b1, chat b16, edit b16, long b16, repo\_qa b16 \\
+\cfg{draft2/fp16/Triton/1545} & chat b1, chat b16 \\
+\cfg{draft2/fp16/Triton/1800} & chat b1, chat b16 \\
+\cfg{ngram4/fp16/FI/1545} & repo\_qa b1, repo\_qa b16 \\
+\cfg{ngram4/fp16/FI/1800} & chat b1, edit b1, long b16, repo\_qa b1, repo\_qa b16 \\
+\cfg{ngram4/fp16/FI/default} & chat b16, edit b16, long b16, repo\_qa b16 \\
+\cfg{ngram8/fp16/FI/1800} & chat b1, edit b1, edit b16, long b16, repo\_qa b1 \\
+\cfg{ngram8/fp16/Triton/1800} & edit b1, edit b16 \\
+\bottomrule
+\end{tabularx}
+
+\subsection{How each unit runs, and why}
+\begin{itemize}
+\item \textbf{A fresh vLLM engine per unit}, with the clock locked for the whole unit. This mirrors how a real deployment
+would switch: an engine setup lives for a window of time (``window mode'').
+\item \textbf{3 repeats, units in shuffled order}, so drift in temperature or the machine does not line up with one setting.
+\item \textbf{Every ratio is paired with stock in the same repeat.} This cancels repeat-to-repeat drift.
+\item \textbf{Edit and chat phases start from an empty prefix cache.} Several phases in one engine send the same prompts.
+Without the reset, whichever phase ran second would get free cache hits, and the order would bias the result.
+\item \textbf{repo\_qa prefill has its own repeated timed window} of fresh 16k-token prompts. One 16k fill lasts about
+0.3\,s, too short to read reliably from the GPU energy counter.
+\item \textbf{Edit outputs are kept and scored} against CanItEdit's tests, to confirm the choices are lossless (stage 6t).
+\item \textbf{Preflight (6p)} re-checks the draft model and FlashInfer+speculation, and times 30 clock switches. That tells us
+whether per-request clock switching would even be practical.
+\end{itemize}
+
+\subsection{Time and the 7-hour cap}
+From Eval 2's real unit times: about 15\,min of install and preflight, about 50\,min per repeat (the stock unit is the
+longest at about 8--9\,min), then about 5\,min of pass-rate scoring. The total is roughly \textbf{3--3.5 hours}.
+\emph{Actual:} 22\,min of setup and preflight, 125\,min for the 30 units, and 9\,min of scoring, which is 2.6\,h and
+29.9 compute units. Every unit succeeded on the first try.
+
+The run carries a \textbf{7-hour cap}. Before each unit it checks whether that unit would finish before the cap; if not, it
+stops cleanly and keeps everything measured so far. The cap is not about compute units. It guarantees the results arrive
+with time left on 4 December to analyse them, make figures and update the slides. A hung engine is killed after 40\,min and
+not retried in later repeats, so one bad setting cannot eat the day.
+
+\subsection{What the analysis reports}
+\cfg{analyze\_eval3.py} turns the raw results into:
+\begin{enumerate}
+\item every measured cell's energy and latency ratio vs stock (mean $\pm$ 95\% CI over repeats), with the acceptance rate,
+next to the frozen prediction and its error;
+\item for every mix and load, the measured energy ratio of stock, best fixed, policy and oracle, using the frozen choices, both
+GPU-only and with 300\,W of host power;
+\item the \textbf{regret}: how much worse the policy's pick was than the best option we actually measured for that request type;
+\item edit pass rates for every unit.
+\end{enumerate}
+The claims we will test: the policy beats the best single setting; it is within 5\% of the oracle; its worst latency meets
+the target; its per-cell predictions are within about 10\%; and its choices keep the edit pass rate.
+
+\section{Results of the GPU run}\label{sec:results}
+All 30 units (10 lever combinations $\times$ 3 repeats) ran without a failure on 3--4 December 2026, using vLLM 0.32.0 and
+FlashInfer 0.7.0.post1. Every number below is a ratio against stock in the same repeat, given as mean $\pm$ 95\% confidence
+interval over the 3 repeats. \textbf{Lower is better.} The full tables are in
+\cfg{results/rtxpro6000\_g4\_eval3/summary\_eval3.md}.
+
+\subsection{Headline: the policy against the baselines}
+{\small
+\begin{tabularx}{\textwidth}{@{}Xcccccc@{}}
+\toprule
+Mix & Batch & Host & Best fixed & \textbf{Policy} & vs best fixed & worst latency \\
+\midrule
+M1 edit-heavy & 1 & --- & 0.380 $\pm$ 0.016 & \textbf{0.327 $\pm$ 0.016} & $-13.8\%$ & 1.13 \\
+M1 edit-heavy & 16 & --- & 0.579 $\pm$ 0.059 & \textbf{0.399 $\pm$ 0.037} & $-31.0\%$ & 1.17 \\
+M2 coding assistant & 1 & --- & 0.488 $\pm$ 0.017 & \textbf{0.399 $\pm$ 0.015} & $-18.1\%$ & 1.13 \\
+M2 coding assistant & 16 & --- & 0.606 $\pm$ 0.052 & \textbf{0.460 $\pm$ 0.034} & $-24.1\%$ & 1.17 \\
+M3 even & 1 & --- & 0.574 $\pm$ 0.047 & \textbf{0.482 $\pm$ 0.012} & $-16.1\%$ & 1.13 \\
+M3 even & 16 & --- & 0.642 $\pm$ 0.045 & \textbf{0.532 $\pm$ 0.032} & $-17.2\%$ & 1.17 \\
+M4 long-context-heavy & 1 & --- & 0.595 $\pm$ 0.015 & \textbf{0.533 $\pm$ 0.013} & $-10.4\%$ & 1.13 \\
+M4 long-context-heavy & 16 & --- & 0.643 $\pm$ 0.036 & \textbf{0.561 $\pm$ 0.023} & $-12.7\%$ & 1.17 \\
+\midrule
+M1 edit-heavy & 1 & 300\,W & 0.453 $\pm$ 0.014 & \textbf{0.427 $\pm$ 0.008} & $-5.7\%$ & 1.01 \\
+M2 coding assistant & 16 & 300\,W & 0.671 $\pm$ 0.019 & \textbf{0.570 $\pm$ 0.021} & $-15.0\%$ & 1.06 \\
+M3 even & 16 & 300\,W & 0.825 $\pm$ 0.042 & \textbf{0.672 $\pm$ 0.021} & $-18.6\%$ & 1.06 \\
+M4 long-context-heavy & 1 & 300\,W & 0.725 $\pm$ 0.049 & \textbf{0.698 $\pm$ 0.026} & $-3.7\%$ & 1.01 \\
+\bottomrule
+\end{tabularx}}
+\smallskip
+
+``Host 300\,W'' rows count whole-system energy (GPU plus a 300\,W host for the time each request occupies the server), with
+the policy in whole-system mode. Four of the eight host-power rows are shown. The policy is below the best single setting in
+\textbf{all 16} rows, the confidence intervals are clear of each other in 15 of them, and its worst latency is within the 1.2$\times$ target
+in all 16. In the simulation, the batch-16 chat choice was predicted to be 1.23$\times$; measured, it was 1.09$\times$.
+\caveat{This ``best fixed'' was chosen in simulation, and measured it broke the latency target on chat in 5 of the 8 GPU-only
+rows. Section~\ref{sec:results2} replaces it with the true best single setting from all 30 measured options.}
+
+\subsection{Were the policy's picks actually the best?}
+\emph{Regret} compares the policy's pick for each request type with the best of everything we measured for that type that met
+the latency target:
+
+{\footnotesize
+\begin{tabular}{@{}lllcll@{}}
+\toprule
+Type & Batch & Policy pick & Ratio & Best measured & Regret \\
+\midrule
+edit & 1 & \cfg{ngram8/fp16/Triton/1800} & 0.224 & same & 0\% \\
+edit & 16 & \cfg{ngram8/fp16/Triton/1800} & 0.311 & \cfg{ngram8/fp16/FI/1800} (0.299) & +4.2\% \\
+chat & 1 & \cfg{draft2/fp16/Triton/1545} & 0.530 & same & 0\% \\
+chat & 16 & \cfg{draft2/fp16/Triton/1545} & 0.658 & same & 0\% \\
+long & 16 & \cfg{draft2/fp16/FI/1545} & 0.632 & same & 0\% \\
+repo\_qa & 1 & \cfg{ngram4/fp16/FI/1545} & 0.542 & \cfg{ngram4/fp16/FI/1800} (0.542) & +0.1\% \\
+repo\_qa & 16 & \cfg{ngram4/fp16/FI/1545} & 0.525 & \cfg{ngram4/fp16/FI/1800} (0.525) & +0.1\% \\
+\bottomrule
+\end{tabular}}
+\smallskip
+
+The policy picked the best measured option for 5 of 7 cells, and was within 4.2\% on the others. For repo\_qa, 1545 and 1800\,MHz tie
+on energy, but 1800 is 14--15\% faster, so 1800 is the better pick there.
+
+\subsection{How good were the predictions?}
+Across the 31 non-stock cells, the frozen per-cell predictions had a \textbf{median error of 10.6\%}. By request type:
+\begin{itemize}
+\item \textbf{edit}: within $-4\%$ to $+13\%$; the policy's own edit picks within 5\%.
+\item \textbf{long}: the draft model within 1.5\%, but prompt lookup saved \emph{less} than predicted (errors $-11$ to $-16\%$, with
+acceptance only 0.13--0.21 on code windows). This is the main place the model was optimistic; the policy did not pick prompt lookup there.
+\item \textbf{chat}: Triton with the draft model saved more than predicted (0.53 measured vs 0.63 predicted at batch 1).
+\item \textbf{repo\_qa}: the model was 32--49\% too pessimistic. Splitting the energy into prefill and decode explains why
+(next subsection).
+\end{itemize}
+Because the errors mostly underestimate the savings, the policy's ranking held even where the absolute number was off. That
+is what matters for choosing.
+
+\subsection{New finding: 16k-token prefill is power-limited}
+Stock (Triton, default clock) prefill of 16k-token prompts draws \textbf{599\,W, at the board's 600\,W limit}, running at
+about 2350--2390\,MHz. Per prefill token, against stock:
+
+\begin{tabularx}{\textwidth}{@{}Xccc@{}}
+\toprule
+Setting (prefill of fresh 16k prompts, batch 16; batch 1 alike) & Power & Time & Energy \\
+\midrule
+Stock: Triton, default clock & 599\,W & 1.00 & 1.00 \\
+FlashInfer, default clock & 600\,W & 0.66 & 0.66 \\
+FlashInfer, locked 1800\,MHz & 360\,W & 0.85 & 0.51 \\
+FlashInfer, locked 1545\,MHz & 302\,W & 0.98 & 0.51 \\
+FlashInfer + draft model (which prefills too), 1800\,MHz & 357\,W & 1.02 & 0.61 \\
+\bottomrule
+\end{tabularx}
+\smallskip
+
+So at long context the \textbf{attention kernel matters for prefill too}: FlashInfer's prefill is 34\% faster at the same
+power, so it uses 34\% less energy. Prefill is compute-bound and pinned at the power limit, so a \textbf{locked clock then cuts
+energy by a further 23\%} (0.66 $\rightarrow$ 0.51), trading away part of that speed: at 1800\,MHz it is still 15\% faster than stock. Below
+1800\,MHz nothing more is saved; 1545 is only slower. The model had assumed the kernel does not touch prefill, and it took clock
+factors from short Eval 1 fills that never reached the limit. Eval 1's ``power capping never binds'' remains true for decode,
+but not for long prefill. This sharpens feedback point F1: when prefill dominates, its levers are the kernel and the clock,
+not speculation.
+\caveat{Prefill was timed on random-token prompts (decode used real code windows). Prefill cost depends on length, not
+content, so this should not matter, but it is an assumption. We report the finding as measured and have \emph{not} refitted
+the model to it, so the predictions above stay a genuine pre-registered test.}
+
+\subsection{Quality}
+Every edit output was scored against CanItEdit's tests. The pass rate is \textbf{38--39 of 101} runnable problems for every
+setting, repeat and batch, including stock. Speculation and clock locks are lossless, and the policy's lossless mode did not
+cost a single edit beyond one-problem noise.
+
+\subsection{What these results do not show}
+\begin{enumerate}
+\item The ``oracle'' choices were frozen from Eval 1/2 data, not chosen on these measurements, so it is not a true measured
+oracle. That is why the policy sometimes beats it. The regret table is the measured check, but it covers only the 10 combinations we
+ran, not all 30 lossless ones.
+\item The oracle's FlashInfer + draft choice for chat measured 1.27--1.35$\times$ stock latency, outside the target. The model
+under-predicted FlashInfer's latency on short prompts.
+\item Each lever combination ran as its own engine (window mode). Switching per request inside one engine is not something
+stock vLLM can do. Clock switches take 25\,ms, so per-window switching is cheap, but engine switches are not measured here.
+\item The online correction (acceptance tracker) was exercised in simulation only, not on the GPU.
+\end{enumerate}
+A second GPU session (next section) was run to close items 1, 2 and 4.
+
+\section{Second GPU session: measured oracle, prefill, eco mode, live correction}\label{sec:results2}
+Run on 4 December 2026 (G4, 5.0\,h of measurement, 77 engine runs with none failed, about 61 compute units). As before,
+the plan and every prediction were frozen before it ran, and the model was \textbf{not} refitted on the first session's
+results.\\
+Frozen plan: \cfg{docs/eval3/gpu\_plan2.json}\\
+Full tables: \cfg{results/rtxpro6000\_g4\_eval3b/summary\_eval3b.md}
+
+\subsection{Every lossless combination, measured: a true oracle}
+We ran all 30 lossless lever combinations (5 speculation settings $\times$ 2 kernels $\times$ 3 clocks) on every request
+type and batch, one repeat each for the cells the first session had not measured. Stock ran at the start and at the end of the
+grid; the two agree within 1.1\% on every cell, so the GPU did not drift over the 3.5\,h grid. The \emph{measured oracle} is
+the lowest-energy combination within 1.2$\times$ stock latency for each cell.
+
+{\footnotesize
+\begin{tabular}{@{}llllllc@{}}
+\toprule
+Type & Batch & Policy pick (energy) & Measured oracle (energy) & Regret & Rank corr. \\
+\midrule
+edit & 1 & \cfg{ngram8/fp16/Triton/1800} (0.224) & same & 0\% & 0.99 \\
+edit & 16 & \cfg{ngram8/fp16/Triton/1800} (0.311) & \cfg{ngram8/fp16/FI/1800} (0.299) & +4.2\% & 0.98 \\
+chat & 1 & \cfg{draft2/fp16/Triton/1545} (0.530) & same & 0\% & 0.71 \\
+chat & 16 & \cfg{draft2/fp16/Triton/1545} (0.658) & same & 0\% & 0.97 \\
+long & 16 & \cfg{draft2/fp16/FI/1545} (0.632) & same & 0\% & 0.91 \\
+repo\_qa & 1 & \cfg{ngram4/fp16/FI/1545} (0.542) & \cfg{ngram8/fp16/FI/1545} (0.527) & +2.8\% & 0.61 \\
+repo\_qa & 16 & \cfg{ngram4/fp16/FI/1545} (0.525) & \cfg{none/fp16/FI/1545} (0.479) & +9.7\% & 0.68 \\
+\bottomrule
+\end{tabular}}
+\smallskip
+
+Out of 30 options, the policy's pick \textbf{is} the measured best in 4 of 7 cells and within 4.2\% in two more. The
+exception is batch-16 repo\_qa, where the best option uses no speculation at all: prompt lookup accepts only 0.17 of its
+guesses there, and a 64-token answer leaves little decode to speed up. Part of that 9.7\% is between-session drift: the same
+pick, re-measured in this session (eco units, 3 repeats), was 0.495, which makes the same-session regret about 3\%.
+\emph{Rank corr.}\ is the Spearman correlation between predicted and measured energy over all 30 options. The model orders
+the options almost perfectly where decode dominates (edit, chat at batch 16, long), and poorly where prefill dominates
+(repo\_qa). Its per-cell error on the 172 new, out-of-sample cells was a \textbf{median of 6.1\%} (90th percentile 36\%):
+edit 3.6\%, long 5.0\%, chat 5.9\%, repo\_qa 16.8\% (worst 61\%).
+
+\textbf{A correction to the first session's headline.} The ``best fixed'' baseline there was chosen in simulation. Measured,
+it broke the 1.2$\times$ latency target on chat in 5 of the 8 GPU-only rows (1.34--1.35$\times$). With all 30 options
+measured, we can now find the true best single setting two ways:
+
+{\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Mix & Batch & \textbf{Policy} & Best fixed, within 1.2$\times$ & Best fixed, any latency & Measured oracle \\
+\midrule
+M1 edit-heavy & 1 & \textbf{0.327} & 0.380 ($-13.8\%$) & 0.380 ($-13.8\%$) & 0.326 \\
+M1 edit-heavy & 16 & \textbf{0.399} & 0.822 ($-51.4\%$) & 0.460 ($-13.1\%$) & 0.386 \\
+M2 coding assistant & 1 & \textbf{0.399} & 0.484 ($-17.5\%$) & 0.484 ($-17.5\%$) & 0.397 \\
+M2 coding assistant & 16 & \textbf{0.460} & 0.804 ($-42.8\%$) & 0.566 ($-18.9\%$) & 0.446 \\
+M3 even & 1 & \textbf{0.482} & 0.574 ($-16.1\%$) & 0.574 ($-16.1\%$) & 0.478 \\
+M3 even & 16 & \textbf{0.532} & 0.770 ($-31.0\%$) & 0.626 ($-15.0\%$) & 0.517 \\
+M4 long-context-heavy & 1 & \textbf{0.533} & 0.629 ($-15.3\%$) & 0.595 ($-10.4\%$) & 0.529 \\
+M4 long-context-heavy & 16 & \textbf{0.561} & 0.764 ($-26.6\%$) & 0.622 ($-9.8\%$) & 0.548 \\
+\bottomrule
+\end{tabular}}
+\smallskip
+
+(Percentages are the policy against that baseline. Policy numbers are the first session's, 3 repeats, worst latency
+1.17$\times$.) At batch 16 no single speculative setting keeps every type within the latency target, so the best compliant
+single setting is ``no speculation, FlashInfer, 1800\,MHz'', and the policy uses 27--51\% less energy than it. The fairer
+statement is the \textbf{any-latency} column: even when the single setting may break the target, which the policy does not,
+the policy uses \textbf{10--19\% less energy}. That is the number we quote. The policy is within \textbf{0.5--3.5\% of
+the measured oracle} on every mix.
+
+\subsection{Prefill power sweep}
+Fresh random-token prompts (no cache hits), 2 repeats; energy and time per prompt token relative to Triton at the default
+clock:
+
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& \multicolumn{4}{c}{batch 1, prompt length} & \multicolumn{2}{c}{batch 8} & \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Kernel, clock & 2k & 8k & 16k & 32k & 2k & 8k & Power (W) \\
+\midrule
+Triton, default (stock) & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 571--601 \\
+Triton, 1800\,MHz & 0.76 & 0.75 & 0.76 & 0.77 & 0.78 & 0.78 & 340--376 \\
+Triton, 1545\,MHz & 0.69 & 0.69 & 0.71 & 0.69 & 0.71 & 0.72 & 271--300 \\
+FlashInfer, default & 0.91 & 0.76 & 0.66 & 0.56 & 0.91 & 0.76 & 545--604 \\
+FlashInfer, 1800\,MHz & 0.70 & 0.57 & 0.50 & 0.42 & 0.71 & 0.59 & 329--376 \\
+FlashInfer, 1545\,MHz & 0.65 & 0.52 & 0.47 & \textbf{0.39} & 0.65 & 0.55 & 266--301 \\
+\midrule
+\multicolumn{8}{@{}l}{Time per token for the same rows:} \\
+Triton, 1800 / 1545\,MHz & 1.27 / 1.46 & 1.27 / 1.47 & 1.27 / 1.47 & 1.27 / 1.48 & 1.24 / 1.42 & 1.25 / 1.45 & \\
+FlashInfer, default & 0.95 & 0.77 & 0.66 & 0.56 & 0.91 & 0.76 & \\
+FlashInfer, 1800 / 1545\,MHz & 1.21 / 1.38 & 0.99 / 1.14 & 0.84 / 0.97 & 0.71 / \textbf{0.82} & 1.13 / 1.30 & 0.95 / 1.10 & \\
+\bottomrule
+\end{tabular}}
+\smallskip
+
+This turns the first session's single 16k observation into a curve:
+\begin{itemize}
+\item \textbf{Stock prefill is at the 600\,W limit from 8k tokens} (597--601\,W), and already at 571\,W at 2k (600\,W at batch 8).
+So the clock lever, which never binds in decode, binds in every prefill we measured. Locking 1800\,MHz saves 22--25\% and
+1545\,MHz 28--31\%, at any length, for 24--48\% more time.
+\item \textbf{FlashInfer's prefill advantage grows with length}: 9\% at 2k, 24\% at 8k, 34\% at 16k, 44\% at 32k. Power stays
+the same, so the energy saving is entirely from speed.
+\item The two compound. At 32k, FlashInfer at 1545\,MHz uses \textbf{61\% less energy than stock and is still 18\% faster}.
+Unlike the first session (batch 16, where 1545 tied 1800), the sweep finds 1545 saves a further 5--8\% over 1800 at batch 1 and 8.
+\end{itemize}
+The frozen model has no kernel term for prefill, which is why it was most wrong on repo\_qa. A refit would add one; we did
+not refit, to keep the tests above honest.
+
+\subsection{Eco mode: FP8 KV cache, energy and quality}
+Eco mode lets the policy use the lossy FP8 KV cache where its bytes model says it pays. It chose FP8 for two cells. We
+measured each with its 16-bit twin and stock, 3 repeats:
+
+{\footnotesize
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Cell & Levers & Energy vs stock & Latency & FP8 vs 16-bit twin & Predicted \\
+\midrule
+long, 16 & \cfg{draft2/fp16/FI/1545} & 0.623 $\pm$ 0.028 & 0.92 & & 0.623 \\
+long, 16 & \cfg{draft2/fp8/FI/1545} & 0.522 $\pm$ 0.051 & 0.80 & $-16.1\%$ & 0.464 \\
+repo\_qa, 16 & \cfg{ngram4/fp16/FI/1545} & 0.495 $\pm$ 0.011 & 0.96 & & 0.768 \\
+repo\_qa, 16 & \cfg{ngram4/fp8/FI/1545} & 0.489 $\pm$ 0.008 & 0.99 & $-1.3\%$ & 0.695 \\
+\bottomrule
+\end{tabular}}
+\smallskip
+
+FP8 pays where decode reads a long KV cache (long: $-16\%$, and faster), but not on repo\_qa, which is mostly prefill. On the
+mixes, eco mode is 3--10\% below the lossless policy (most on the long-context-heavy mix).
+
+The cost is quality. Perplexity with the same FlashInfer setup (16-bit $\rightarrow$ FP8 KV):
+WikiText-2 11.51 $\rightarrow$ 11.89 (+3.3\%); an 8k code file 2.21 $\rightarrow$ 2.33 (+5.6\%); a 16k code file 2.18
+$\rightarrow$ 2.52 (+15.7\%), and over its \emph{last} 1024 tokens 2.38 $\rightarrow$ 3.61 (\textbf{+52\%}). This matches Eval 2
+(+24\% at 32k with vLLM's default, uncalibrated FP8 scales). So FP8 saves the most energy exactly where it hurts quality the most:
+deep into long contexts. \textbf{We keep lossless mode as the default}; eco mode is only defensible with a quality budget, or
+with calibrated scales (which vLLM 0.32 ignored in Eval 2).
+
+\subsection{Live self-correction on the GPU}
+The acceptance tracker ran on the GPU for 14 windows of 16 requests, all labelled ``edit''. In windows 5--10 the traffic
+drifted to chat-style requests whose answers do not copy the prompt. After each window the tracker read vLLM's
+accepted/drafted counters and updated its estimate (weight 0.3), and the policy chose again. As a baseline, the policy's
+first choice served the same six drifted windows without correction.
+
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}clllcc@{}}
+\toprule
+Window & Traffic & Policy choice & Measured acceptance & Tracker estimate after & J/request (vs no correction) \\
+\midrule
+0--4 & edit & \cfg{ngram8/fp16/Triton/1800} & 0.27--0.58 & 0.38--0.44 & 72--157 \\
+5--8 & drift & \cfg{ngram8/fp16/Triton/1800} & 0.02--0.04 & 0.32 $\rightarrow$ 0.13 & same as baseline \\
+9 & drift & \cfg{draft4/fp16/Triton/1545} & draft 0.52 & ngram 0.09 & 187 incl.\ probe (146) \\
+10 & drift & \cfg{draft2/fp16/Triton/1545} & draft 0.60 & & \textbf{108 (145)} \\
+11--12 & edit & \cfg{draft2/fp16/Triton/1545} & draft 0.97--0.98 & ngram 0.09 $\rightarrow$ 0.18 & 317--335 \\
+13 & edit & \cfg{ngram8/fp16/Triton/1800} & 0.27 & 0.21 & 156 \\
+\bottomrule
+\end{tabular}}
+\smallskip
+
+\textbf{The mechanism works end to end on real counters}: acceptance collapsed from 0.27--0.58 to 0.04 in the first drifted
+window, the policy left prompt lookup, used the draft model (25\% less energy than the baseline in window 10), and a re-probe
+brought it back to prompt lookup when edits returned. Windows 1 and 13 served the same requests on the same setting and
+agree within 0.5\%.
+
+\textbf{It did not save energy here.} Over the six drifted windows the controller used 15{,}386\,J against the baseline's
+15{,}298\,J (+0.6\%). Two things cost it:
+\begin{itemize}
+\item \textbf{Slow to leave.} With weight 0.3, starting from 0.44, the estimate needed four windows to fall far enough. Those four
+windows ran on failing prompt lookup, which costs about 25\% more than the draft model on this traffic (window 10), and only
+two drifted windows were left to win it back.
+\item \textbf{Slow to return.} While the draft model runs, prompt lookup is not observed, so the policy only learns that edits are
+back from the 180\,s re-probe. The draft model on edits costs about twice what prompt lookup does (window 12: 293\,J per request
+without the probe, vs 142\,J for the same requests in window 0); window 12 alone cost 2.8\,kJ more than prompt lookup would have.
+\end{itemize}
+The lesson is specific and cheap to act on: an asymmetric tracker that leaves fast when acceptance collapses and re-probes
+right away when the request type changes. We have not tuned this on the measured run.
+
+\subsection{Quality across the grid}
+All 54 edit runs in the grid scored \textbf{38--39 of 101} on CanItEdit, the same as stock and as the first session.
+
+\subsection{What remains open}
+\begin{enumerate}
+\item Window mode only: each choice is its own engine. Engine starts took 16--36\,s per window and are not counted. Clock
+switches (25\,ms) would be cheap per request, but speculation and kernel cannot be switched inside one stock vLLM engine.
+\item Grid cells are single repeats, compared with session-1 cells of 3 repeats. The stock drift check (within 1.1\%) and the
+eco repeats (the repo\_qa pick at 0.495 vs 0.525 across sessions) bound the cross-session error at about 6\%.
+\item The model was not refitted. Adding a prefill kernel term and an asymmetric tracker are the two changes the data asks
+for, and they would need a new held-out test.
+\item Prefill was timed on random tokens; one GPU, one model size (3B), one vLLM version.
+\end{enumerate}
+
+\section{Answers to the Eval 2 feedback}\label{sec:feedback}
+\textbf{F1 --- ``Decode is where the energy goes'' may depend on the scenario.} It does, and we now say exactly where it stops being
+true. An edit is 99\% decode energy, but a long-prompt capacity run was only 9\% decode (prefill 1081\,J of 1184\,J). The
+crossover answer length, where decode equals prefill, is 14 / 77 / 221 / 542 tokens for 2k / 8k / 16k / 32k prompts at batch 1,
+and 176 / 680 / 1296 / 2477 at batch 16. This is why \cfg{repo\_qa} is a separate type and the model adds a prefill term.
+
+\textbf{F2 --- count CPU energy before claiming ``run slower, save energy''.} Colab gives no CPU RAPL access, so we compute the
+\emph{break-even host power}: how many watts the host would have to draw for the slower setting to lose. For the draft model,
+1545 vs 1800\,MHz breaks even at only 40\,W of host power, so on a real server with a 100--300\,W host the slower clock does
+\emph{not} pay. The policy's whole-system mode accounts for this and moves to 1800\,MHz. By contrast, prompt lookup's CPU cost
+would need 644\,W extra to erase its 395\,J saving per edit, so it is safe.
+
+\textbf{F3 --- explain ``levers multiply''.} We tested each pair of levers against a pure product of the individual effects.
+Prompt lookup $\times$ clock holds (interaction $-1.5\%$). The draft model $\times$ clock is $7$--$9\%$ better than the product,
+because the draft model's steps are compute-heavier and benefit more from a lower clock. Speculation $\times$ FP8 is
+\emph{worse} than the product ($+4.6\%$ for prompt lookup, $+14.4\%$ for the draft at 16k) until acceptance changes are included:
+FP8 lowers acceptance slightly. After that correction most of the gap closes ($-0.6\%$, $+7.0\%$). So the levers multiply only
+once you model the shared quantity, acceptance, and the policy's model does exactly that.
+
+\textbf{F4 --- predict another GPU from the KV-to-weight ratio.} The FP8 saving depends on one number, $r = KV/W$:
+\[ \text{FP8 energy ratio} \approx \frac{1 + r/2}{1+r} + 0.022 . \]
+It fits our 11 measured points with a median error of 2.1\% (maximum 6.1\%). Because it depends only on bytes, it predicts the
+saving for other model sizes and other GPUs (via their memory capacity, which bounds $r$) without new hardware. Tables are in
+\cfg{docs/eval3/feedback.md}.
+
+\section{Risks and what we do about them}
+\begin{tabularx}{\textwidth}{@{}XX@{}}
+\toprule
+Risk & Mitigation \\
+\midrule
+FlashInfer + speculation fails on the VM & preflight checks it; those units are skipped and the analysis reports the gap \\
+An engine hangs & 40-min timeout; that setting is not retried in later repeats \\
+Measured ratios differ from the model & that is a finding: the analysis reports per-cell error and regret honestly \\
+Run slower than estimated & 7-hour cap; repeats are interleaved, so we lose the last repeat, not a request type \\
+Chat latency over 1.2$\times$ at batch 16 & reported as measured; the 1.0$\times$-target variant is in the simulation \\
+\bottomrule
+\end{tabularx}
+
+\section{Where everything lives}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+File & Role \\
+\midrule
+\cfg{colab\_g4/policy/measured.py} & loads Eval 1/2 summaries into cells per request type \\
+\cfg{colab\_g4/policy/model.py} & the energy model and its fitted constants \\
+\cfg{colab\_g4/policy/select.py} & rules, choice, online acceptance tracker \\
+\cfg{colab\_g4/policy/sim.py} & simulator: stock / best fixed / policy / oracle \\
+\cfg{colab\_g4/policy/plan.py} & freezes choices and predictions $\rightarrow$ \cfg{eval3\_plan.json} \\
+\cfg{colab\_g4/eval3.py} & GPU stages 6p (preflight), 6h (policy cells), 6t (pass rate) \\
+\cfg{colab\_g4/ops/driver\_eval3.py} & runs setup + stages on the Colab VM with the 7-hour cap \\
+\cfg{colab\_g4/analyze\_eval3.py} & summary, grading of predictions, regret \\
+\cfg{analysis/a9\_eval3\_feedback.py} & F1--F4 analyses $\rightarrow$ \cfg{docs/eval3/feedback.md} \\
+\cfg{docs/eval3/sim\_results.md} & full simulation tables, incl.\ eco mode and host-power variants \\
+\cfg{colab\_g4/tests/} & 17 policy tests and 7 dry-run tests on a fake vLLM \\
+\cfg{results/rtxpro6000\_g4\_eval3/} & raw GPU results and \cfg{summary\_eval3.md/json} \\
+\cfg{colab\_g4/policy/plan2.py} & freezes the second session: grid, eco units, predictions $\rightarrow$ \cfg{eval3\_plan2.json} \\
+\cfg{colab\_g4/eval3.py} (6s, 6c, 6e, 6g) & prefill sweep, live correction, eco mode, full grid \\
+\cfg{colab\_g4/analyze\_eval3b.py} & second-session summary: oracle, regret, rank correlation, sweep, eco, closed loop \\
+\cfg{results/rtxpro6000\_g4\_eval3b/} & second-session raw results and \cfg{summary\_eval3b.md/json} \\
+\bottomrule
+\end{tabularx}
+
+\end{document}

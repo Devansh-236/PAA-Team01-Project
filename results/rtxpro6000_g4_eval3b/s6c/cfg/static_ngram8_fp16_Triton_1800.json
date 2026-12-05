@@ -1,0 +1,88 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+ "attention_backend": "TRITON_ATTN",
+ "max_model_len": 20480,
+ "gpu_mem": 0.9,
+ "prefix_caching": true,
+ "long_ids_path": "/content/out/workload/code_long_ids.json",
+ "warmup": true,
+ "engine": {
+  "speculative_config": {
+   "method": "ngram",
+   "num_speculative_tokens": 8,
+   "prompt_lookup_max": 4,
+   "prompt_lookup_min": 2
+  }
+ },
+ "phases": [
+  {
+   "name": "thermal_warmup",
+   "kind": "decode",
+   "batch": 16,
+   "decode_len": 256,
+   "secs": 10
+  },
+  {
+   "name": "window_05",
+   "kind": "serve",
+   "prompts_path": "/content/out/workload/serve_prompts.json",
+   "start": 0,
+   "n": 16,
+   "batch": 1,
+   "max_tokens": 512,
+   "reset_prefix": true
+  },
+  {
+   "name": "window_06",
+   "kind": "serve",
+   "prompts_path": "/content/out/workload/serve_prompts.json",
+   "start": 16,
+   "n": 16,
+   "batch": 1,
+   "max_tokens": 512,
+   "reset_prefix": true
+  },
+  {
+   "name": "window_07",
+   "kind": "serve",
+   "prompts_path": "/content/out/workload/serve_prompts.json",
+   "start": 32,
+   "n": 16,
+   "batch": 1,
+   "max_tokens": 512,
+   "reset_prefix": true
+  },
+  {
+   "name": "window_08",
+   "kind": "serve",
+   "prompts_path": "/content/out/workload/serve_prompts.json",
+   "start": 48,
+   "n": 16,
+   "batch": 1,
+   "max_tokens": 512,
+   "reset_prefix": true
+  },
+  {
+   "name": "window_09",
+   "kind": "serve",
+   "prompts_path": "/content/out/workload/serve_prompts.json",
+   "start": 64,
+   "n": 16,
+   "batch": 1,
+   "max_tokens": 512,
+   "reset_prefix": true
+  },
+  {
+   "name": "window_10",
+   "kind": "serve",
+   "prompts_path": "/content/out/workload/serve_prompts.json",
+   "start": 80,
+   "n": 16,
+   "batch": 1,
+   "max_tokens": 512,
+   "reset_prefix": true
+  }
+ ],
+ "gap_s": 2,
+ "seed": 99
+}

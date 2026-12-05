@@ -1,0 +1,353 @@
+% Team01 -- Evaluation 3 talk (Beamer), same look as the Eval 2 deck.
+% Build:  cd slides/eval3 && latexmk -xelatex Team01_Evaluation3.tex        (speaker notes: Team01_Evaluation3_notes.tex)
+% Figures: python3 analysis/eval3_beamer_figs.py  -> figures/eval3/beamer/*.pdf
+% Numbers: results/rtxpro6000_g4_eval3/summary_eval3.md (session 1), results/rtxpro6000_g4_eval3b/summary_eval3b.md (session 2),
+%          docs/eval3/feedback.md (F1-F4), docs/eval3/eval3_explainer.pdf (full write-up).
+\newif\ifnotes \notesfalse \ifdefined\withnotes\notestrue\fi
+\documentclass[aspectratio=169,10pt]{beamer}
+\ifnotes\setbeameroption{show notes}\fi
+\usepackage{fontspec}
+\setsansfont{Liberation Sans}[Ligatures=TeX]
+\setmonofont{Liberation Mono}[Scale=0.88]
+\newfontfamily\headfont{Noto Serif}[Ligatures=TeX]
+\usepackage{graphicx,booktabs,tabularx,array,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\graphicspath{{../../figures/eval3/beamer/}}
+
+% ---------------------------------------------------------------- look (as Eval 2)
+\definecolor{ink}{HTML}{0B0B0B}   \definecolor{ink2}{HTML}{52514E} \definecolor{muted}{HTML}{8A8984}
+\definecolor{hair}{HTML}{E6E5E1}  \definecolor{panel}{HTML}{F5F4F0}
+\definecolor{lookup}{HTML}{2A78D6} \definecolor{draft}{HTML}{EB6834} \definecolor{clock}{HTML}{1BAF7A}
+\definecolor{fp8}{HTML}{C98900}   \definecolor{bad}{HTML}{D23B3A}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink,bg=white}
+\setbeamerfont{frametitle}{family=\headfont,size=\Large}
+\setbeamercolor{structure}{fg=lookup}
+\setbeamercolor{itemize item}{fg=ink2}\setbeamercolor{itemize subitem}{fg=muted}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\scriptsize$\bullet$}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.15ex}{\tiny$\circ$}}
+\setbeamertemplate{enumerate item}{\color{lookup}\bfseries\insertenumlabel.}
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
+\setbeamertemplate{frametitle}{\vspace*{0.25cm}\insertframetitle\par\vspace{-0.05cm}{\color{hair}\rule{\linewidth}{0.4pt}}}
+\setbeamertemplate{footline}{\hfill{\color{muted}\tiny Team01 \textperiodcentered{} Programming AI Accelerators \textperiodcentered{} Evaluation 3\quad\insertframenumber}\hspace*{0.55cm}\vspace*{0.18cm}}
+\setbeamercolor{block title}{fg=ink,bg=panel}\setbeamercolor{block body}{fg=ink,bg=panel}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+\newcommand{\kicker}[1]{{\color{muted}\scriptsize\MakeUppercase{#1}}\par\vspace{0.05cm}}
+\newcommand{\cfg}[1]{{\ttfamily #1}}
+\newcommand{\bignum}[2]{{\color{#1}\headfont\Large #2}}
+\newcommand{\why}[1]{\begin{block}{Why we see this}\footnotesize\vspace{-0.12cm}\begin{itemize}\setlength\itemsep{0.5pt}#1\end{itemize}\vspace{-0.05cm}\end{block}}
+
+\title{Joules per Code Edit}
+\author{Devansh Varshney \and Aryan Chaudhary \and Paarth Jindal}
+\date{}
+
+\begin{document}
+
+% =====================================================================================================  TITLE
+{\setbeamertemplate{footline}{}
+\begin{frame}
+\vspace{0.6cm}
+{\color{ink}\headfont\Huge Joules per Code Edit\par}
+\vspace{0.25cm}
+{\large\color{ink2}Eval 3: a policy that picks the energy levers for each request\par}
+\vspace{0.2cm}
+{\normalsize\color{ink2}Measured on the RTX PRO 6000 against stock vLLM and a measured oracle\par}
+\vspace{0.9cm}
+{\small Devansh Varshney \textperiodcentered{} Aryan Chaudhary \textperiodcentered{} Paarth Jindal\par}
+\vspace{0.1cm}
+{\scriptsize\color{muted}Team01 \textperiodcentered{} Programming AI Accelerators \textperiodcentered{} Evaluation 3 \textperiodcentered{} 5 December 2026 \textperiodcentered{} github.com/Devansh-236/PAA-Team01-Project\par}
+\note{10 s. We're Team 01. In Evals 1 and 2 we measured what each energy lever does. In Eval 3 we built a policy that picks the levers for each request, and measured it on the GPU.}
+\end{frame}}
+
+% =====================================================================================================  1. RECAP
+\begin{frame}{Recap: the problem, and what Evals 1 and 2 found}
+\kicker{Qwen2.5-Coder-3B \textperiodcentered{} RTX PRO 6000 (600\,W) \textperiodcentered{} stock vLLM 0.32 \textperiodcentered{} GPU energy from the NVML counter}
+\begin{block}{The problem}\footnotesize
+How much GPU energy does an LLM spend per request, and which \textbf{serving settings} (``levers'') cut it without changing the model or its answers?\\[0.04cm]
+{\scriptsize\color{ink2}Levers: \textbf{speculation} (prompt lookup or a small draft model) \textperiodcentered{} \textbf{FP8 KV cache} \textperiodcentered{} \textbf{attention kernel} (Triton/FlashInfer) \textperiodcentered{} \textbf{locked GPU clock}}
+\end{block}
+\vspace{0.02cm}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}
+\textbf{Eval 1}\ {\scriptsize\color{muted}chat prompts}\\[0.05cm]\footnotesize
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Writing an answer doesn't max out the GPU}: it mostly waits on memory, at about half power. A power cap never kicks in; a lower clock saves energy.
+\item \textbf{FP8 only helps when the KV cache is big} (long prompts, many requests).
+\item \textbf{Speculation helps one request, but backfires at long context.}
+\end{itemize}
+\end{column}
+\begin{column}{0.32\textwidth}
+\textbf{Eval 2}\ {\scriptsize\color{muted}code edits, checked by tests}\\[0.05cm]\footnotesize
+\begin{itemize}\setlength\itemsep{3pt}
+\item \textbf{Edits copy most of their input}, so guessing from the prompt cuts an edit to \textbf{about a quarter} of the energy; same tests pass.
+\item \textbf{The long-context backfire was the Triton kernel}, not speculation: FlashInfer fixes it.
+\item \textbf{FP8 is the only lever that can change the answers.}
+\end{itemize}
+\end{column}
+\begin{column}{0.32\textwidth}
+\textbf{\color{bad}The catch}\\[0.05cm]\footnotesize
+\textbf{The best lever depends on the request.} The setting that saves the most on one request type can cost \emph{more} than doing nothing on another.\\[0.15cm]
+\begin{block}{Eval 3 question}\footnotesize
+Can a policy pick the right levers \textbf{for each request type}, and beat any single fixed setting?
+\end{block}
+\end{column}
+\end{columns}
+\note{45 s. Our problem: how much GPU energy an LLM spends per request, and which serving settings, which we call levers, cut it without changing the model or its answers. There are four levers: speculation, the FP8 KV cache, the attention kernel, and a locked GPU clock. Eval 1, on chat prompts, showed three trends. First, writing an answer doesn't max out the GPU: most of the time it is waiting for data from memory, so it draws only about half its power. That means a power cap never kicks in, because the GPU never reaches it; but locking a lower clock still saves energy. FP8 only helps when the KV cache is big. And speculation helps a single request but backfires at long context. Eval 2, on code edits checked by tests: edits copy most of their input, so guessing tokens from the prompt cuts an edit to about a quarter of the energy, with the same tests passing. The long-context backfire turned out to be the Triton kernel, not speculation. And FP8 is the only lever that can change the answers. The catch: the best lever depends on the request, and the wrong one costs more than doing nothing. So Eval 3 asks: can a policy pick the levers for each request type, and beat any single fixed setting?}
+\end{frame}
+
+% =====================================================================================================  2. LITERATURE + NOVELTY
+\begin{frame}{Related work, and what is new here}
+\scriptsize\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash\bfseries}p{3.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\color{muted}Work & \color{muted}What it shows or does & \color{muted}What we add \\
+\midrule
+POLCA (ASPLOS'24), Splitwise (ISCA'24) & Power capping in LLM clusters; decode barely notices a cap & Caps never bind in decode here, but \textbf{long prefill runs at the 600\,W limit}, where kernel and clock cut its energy \\
+Fernandez et al.\ 2025; Dutta et al.\ 2026 & Speculative decoding saves energy, mostly at small batch & Which speculation to use \emph{per request type}, with a test-based quality check \\
+Inference w/ Reference (2023); FlashInfer (MLSys'25) & Copying from the prompt speeds decoding; a faster attention kernel & Lookup only on copy-heavy requests; FlashInfer needed for speculation at long context \\
+TurboSpec (2024) & Closed-loop tuning of speculation length, for goodput & Optimises \textbf{energy}, chooses the speculation \emph{method} too \\
+DynamoLLM (HPCA'25) & Instances, parallelism and GPU frequency, for energy & Adds speculation, KV precision and kernel, per request type \\
+\bottomrule
+\end{tabularx}
+\vspace{0.1cm}
+\begin{block}{Novelty}\scriptsize\vspace{-0.1cm}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Four levers chosen jointly per request type} (speculation method and length, KV precision, kernel, clock) for the fewest joules within a latency target.
+\item A \textbf{white-box model} from measured physics (bytes moved, tokens per step): every choice can be explained.
+\item \textbf{Pre-registered and measured}: predictions frozen before each GPU run, tested against a \textbf{measured oracle over all 30 lossless options}.
+\end{itemize}\vspace{-0.05cm}
+\end{block}
+\note{45 s. Related work. POLCA and Splitwise study power capping for LLM clusters; we confirm caps don't bind in decode, but we find long prefill sits at the power limit. Fernandez and Dutta measure speculative decoding energy; we add which speculation to use per request type, checked by tests. Prompt lookup and FlashInfer are the building blocks we use. Closest to us: TurboSpec tunes speculation length for throughput, and DynamoLLM tunes instances and GPU frequency for energy. Neither picks speculation method, KV precision, kernel and clock together for energy per request. That is our novelty, with a model you can read, and with predictions frozen before each run and tested against a measured oracle.}
+\end{frame}
+
+% =====================================================================================================  3. METHOD (the policy)
+\begin{frame}{Method: a policy that predicts, chooses and corrects}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{tikzpicture}[font=\scriptsize, node distance=0.2cm,
+  st/.style={draw=ink2, rounded corners=2pt, fill=panel, align=left, text width=7.1cm, inner sep=3.5pt}]
+\node[st] (p) {\textbf{1. Predict} each lever combination's energy for a request type and load:\\[0.02cm]
+$\displaystyle \frac{J}{J_{\text{stock}}} = \underbrace{\frac{C_{\text{step}}\, m_{\text{kernel}}}{1 + k\,a}}_{\text{speculation}} \times \underbrace{\beta_{\text{FP8}}}_{\text{KV bytes}} \times \underbrace{\varphi_{\text{clock}}}_{\text{power}}$ + prefill\\
+{\color{ink2}Step cost over tokens per step ($k$ guesses, acceptance $a$); every factor fitted on Eval 1/2 data.}};
+\node[st, below=of p] (c) {\textbf{2. Choose} the lowest prediction that passes 4 rules:\\
+\quad (1) no speculation on Triton at $\geq$8k tokens of context\\
+\quad (2) no FP8 unless eco mode is on (it changes answers)\\
+\quad (3) tokens per step must beat the step's cost by 10\%\\
+\quad (4) latency $\leq$ 1.2$\times$ stock};
+\node[st, below=of c] (r) {\textbf{3. Correct} while serving: track the acceptance actually measured (moving average); if it falls, the choice changes. Dropped settings are re-probed now and then.};
+\draw[-{Stealth}, ink2] (p) -- (c); \draw[-{Stealth}, ink2] (c) -- (r);
+\end{tikzpicture}\par\vspace{0.12cm}
+{\tiny\color{ink2}Setting = \cfg{speculation/KV/kernel/clock}; stock = \cfg{none/fp16/Triton/default}. 5 speculation $\times$ 2 kernels $\times$ 3 clocks = 30 lossless options.}
+\end{column}
+\begin{column}{0.45\textwidth}
+\textbf{What it picks, and why}\\[0.06cm]
+\scriptsize\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{edit}\newline{\tiny\color{muted}376 tok in, 374 out} & \cfg{ngram8/fp16/Triton/1800}\newline The answer copies most of the file, so guesses taken from the prompt are mostly right. \\
+\textbf{chat}\newline{\tiny\color{muted}40 tok in, $\leq$256 out} & \cfg{draft2/fp16/Triton/1545}\newline Nothing to copy: prompt lookup fails rule 3, so a small draft model guesses instead. \\
+\textbf{long}\newline{\tiny\color{muted}16k cached, 512 out} & \cfg{draft2/fp16/FI/1545}\newline Long context: rule 1 rules out Triton, so FlashInfer. \\
+\textbf{repo\_qa}\newline{\tiny\color{muted}16k in, 64 out} & \cfg{ngram4/fp16/FI/1545}\newline Mostly reading the prompt, which FlashInfer and a lower clock make cheaper. \\
+\bottomrule
+\end{tabularx}
+\end{column}
+\end{columns}
+\note{60 s. This is our policy. It works in three steps. Step one, predict. For every lever combination, it predicts the energy relative to stock as a product of factors we measured in Evals 1 and 2. The speculation term is the cost of one speculative step divided by the tokens that step produces: one plus the number of guesses times the share accepted. Then FP8's saving in bytes, the clock's power factor, and a term for reading the prompt. Step two, choose: the cheapest prediction that passes four rules we learned the hard way. No speculation on Triton at long context. No FP8 unless eco mode is on, because it changes answers. Speculate only if the tokens per step beat the step's cost by 10 percent. And latency within 1.2 times stock. Step three, correct: while serving, it tracks the acceptance it actually sees; if acceptance falls, the choice changes, and settings it dropped are re-tried now and then. On the right is what it picks. Edits copy their input, so prompt lookup. Chat has nothing to copy, so prompt lookup fails the step-cost rule and the small draft model guesses instead. Long context rules out Triton, so FlashInfer. And repo\_qa is mostly reading a long prompt, which FlashInfer and a lower clock make cheaper.}
+\end{frame}
+
+% =====================================================================================================  4. RESULT: HEADLINE
+\begin{frame}{Result 1: the policy beats every single setting}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\includegraphics[height=3.7cm]{headline.pdf}\par
+{\tiny\color{muted}Grey: one setting for every request, the cheapest of all 30 for that mix, with \textbf{no} latency limit. Blue: the policy, held to 1.2$\times$ stock latency; 3 repeats.}
+\end{column}
+\begin{column}{0.42\textwidth}\footnotesize
+\bignum{lookup}{44--67\%} less energy than stock vLLM\\[-0.03cm]{\scriptsize\color{ink2}worst latency 1.17$\times$ stock}\\[0.08cm]
+\bignum{lookup}{10--19\%} less than the best single setting\\[0.02cm]
+{\scriptsize\color{ink2}Best single setting = the cheapest of the 30, used for every request. Unlike the policy, it is \textbf{not} held to the 1.2$\times$ latency rule: at batch 16 it makes chat up to 1.53$\times$ slower.
+Held to the same 1.2$\times$ rule, the policy uses \textbf{27--51\%} less (batch 16).}\\[0.08cm]
+\bignum{ink}{0.5--3.5\%} from the measured oracle\\[-0.03cm]{\scriptsize\color{ink2}the best possible pick for each request type}\\[0.08cm]
+\bignum{clock}{38--39 of 101} edits pass, same as stock
+\end{column}
+\end{columns}
+\vspace{0.02cm}
+\why{
+\item No single setting suits every request: prompt lookup wins on edits but wastes work on chat; Triton is fine short but backfires long.
+\item Under the 1.2$\times$ rule, at batch 16 every speculative single setting is too slow on chat, so only ``no speculation'' qualifies: hence 27--51\%.
+}
+\note{60 s. This is the headline. Every number was measured on the GPU, against predictions frozen before the run. Three bars per case: grey is the best single setting, blue is our policy, black is the oracle. Lower is better; stock vLLM is 1.0. First: the policy uses 44 to 67 percent less energy than stock, and latency stays within 1.17 times stock. Second, the 10 to 19 percent. The simple alternative to a policy is one setting for every request. We measured all 30 settings and, for each mix, kept the cheapest. The important point: that single setting is not held to the same rule as the policy. The policy must keep every request within 1.2 times stock latency; the single setting may be as slow as it likes, and at batch 16 it makes chat up to 1.53 times slower. Even with that advantage, the policy uses 10 to 19 percent less energy. Held to the same 1.2 times rule, the gap at batch 16 grows to 27 to 51 percent. Third: the policy is within 3.5 percent of the oracle, the best possible pick for each request type. And the edit tests pass at the same rate as stock. Why: no single setting suits every request. And under the 1.2 times rule, at batch 16 every speculative single setting is too slow on chat, so the single setting has to give up speculation altogether; that is where the 27 to 51 percent comes from.}
+\end{frame}
+
+% =====================================================================================================  5. RESULT: PICKS + PREDICTIONS
+\newcommand{\diff}[1]{{\color{lookup}\bfseries #1}}
+\begin{frame}{Result 2: did it pick the right levers?}
+\begin{columns}[T]
+\begin{column}{0.71\textwidth}
+\scriptsize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllcc@{}}
+\toprule
+\color{muted}Request, batch & \color{muted}Policy pick & \color{muted}Oracle (best of 30 measured) & \color{muted}Regret & \color{muted}Rank corr. \\
+\midrule
+edit, 1 & \cfg{ngram8/Triton/1800} & {\color{clock}\textbf{same}} & 0\% & 0.99 \\
+edit, 16 & \cfg{ngram8/Triton/1800} & \cfg{ngram8/\diff{FI}/1800} & +4.2\% & 0.98 \\
+chat, 1 & \cfg{draft2/Triton/1545} & {\color{clock}\textbf{same}} & 0\% & 0.71 \\
+chat, 16 & \cfg{draft2/Triton/1545} & {\color{clock}\textbf{same}} & 0\% & 0.97 \\
+long, 16 & \cfg{draft2/FI/1545} & {\color{clock}\textbf{same}} & 0\% & 0.91 \\
+repo\_qa, 1 & \cfg{ngram4/FI/1545} & \cfg{\diff{ngram8}/FI/1545} & +2.8\% & 0.61 \\
+repo\_qa, 16 & \cfg{ngram4/FI/1545} & \cfg{\diff{none}/FI/1545} & \color{bad}+9.7\% & 0.68 \\
+\bottomrule
+\end{tabular}\par\vspace{0.08cm}
+{\tiny\color{ink2}Settings as \cfg{speculation/kernel/clock}; all use the 16-bit KV cache (lossless). \diff{Blue} = the lever the oracle chose differently.
+Regret = extra energy vs the oracle, within the latency target. Rank corr.\ = how well predicted energy orders all 30 options (1 = perfectly).
+repo\_qa at 16: part of the 9.7\% is drift between the two GPU sessions; within one session it is $\approx$3\%.}
+\end{column}
+\begin{column}{0.27\textwidth}
+\bignum{lookup}{4 of 7}\\[-0.03cm]{\scriptsize exactly the oracle's pick}\\[0.15cm]
+\bignum{lookup}{6.1\%}\\[-0.03cm]{\scriptsize median prediction error on 172 combinations the model never saw:}\\[0.05cm]
+\scriptsize
+\begin{tabular}{@{}lr@{}}
+edit & 3.6\% \\
+long & 5.0\% \\
+chat & 5.9\% \\
+\color{bad}repo\_qa & \color{bad}16.8\% \\
+\end{tabular}
+\end{column}
+\end{columns}
+\vspace{0.05cm}
+\why{
+\item Where \textbf{writing the answer} dominates (edit, chat, long), tokens per step and bytes moved explain the energy: the model orders the 30 options almost perfectly.
+\item repo\_qa is mostly \textbf{reading the prompt} (16k in, 64 out), and the model assumed the kernel does not matter there. It does: next slide.
+}
+\note{55 s. Was the policy's pick actually the best? Session 2 measured all 30 lossless options on every request type, so we know the true best, the oracle, shown in the third column. In 4 of 7 cells the policy picked exactly the oracle's setting. In two more it differed in one lever, shown in blue: FlashInfer instead of Triton for edits at batch 16, and eight guesses instead of four for repo\_qa at batch 1. Those cost 4.2 and 2.8 percent. The real miss is repo\_qa at batch 16, where the best option is no speculation at all: the answer is only 64 tokens, so there is almost nothing to speed up. Part of that 9.7 percent is drift between our two GPU sessions; measured in the same session, the gap is about 3 percent. On the right: predictions for 172 combinations the model had never seen were off by a median of 6 percent. Very good for edit, long and chat; poor for repo\_qa. Why: where writing the answer dominates, the model's physics is right and it ranks the options almost perfectly. repo\_qa is mostly reading the prompt, and the model assumed the kernel doesn't matter there. It does, and that's the next slide.}
+\end{frame}
+
+% =====================================================================================================  6. RESULT: PREFILL
+\begin{frame}{Result 3: long prompts need different levers than we assumed}
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\begin{block}{1. Our hypothesis}\scriptsize
+Reading the prompt (prefill) costs about the same whatever the attention kernel, and a lower clock saves only a little. So the model had \textbf{no kernel term} for prefill, and took its clock factor from Eval 1's short prompts.
+\end{block}
+\vspace{0.05cm}
+\begin{block}{2. Why it failed}\scriptsize
+Eval 1 only saw the GPU writing answers (waiting on memory, at about half power) and reading short prompts. A \textbf{long} prompt is pure compute: stock draws \textbf{\color{bad}600\,W, the board's limit}, from 8k tokens on. There the kernel and clock matter a lot, so on repo\_qa the model was far too pessimistic.
+\end{block}
+\end{column}
+\begin{column}{0.51\textwidth}
+\includegraphics[height=3.45cm]{prefill.pdf}\par
+{\tiny\color{muted}Prefill energy per prompt token; one request, fresh prompts, 2 repeats; 8 requests at once look the same.}
+\end{column}
+\end{columns}
+\vspace{0.08cm}
+\begin{block}{3. Why the two levers work}\scriptsize
+\begin{columns}[T]
+\begin{column}{0.36\textwidth}
+\textbf{\color{clock}Lower clock} (1545\,MHz): at the limit the GPU runs at its top clock, which costs far more power than it adds speed. Locked lower: about half the power for 1.5$\times$ the time, so \textbf{$\approx$30\% less energy} at any length.
+\end{column}
+\begin{column}{0.36\textwidth}
+\textbf{\color{draft}FlashInfer}: same power, but faster attention. Attention's work grows fastest with prompt length (each token is compared with every earlier one), so the saving grows: \textbf{9\%} at 2k, \textbf{44\%} at 32k.
+\end{column}
+\begin{column}{0.24\textwidth}
+\textbf{\color{lookup}Both together}: at 32k, \textbf{61\% less energy}, and still \textbf{18\% faster} than stock.
+\end{column}
+\end{columns}
+\end{block}
+\note{60 s. A request has two phases: reading the prompt, called prefill, and writing the answer, called decode. Our hypothesis was that reading the prompt costs about the same whatever the attention kernel, and that a lower clock saves only a little. So our model had no kernel term for prefill, and it took its clock factor from Eval 1's short prompts. That hypothesis failed. Eval 1 had only seen the GPU writing answers, where it waits on memory at about half power, and reading short prompts. In session 2 we swept prompts from 2k to 32k tokens. A long prompt is pure compute: stock draws 600 watts, the board's limit, from 8k tokens on. At the limit, the kernel and the clock matter a lot, which is why the model was far too pessimistic on repo\_qa. Why do the two levers work? The clock: at the power limit the GPU runs at its top clock, and those top speeds cost far more power than they add in speed. Locked at 1545 megahertz, it draws about half the power for one and a half times the time, so about 30 percent less energy at any length. FlashInfer draws the same power but does attention faster. Attention's work grows fastest with prompt length, because each token is compared with every earlier one, so the saving grows from 9 percent at 2k to 44 percent at 32k. Together, a 32k prompt costs 61 percent less energy, and is still 18 percent faster than stock.}
+\end{frame}
+
+% =====================================================================================================  7. RESULT: ECO MODE
+\begin{frame}{Result 4: FP8 eco mode trades quality for energy}
+\begin{columns}[T]
+\begin{column}{0.44\textwidth}
+\textbf{What eco mode does}\\[0.03cm]\scriptsize
+Allows the \textbf{FP8 KV cache} (8-bit instead of 16-bit: half the bytes) where the model predicts at least a 10\% saving. It chose FP8 for long and repo\_qa requests at batch 16. Each measured against the same setting in 16-bit, 3 repeats.\\[0.2cm]
+\footnotesize\textbf{Energy saved}\\[0.05cm]
+\scriptsize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ll@{}}
+\toprule
+long, batch 16 & \textbf{$-$16\%}, and faster \\
+repo\_qa, batch 16 & only $-$1\% \\
+whole traffic mixes & $-$3 to $-$10\% \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.54\textwidth}
+\textbf{Quality lost}\ {\scriptsize\color{muted}perplexity = how surprised the model is by real text}\\[0.08cm]
+\includegraphics[width=\linewidth]{eco_quality.pdf}
+\end{column}
+\end{columns}
+\vspace{0.1cm}
+\why{
+\item FP8 shrinks only the KV cache, which is big only with long context and many requests: that is where it saves. repo\_qa is mostly reading the prompt, which FP8 barely changes.
+\item Every cached value is rounded. Deep into a long file the model reads thousands of rounded values, and the errors add up.
+\item So FP8 saves the most exactly where it hurts the most. \textbf{Lossless stays the default}; eco mode is opt-in.
+}
+\note{45 s. Two experiments did not pay off as hoped, and we think they are worth showing. First, eco mode. It lets the policy use the FP8 KV cache, which stores the cache in 8 bits instead of 16, where the model predicts at least a 10 percent saving. It chose FP8 for long and repo\_qa requests at batch 16. The saving: 16 percent on long requests, and they got faster; but only 1 percent on repo\_qa, which is mostly reading the prompt. Over whole traffic mixes, 3 to 10 percent. The cost is quality, measured as perplexity, how surprised the model is by real text. On short text it rises 3 percent; on a 16k-token code file 16 percent; and over the last thousand tokens of that file, 52 percent. Why: FP8 only shrinks the KV cache, which is only big at long context; but every cached value is rounded, and deep into a long file those errors add up. So FP8 saves the most exactly where it hurts the most, and lossless stays the default.}
+\end{frame}
+
+% =====================================================================================================  8. RESULT: LIVE CORRECTION
+\begin{frame}{Result 5: live self-correction works, but did not save energy}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+\includegraphics[width=0.94\linewidth]{closed_loop.pdf}\par
+{\tiny\color{muted}14 windows of 16 requests, all labelled ``edit''. Black: the same drifted requests with no correction.}
+\end{column}
+\begin{column}{0.40\textwidth}
+\textbf{The test}\\[0.02cm]\scriptsize
+Traffic labelled ``edit'' secretly changes in windows 5--10: the answers stop copying the prompt, so prompt lookup stops working.\\[0.1cm]
+\footnotesize\textbf{What happened}\\[0.02cm]\scriptsize
+\begin{enumerate}\setlength\itemsep{2pt}
+\item Window 5: accepted guesses fall from about 0.4 to \textbf{0.04} at once.
+\item The tracker averages slowly, so it switches to the draft model only at window 9.
+\item Window 10: the draft model uses \textbf{25\% less} than staying put.
+\item Edits return at 11, where the draft model costs about 2$\times$, until a re-probe brings prompt lookup back at 13.
+\end{enumerate}
+\end{column}
+\end{columns}
+\vspace{0.05cm}
+\why{
+\item Over the drift the energy was \textbf{\color{bad}+0.6\%} against no correction: the switch was right, but it came 4 windows late, and the way back took 2.
+\item The fix: trust the newest window more when acceptance collapses, and re-probe as soon as the traffic changes.
+}
+\note{50 s. Second, self-correction, live on the GPU. We sent 14 windows of 16 requests, all labelled edit. In windows 5 to 10 the traffic secretly changes: the answers stop copying the prompt, so prompt lookup stops working. Mechanically, the policy did the right thing. Accepted guesses fell from about 0.4 to 0.04 immediately. The tracker averages slowly, so it only switched to the draft model at window 9. In window 10 the draft model used 25 percent less energy than staying put. When edits came back at window 11, the draft model cost about twice as much, until a re-probe brought prompt lookup back at window 13. Overall it saved nothing: plus 0.6 percent over the drift. The switch was right, but it came four windows late, and the way back took two. The fix is clear: trust the newest window more when acceptance collapses, and re-probe as soon as the traffic changes.}
+\end{frame}
+
+% =====================================================================================================  9. TAKEAWAYS + FUTURE
+\begin{frame}{Key takeaways and future scope}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\textbf{Takeaways}\\[0.05cm]
+\begin{enumerate}\setlength\itemsep{4pt}\footnotesize
+\item \textbf{Choosing levers per request type beats any single setting}: 44--67\% below stock, 10--19\% below the best single setting, within 3.5\% of the oracle, same tests passing.
+\item \textbf{A small physics model is enough to choose}: tokens per step and bytes moved pick the best of 30 options in 4 of 7 cases; 6\% median error.
+\item \textbf{Writing and reading need different levers}: writing the answer waits on memory (speculation helps); reading a long prompt hits the power limit (kernel and clock: up to 61\% less).
+\item \textbf{Testing every claim on the GPU caught three things we got wrong}:
+\begin{itemize}\setlength\itemsep{1pt}\scriptsize
+\item our first ``best single setting'' quietly broke the 1.2$\times$ latency rule; we now report both: 10--19\% without the rule, 27--51\% with it;
+\item FP8 saves energy, but hurts quality deep in long files;
+\item self-correction switches correctly, but too late to save energy.
+\end{itemize}
+\end{enumerate}
+\end{column}
+\begin{column}{0.41\textwidth}
+\textbf{Future scope}\\[0.05cm]\footnotesize
+\begin{itemize}\setlength\itemsep{4pt}
+\item \textbf{Per-request switching} inside one engine (today: one engine per time window; clock switches take only 25\,ms).
+\item \textbf{Faster tracker}: leave fast when acceptance collapses, re-probe when the request type changes.
+\item \textbf{Prefill kernel term} in the model, tested on new held-out runs.
+\item \textbf{Calibrated FP8 scales}, to keep eco mode's saving without the quality loss.
+\item \textbf{CPU energy (RAPL)} on a real server; more model sizes; diff-style edits.
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{0.3cm}
+{\centering\large\headfont Questions?\par}
+\note{45 s. Four takeaways. One: choosing levers per request type beats any single setting: 44 to 67 percent below stock, 10 to 19 percent below the best single setting, close to the oracle, with the same tests passing. Two: a small physics model, tokens per step and bytes moved, is enough to choose well. Three: writing the answer and reading the prompt need different levers: speculation for writing, kernel and clock for reading a long prompt. Four: because we froze our predictions and tested every claim on the GPU, the measurements caught three things we got wrong. Our first best-single-setting baseline quietly broke the 1.2 times latency rule; we now report both numbers, 10 to 19 percent without the rule and 27 to 51 percent with it. FP8 saves energy but hurts quality deep in long files. And self-correction switches correctly, but too late to save energy. Future work: switch per request inside one engine; make the tracker faster; add the prefill kernel term; calibrate FP8; and count CPU energy on a real server. Thank you; we're happy to take questions.}
+\end{frame}
+
+\end{document}

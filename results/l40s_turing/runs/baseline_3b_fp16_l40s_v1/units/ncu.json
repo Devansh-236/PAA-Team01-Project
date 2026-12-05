@@ -2,7 +2,7 @@
  "unit": "ncu",
  "status": "ok",
  "finished": "2026-10-16 03:32:31",
- "report": "/home/cs3.406-a/team01_PAA/runs/baseline_3b_fp16_l40s_v1/profiles/ncu_baseline.ncu-rep",
+ "report": "/home/<user>/team01_PAA/runs/baseline_3b_fp16_l40s_v1/profiles/ncu_baseline.ncu-rep",
  "kernels_profiled": 123,
  "counter_permission_error": false,
  "error": null,
