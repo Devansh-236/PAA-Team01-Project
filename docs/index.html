@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choosing the serving settings that cut the GPU energy of each LLM request: measurements on an RTX PRO 6000 with stock vLLM, and a per-request-type policy that uses 44-67% less energy than stock.">
+  <meta name="keywords" content="LLM inference, energy, vLLM, speculative decoding, FP8 KV cache, FlashInfer, GPU clock, power capping">
+  <title>Joules per Code Edit: choosing the settings that cut an LLM's GPU energy per request</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+</head>
+<body>
+
+<!-- ============================================================ title -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Joules per Code Edit</h1>
+          <p class="publication-subtitle">Choosing the serving settings that cut an LLM's GPU energy, one request type at a time</p>
+          <div class="is-size-5 publication-authors" style="margin-top:1.2rem">
+            <span class="author-block">Devansh Varshney,</span>
+            <span class="author-block">Aryan Chaudhary,</span>
+            <span class="author-block">Paarth Jindal</span>
+          </div>
+          <div class="is-size-6 publication-authors" style="margin-top:.3rem">
+            <span class="author-block">Team01 &middot; Programming AI Accelerators, course project &middot; December 2026</span>
+          </div>
+
+          <div class="publication-links">
+            <span class="link-block">
+              <a href="https://github.com/Devansh-236/PAA-Team01-Project/blob/main/slides/eval3/Team01_Evaluation3.pdf" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-person-chalkboard"></i></span><span>Slides</span></a>
+            </span>
+            <!-- TALK VIDEO: enable once the link is known
+            <span class="link-block">
+              <a href="VIDEO_URL" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-youtube"></i></span><span>Talk video</span></a>
+            </span>
+            -->
+            <span class="link-block">
+              <a href="eval3/eval3_explainer.pdf" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Full write-up</span></a>
+            </span>
+            <span class="link-block">
+              <a href="https://github.com/Devansh-236/PAA-Team01-Project" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-github"></i></span><span>Code &amp; data</span></a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ teaser -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="static/figures/headline.svg" alt="Bar chart: GPU energy per request relative to stock vLLM for four traffic mixes at batch 1 and 16. The policy uses 0.33 to 0.56 of stock's energy, below the best single setting and close to the measured oracle.">
+      <h2 class="subtitle has-text-centered" style="margin-top:1rem">
+        Picking the serving settings <b>per request type</b> uses <b>44&ndash;67% less GPU energy than stock vLLM</b>,
+        with the same answers and at most 1.17&times; stock latency.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ summary -->
+<section class="section alt">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">In short</h2>
+        <div class="content has-text-justified">
+          <p>
+            Serving engines such as vLLM offer settings that change how much energy each answer costs: guessing tokens
+            ahead (speculative decoding), storing the attention cache in 8 bits, choosing the attention kernel, and
+            locking the GPU clock. We measured what each one does to the <b>GPU energy per request</b> on an NVIDIA RTX
+            PRO 6000 (600&nbsp;W), first on chat prompts and then on real code edits checked by unit tests.
+          </p>
+          <p>
+            The main lesson is that <b>no single setting is best for every request</b>. Guessing tokens from the prompt cuts a
+            code edit to about a quarter of the energy, but wastes work on chat; speculation that helps short prompts
+            backfires on long ones with the default kernel. So we built a small <b>policy</b> that predicts the energy of every
+            setting for each request type with a physics-based model, picks the cheapest one that keeps answers identical and
+            latency within 1.2&times; of stock, and corrects itself while serving.
+          </p>
+          <p>
+            Against stock vLLM it uses <b>44&ndash;67% less energy</b>; against the best single setting used for every request,
+            10&ndash;19% less; and it lands within <b>0.5&ndash;3.5%</b> of an oracle that measured all 30 options. Measuring
+            everything also showed where our assumptions broke: long prompts run the GPU at its power limit, the 8-bit cache
+            hurts quality deep into long files, and live self-correction switched correctly but too late to save energy.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ problem -->
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">The problem</h2>
+    <p>
+      Once a model is deployed, its energy goes into <b>inference</b>, request after request. Each request has two parts:
+      <b>prefill</b>, where the GPU reads the whole prompt at once, and <b>decode</b>, where it writes the answer one token at
+      a time. We ask a practical question: <i>without changing the model or its answers, which serving settings
+      ("levers") cut the GPU energy of a request, and when?</i>
+    </p>
+    <table class="table is-fullwidth is-narrow">
+      <thead><tr><th>Lever</th><th>What it does</th><th>Changes answers?</th></tr></thead>
+      <tbody>
+        <tr><td><b>Speculative decoding</b></td><td>Guess several next tokens cheaply and let the model check them in one step. Guesses come either from text already in the prompt (<b>prompt lookup</b>, or n-gram) or from a small <b>draft model</b>.</td><td>No: the big model verifies every token</td></tr>
+        <tr><td><b>FP8 KV cache</b></td><td>Store the attention cache in 8 bits instead of 16, halving the bytes read on every step.</td><td><b>Yes</b>, slightly</td></tr>
+        <tr><td><b>Attention kernel</b></td><td>vLLM's default Triton kernel, or FlashInfer.</td><td>No</td></tr>
+        <tr><td><b>Locked SM clock</b></td><td>Run the GPU at a fixed, lower clock (e.g. 1545&nbsp;MHz).</td><td>No</td></tr>
+        <tr><td><b>Power cap</b></td><td>Limit the board's power draw (600&nbsp;W by default).</td><td>No</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <b>Setup.</b> Qwen2.5-Coder-3B-Instruct (Qwen2.5-Coder-0.5B as the draft model) on <b>stock, unmodified vLLM&nbsp;0.32</b>,
+      on an NVIDIA RTX PRO 6000 Blackwell (600&nbsp;W, 96&nbsp;GB) rented on Google Colab, plus L40S, RTX PRO 5000 and T4
+      runs in the first stage. Energy is read from the GPU's own counter (NVML) and power is traced every 20&nbsp;ms. Code
+      edits come from <a href="https://huggingface.co/datasets/nuprl/CanItEdit">CanItEdit</a> and are scored with its unit
+      tests. Every result is a ratio against stock vLLM measured <b>in the same repeat</b>, so drift between runs cancels out.
+    </div>
+    <p>The project ran in three stages, each presented as a talk:</p>
+    <table class="table is-fullwidth is-narrow">
+      <thead><tr><th>Stage</th><th>Question</th><th>Answer</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/Devansh-236/PAA-Team01-Project/blob/main/slides/eval1/Team01_Evaluation1.pdf">Eval&nbsp;1</a></td><td>What does each lever do on chat prompts, across four GPUs?</td><td>Power caps do nothing for decode; a locked clock, FP8 (at long context) and speculation (at batch 1) do.</td></tr>
+        <tr><td><a href="https://github.com/Devansh-236/PAA-Team01-Project/blob/main/slides/eval2/Team01_Evaluation2.pdf">Eval&nbsp;2</a></td><td>Why, on real code edits?</td><td>Prompt lookup cuts an edit to about a quarter of the energy; two simple models explain the numbers.</td></tr>
+        <tr><td><a href="https://github.com/Devansh-236/PAA-Team01-Project/blob/main/slides/eval3/Team01_Evaluation3.pdf">Eval&nbsp;3</a></td><td>Can a policy pick the levers per request type?</td><td>Yes: 44&ndash;67% less energy than stock, close to a measured oracle.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ evals 1 and 2 -->
+<section class="section alt">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">What we learned first (Evals 1 and 2)</h2>
+
+    <h3 class="title is-5">1. Writing an answer does not max out the GPU</h3>
+    <p>
+      During decode the GPU spends most of its time waiting for memory: each new token needs all the model's weights and
+      the cache read again, but little arithmetic. It draws about <b>280&nbsp;W of its 600&nbsp;W budget</b>. Prefill is the
+      opposite, pure compute at the power limit.
+    </p>
+    <figure>
+      <img src="static/figures/a1_power_trace.svg" alt="Power trace: decode at batch 1 draws about 280 W, prefill draws about 600 W, the power limit.">
+      <figcaption>GPU power every 20&nbsp;ms on the RTX PRO 6000: one request decoding, then 16 prompts of 2k tokens being read.
+        Prefill draws 2.15&times; the power of decode.</figcaption>
+    </figure>
+    <p>
+      So a <b>power cap never kicks in during decode</b>: the lowest cap the card accepts (300&nbsp;W) is above what decode
+      draws. A <b>locked, lower clock</b> does save energy, because the top clock costs much more power than it adds speed
+      when the GPU is waiting on memory anyway.
+    </p>
+    <figure>
+      <img src="static/figures/a2_cap_vs_clock.svg" alt="Energy per token against speed for power caps and locked clocks, prefill and decode.">
+      <figcaption>Energy per token against speed, both relative to the 600&nbsp;W default. Left: for prefill a cap and a clock
+        give a similar trade. Right: for decode no cap changes anything, while 1545&nbsp;MHz gives 0.84&times; the energy.</figcaption>
+    </figure>
+
+    <h3 class="title is-5">2. Code edits copy their input, so guessing from the prompt works</h3>
+    <p>
+      When you ask a model to edit a file, most of the answer is the file itself. Prompt lookup exploits that: it proposes
+      the next tokens by finding the current text in the prompt, and the model accepts most of them. One step then produces
+      several tokens for little more than the cost of one.
+    </p>
+    <figure>
+      <img src="static/figures/e3_j_per_edit.svg" alt="Bar chart of GPU energy per code edit: 544 J without speculation, 148 J with prompt lookup k=8 at batch 1.">
+      <figcaption>GPU energy per code edit (CanItEdit, 105 edits, 3 repeats). Prompt lookup with 8 guesses cuts an edit from
+        544&nbsp;J to <b>148&nbsp;J</b> at batch 1, and it runs 3.2&times; faster. The same 38 of 101 edits pass their tests with every
+        lossless setting.</figcaption>
+    </figure>
+
+    <h3 class="title is-5">3. The long-context penalty was the attention kernel, not speculation</h3>
+    <p>
+      Eval&nbsp;1 found that speculation <i>costs</i> energy with long prompts. Eval&nbsp;2 traced it to vLLM's default Triton
+      attention kernel: checking several guessed tokens at once over a long context is slow there. With FlashInfer the same
+      speculation saves energy. Nsight profiling agreed: attention took 90.5% of GPU time with a draft model on Triton,
+      and 34.5% on FlashInfer.
+    </p>
+    <figure>
+      <img src="static/figures/e6_triton_vs_flashinfer.svg" alt="Bar chart: with Triton speculation costs more than no speculation at 16k and 32k context; with FlashInfer it saves.">
+      <figcaption>Energy per token with speculation, relative to no speculation on the same kernel (line = 1). On Triton
+        speculation costs more at 16k and 32k tokens; on FlashInfer it saves 10&ndash;28%.</figcaption>
+    </figure>
+
+    <h3 class="title is-5">4. Only FP8 changes the answers</h3>
+    <p>
+      Speculation, kernels and clocks leave the output identical: 38 of 101 edits pass with every one of them. The FP8 cache
+      passes 31 (9 lost, 2 gained), and it only saves energy when the cache is large: long prompts and many requests.
+    </p>
+
+    <div class="callout warn">
+      <b>The catch.</b> The best lever depends on the request. Prompt lookup wins on edits but wastes work on chat, where there
+      is nothing to copy. Speculation on Triton backfires on long prompts. A single setting that is best for one request type
+      can cost <i>more</i> than doing nothing on another.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ approach -->
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">Our approach: a policy that predicts, chooses and corrects</h2>
+    <p>
+      The policy sees the <b>type</b> of each request (a code edit, a chat message, a question over a long cached file, or a
+      question over a whole repository) and the current load. It picks one setting, written
+      <span class="cfg">speculation/KV/kernel/clock</span>, from 30 lossless options (5 speculation choices &times; 2 kernels &times;
+      3 clocks, all with the 16-bit cache). Stock vLLM is <span class="cfg">none/fp16/Triton/default</span>.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <h4>1. Predict</h4>
+        <p>Estimate each option's energy relative to stock with a small model built from measured physics: the cost of one
+          step divided by the tokens that step produces, times the bytes moved and the clock's power factor.</p>
+      </div>
+      <div class="arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="step">
+        <h4>2. Choose</h4>
+        <p>Take the cheapest prediction that passes four rules:</p>
+        <ol>
+          <li>no speculation on Triton at &ge; 8k tokens of context;</li>
+          <li>no FP8 unless "eco mode" is on (it changes answers);</li>
+          <li>tokens per step must beat the step's cost by 10%;</li>
+          <li>latency &le; 1.2&times; stock.</li>
+        </ol>
+      </div>
+      <div class="arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="step">
+        <h4>3. Correct</h4>
+        <p>While serving, track how many guesses are actually accepted (a moving average). If acceptance falls, re-choose;
+          now and then, re-try settings that were dropped.</p>
+      </div>
+    </div>
+
+    <p>The prediction in step 1 is</p>
+    <p class="formula">
+      J / J<sub>stock</sub> &nbsp;=&nbsp; C<sub>step</sub> &middot; m<sub>kernel</sub> / (1 + k&middot;a) &nbsp;&times;&nbsp; &beta;<sub>FP8</sub>
+      &nbsp;&times;&nbsp; &phi;<sub>clock</sub> &nbsp;+&nbsp; prefill
+    </p>
+    <ul>
+      <li><b>C<sub>step</sub></b>: how much dearer one speculative step is than a plain step (for example 1.77&times; for the draft model at batch 1);</li>
+      <li><b>1 + k&middot;a</b>: tokens produced per step, with <i>k</i> guesses of which a fraction <i>a</i> is accepted;</li>
+      <li><b>m<sub>kernel</sub></b>, <b>&beta;<sub>FP8</sub></b>, <b>&phi;<sub>clock</sub></b>: the kernel's energy factor at that context length, the share of bytes still moved with an 8-bit cache, and the clock's energy factor.</li>
+    </ul>
+    <p>
+      Every factor was fitted on Eval&nbsp;1 and 2 data and <b>never refitted on Eval&nbsp;3</b>. Before each GPU session, the
+      policy's choices and its predictions were frozen in a file, so the measurements test real predictions, not fits after
+      the fact.
+    </p>
+
+    <h3 class="title is-5">What it picks, and why</h3>
+    <table class="table is-fullwidth is-narrow">
+      <thead><tr><th>Request type</th><th>Pick</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><b>edit</b><br><small>376 tokens in, 374 out</small></td><td><span class="cfg">ngram8/fp16/Triton/1800</span></td><td>The answer copies most of the file, so guesses taken from the prompt are mostly right.</td></tr>
+        <tr><td><b>chat</b><br><small>40 in, &le; 256 out</small></td><td><span class="cfg">draft2/fp16/Triton/1545</span></td><td>Nothing to copy: prompt lookup fails rule 3, so the small draft model guesses instead.</td></tr>
+        <tr><td><b>long</b><br><small>16k cached, 512 out</small></td><td><span class="cfg">draft2/fp16/FI/1545</span></td><td>Long context: rule 1 rules out Triton, so FlashInfer.</td></tr>
+        <tr><td><b>repo_qa</b><br><small>16k in, 64 out</small></td><td><span class="cfg">ngram4/fp16/FI/1545</span></td><td>Mostly reading the prompt, which FlashInfer and a lower clock make cheaper.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      To evaluate it we built four <b>traffic mixes</b> of these request types, from edit-heavy (70% edits) to long-context-heavy
+      (45% long), each at batch 1 and 16. We compared the policy with stock vLLM, with the <b>best single setting</b> (the
+      cheapest of all 30 for that mix, used for every request), and with a <b>measured oracle</b>: all 30 options measured for
+      every request type, keeping the cheapest one that meets the latency target. In all: two GPU sessions, 7.6 hours,
+      107 engine runs, none failed.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ results -->
+<section class="section alt">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">Results</h2>
+
+    <div class="stats">
+      <div class="stat"><div class="num">44&ndash;67%</div><div class="lab">less GPU energy per request than stock vLLM; worst latency 1.17&times; stock</div></div>
+      <div class="stat"><div class="num">10&ndash;19%</div><div class="lab">less than the best single setting, which is allowed to break the latency limit. Held to the same 1.2&times; limit: 27&ndash;51% less (batch 16)</div></div>
+      <div class="stat"><div class="num">0.5&ndash;3.5%</div><div class="lab">from the measured oracle on every mix; its exact pick in 4 of 7 request cells</div></div>
+      <div class="stat"><div class="num">38&ndash;39 / 101</div><div class="lab">edits pass their tests with every setting, the same as stock</div></div>
+    </div>
+
+    <h3 class="title is-5">1. The policy beats every single setting</h3>
+    <figure class="narrow">
+      <img src="static/figures/headline.svg" alt="Bar chart: energy per request relative to stock for each mix and batch size, comparing the best single setting, the policy and the oracle.">
+      <figcaption>GPU energy per request relative to stock (dashed line) for the four mixes at batch 1 and 16, 3 repeats.
+        Grey: the best single setting, with no latency limit. Blue: the policy, held to 1.2&times; stock latency.
+        Black: the measured oracle.</figcaption>
+    </figure>
+    <p>
+      No single setting suits every request, so the policy wins on every mix. The best single setting at batch 16 is fast on
+      edits but makes chat up to 1.53&times; slower than stock. Under the same 1.2&times; latency rule, every speculative single
+      setting is too slow on chat at batch 16, and only "no speculation" qualifies: that is why the gap grows to 27&ndash;51%.
+    </p>
+
+    <h3 class="title is-5">2. Did it pick the right levers?</h3>
+    <table class="table is-fullwidth is-narrow is-hoverable">
+      <thead><tr><th>Request, batch</th><th>Policy pick</th><th>Oracle (best of 30 measured)</th><th>Extra energy vs oracle</th></tr></thead>
+      <tbody>
+        <tr><td>edit, 1</td><td><span class="cfg">ngram8/Triton/1800</span></td><td class="same">same</td><td>0%</td></tr>
+        <tr><td>edit, 16</td><td><span class="cfg">ngram8/Triton/1800</span></td><td><span class="cfg">ngram8/<span class="diff">FI</span>/1800</span></td><td>+4.2%</td></tr>
+        <tr><td>chat, 1</td><td><span class="cfg">draft2/Triton/1545</span></td><td class="same">same</td><td>0%</td></tr>
+        <tr><td>chat, 16</td><td><span class="cfg">draft2/Triton/1545</span></td><td class="same">same</td><td>0%</td></tr>
+        <tr><td>long, 16</td><td><span class="cfg">draft2/FI/1545</span></td><td class="same">same</td><td>0%</td></tr>
+        <tr><td>repo_qa, 1</td><td><span class="cfg">ngram4/FI/1545</span></td><td><span class="cfg"><span class="diff">ngram8</span>/FI/1545</span></td><td>+2.8%</td></tr>
+        <tr><td>repo_qa, 16</td><td><span class="cfg">ngram4/FI/1545</span></td><td><span class="cfg"><span class="diff">none</span>/FI/1545</span></td><td>+9.7%*</td></tr>
+      </tbody>
+    </table>
+    <p><small>Settings as <span class="cfg">speculation/kernel/clock</span>, all with the 16-bit cache. Highlighted: the lever the
+      oracle chose differently. *Part of this is drift between the two GPU sessions; measured within one session the gap is
+      about 3%.</small></p>
+    <p>
+      On 172 combinations the model had never seen, its <b>median prediction error was 6.1%</b>: 3.6% for edits, 5.0% for long,
+      5.9% for chat, but <b>16.8% for repo_qa</b>. Where writing the answer dominates, tokens per step and bytes moved explain
+      the energy, and the model orders the 30 options almost perfectly. repo_qa is mostly <i>reading</i> a 16k-token prompt,
+      and there the model was wrong, for a reason we did not expect.
+    </p>
+
+    <h3 class="title is-5">3. Long prompts need different levers than we assumed</h3>
+    <p>
+      <b>Our hypothesis:</b> reading the prompt costs about the same whatever the kernel, and a lower clock saves only a
+      little. So the model had no kernel term for prefill.
+    </p>
+    <p>
+      <b>Why it failed:</b> Eval&nbsp;1 only saw short prompts. A long prompt is pure compute: stock draws
+      <b>600&nbsp;W, the board's limit</b>, from 8k tokens on. At the limit the GPU runs at its top clock, which costs far
+      more power than it adds speed; locked at 1545&nbsp;MHz it uses about half the power for 1.5&times; the time
+      (&asymp;30% less energy). FlashInfer computes attention faster at the same power, and attention's work grows fastest
+      with length, so its saving grows from 9% at 2k to 44% at 32k.
+    </p>
+    <figure class="narrow">
+      <img src="static/figures/prefill.svg" alt="Line chart: prefill energy per token relative to stock against prompt length for clock, FlashInfer and both.">
+      <figcaption>Prefill energy per prompt token relative to stock, one request, 2 repeats. Both levers together:
+        <b>61% less energy at 32k tokens, and still 18% faster</b> than stock.</figcaption>
+    </figure>
+
+    <h3 class="title is-5">4. The 8-bit cache saves energy exactly where it hurts quality most</h3>
+    <div class="columns">
+      <div class="column">
+        <p>
+          With "eco mode" on, the policy may use the FP8 cache where it predicts at least a 10% saving. It chose it for long and
+          repo_qa requests at batch 16: <b>16% less energy</b> on long requests (and faster), only 1% on repo_qa, and 3&ndash;10%
+          over whole mixes.
+        </p>
+        <p>
+          But every cached value is rounded, and deep into a long file the model reads thousands of them, so the errors add up.
+          Perplexity (how surprised the model is by real text) rises 3.3% on short text but <b>52%</b> over the last 1k tokens of
+          a 16k-token file. <b>Lossless stays the default</b>; eco mode is opt-in.
+        </p>
+      </div>
+      <div class="column">
+        <figure style="margin-top:0">
+          <img src="static/figures/eco_quality.svg" alt="Bar chart: perplexity increase with FP8 cache, from 3.3% on short text to 51.8% on the last 1k tokens of a 16k file.">
+          <figcaption>Perplexity increase with the FP8 cache, same setting otherwise.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <h3 class="title is-5">5. Live self-correction works, but did not save energy</h3>
+    <figure class="narrow">
+      <img src="static/figures/closed_loop.svg" alt="Bar chart of energy per request over 14 windows: traffic drifts in windows 5 to 10; the policy switches to the draft model at window 9 and back to prompt lookup at 13.">
+      <figcaption>14 windows of 16 requests, all labelled "edit". In windows 5&ndash;10 the answers secretly stop copying the
+        prompt. Black lines: the same drifted requests with no correction.</figcaption>
+    </figure>
+    <p>
+      When the drift starts, accepted guesses fall from about 0.4 to 0.04 at once. The moving average reacts slowly, so the
+      policy switches to the draft model only at window 9; in window 10 that saves 25%. When edits return, the draft model costs
+      about 2&times; until a re-probe brings prompt lookup back at window 13. Over the drift the total was <b>+0.6%</b> against no
+      correction: the switch was right, but 4 windows late, and the way back took 2. The fix is to trust the newest window
+      more when acceptance collapses, and to re-probe as soon as the traffic changes.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ takeaways -->
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">Take-aways</h2>
+    <ol>
+      <li><b>Choose levers per request type, not once for the whole server.</b> It beats any single setting by 10&ndash;19%
+        (27&ndash;51% under the same latency rule), lands within 3.5% of a measured oracle, and passes the same tests.</li>
+      <li><b>A small physics model is enough to choose.</b> Tokens per step and bytes moved pick the best of 30 options in 4 of 7
+        cases, with a 6% median error, and every choice can be explained.</li>
+      <li><b>Writing and reading need different levers.</b> Writing the answer waits on memory, so speculation helps and power
+        caps do nothing. Reading a long prompt hits the power limit, so the kernel and the clock matter (up to 61% less).</li>
+      <li><b>Measure every claim.</b> Testing on the GPU caught three things we got wrong: our first "best single setting" quietly
+        broke the latency rule, FP8 hurts quality deep in long files, and self-correction came too late to save energy.</li>
+    </ol>
+
+    <h3 class="title is-5">Limits and next steps</h3>
+    <ul>
+      <li>One model (3B parameters) on one GPU type; one repeat per cell for the 30-option grid, and some drift between the two
+        GPU sessions.</li>
+      <li>The policy runs one engine setup per time window. Switching per request inside one engine is the natural next step:
+        clock switches take only about 25&nbsp;ms.</li>
+      <li>The prefill part of the model needs a kernel term and a power-limit term, as Result&nbsp;3 showed.</li>
+      <li>Self-correction needs a faster reaction to sudden drops in acceptance.</li>
+    </ul>
+
+    <h3 class="title is-5">Related work</h3>
+    <ul>
+      <li><b>POLCA</b> (ASPLOS'24) and <b>Splitwise</b> (ISCA'24) cap power in LLM clusters and note that decode barely notices a cap. We
+        find caps never bind in decode here, but long prefill runs at the limit, where kernel and clock cut its energy.</li>
+      <li><b>Speculative decoding and energy</b> (Fernandez et al. 2025; Dutta et al. 2026): savings mostly at small batch. We choose
+        <i>which</i> speculation to use per request type, with a test-based quality check.</li>
+      <li><b>Inference with Reference</b> (2023) and <b>FlashInfer</b> (MLSys'25): copying from the prompt, and a faster attention
+        kernel. We use lookup only on copy-heavy requests, and FlashInfer for speculation at long context.</li>
+      <li><b>TurboSpec</b> (2024) tunes speculation length in a closed loop for goodput; <b>DynamoLLM</b> (HPCA'25) tunes
+        instances, parallelism and GPU frequency for energy. We optimise energy across speculation method and length, KV
+        precision, kernel and clock, per request type.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ code -->
+<section class="section alt">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">Try it yourself</h2>
+    <p>
+      Everything is in the <a href="https://github.com/Devansh-236/PAA-Team01-Project">repository</a>: the measurement harness for
+      vLLM (<code>colab_g4/</code>), the policy (<code>colab_g4/policy/</code>), every raw measurement and power trace
+      (<code>results/</code>), and the three talks (<code>slides/</code>). The analysis needs only Python&nbsp;3 and matplotlib;
+      no GPU. These commands regenerate the Eval&nbsp;3 tables from the raw data, byte for byte:
+    </p>
+<pre><code>git clone https://github.com/Devansh-236/PAA-Team01-Project.git && cd PAA-Team01-Project
+python3 colab_g4/analyze_eval3.py results/rtxpro6000_g4_eval3 docs/eval3/gpu_plan.json
+python3 colab_g4/analyze_eval3b.py results/rtxpro6000_g4_eval3b results/rtxpro6000_g4_eval3
+(cd colab_g4 && python3 -m policy.sim)          # offline evaluation of the policy
+python3 analysis/project_page_figs.py           # the figures on this page</code></pre>
+    <p>
+      85 unit tests run the whole pipeline against a fake vLLM and fake GPU tools. How the measurements work, every decision
+      and the recipes for new GPU runs are in <a href="https://github.com/Devansh-236/PAA-Team01-Project/blob/main/docs/methodology.md">docs/methodology.md</a>;
+      the full Eval&nbsp;3 write-up is <a href="eval3/eval3_explainer.pdf">here (PDF)</a>.
+    </p>
+
+    <h3 class="title is-5">Cite</h3>
+<pre><code>@misc{team01_joules_per_code_edit_2026,
+  title  = {Joules per Code Edit: Choosing the Serving Settings that Cut an LLM's GPU Energy per Request},
+  author = {Varshney, Devansh and Chaudhary, Aryan and Jindal, Paarth},
+  year   = {2026},
+  note   = {Course project, Programming AI Accelerators},
+  url    = {https://github.com/Devansh-236/PAA-Team01-Project}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container is-max-desktop">
+    <div class="content has-text-centered">
+      <p>
+        Page layout adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies project page template</a>,
+        licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

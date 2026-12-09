@@ -1,0 +1,55 @@
+/* Project page styles, after the Nerfies project-page template (https://github.com/nerfies/nerfies.github.io, CC BY-SA 4.0). */
+body { font-family: 'Noto Sans', sans-serif; color: #1f2329; }
+.publication-title, .title, .subtitle { font-family: 'Google Sans', 'Noto Sans', sans-serif; }
+.publication-title { line-height: 1.2; }
+.publication-subtitle { color: #4a5361; font-size: 1.35rem; margin-top: .6rem; }
+.publication-authors { font-family: 'Google Sans', 'Noto Sans', sans-serif; }
+.publication-authors a { color: #2f6fd6 !important; }
+.publication-authors a:hover { text-decoration: underline; }
+.author-block { display: inline-block; margin: 0 .35rem; }
+.publication-venue { color: #555; width: fit-content; font-weight: bold; }
+.publication-links { margin-top: 1rem; }
+.link-block a { margin: 6px 3px; }
+
+.hero.teaser { padding-top: 0; }
+.teaser .hero-body { padding-top: 0; padding-bottom: 2.5rem; }
+.teaser img { width: 100%; max-width: 720px; display: block; margin: 0 auto; }
+
+.section { padding: 2.5rem 1.5rem; }
+.section.alt { background: #f5f7fa; }
+.content h2.title { margin-bottom: 1.1rem; }
+.content h3.title { margin-top: 2rem; margin-bottom: .7rem; }
+.content p, .content li { line-height: 1.65; }
+.content figure { margin: 1.6rem 0 1.8rem; text-align: center; }
+.content figure img { width: 100%; background: #fff; }
+.content figure.narrow img { max-width: 720px; }
+.content figure.small img { max-width: 520px; }
+.content figcaption { color: #4a5361; font-size: .93rem; margin-top: .5rem; text-align: left; line-height: 1.5; }
+.content table { font-size: .95rem; }
+.content table td, .content table th { vertical-align: top; }
+code, .cfg { font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: .86em; color: #1f3d73; background: #eef2f7; padding: .08em .35em; border-radius: 3px; }
+
+/* summary numbers */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin: 1.4rem 0; }
+.stat { border: 1px solid #dfe3ea; border-radius: 6px; padding: .9rem 1rem; background: #fff; }
+.stat .num { font-family: 'Google Sans', sans-serif; font-size: 1.9rem; font-weight: 700; color: #1d5fb8; line-height: 1.1; }
+.stat .lab { font-size: .9rem; color: #4a5361; margin-top: .3rem; line-height: 1.4; }
+
+/* the policy as three steps */
+.steps { display: flex; gap: .4rem; align-items: stretch; margin: 1.4rem 0; flex-wrap: wrap; }
+.step { flex: 1 1 220px; border: 1px solid #c9d3e3; border-top: 4px solid #257de0; border-radius: 6px; padding: .8rem 1rem; background: #fff; }
+.step h4 { margin: 0 0 .4rem !important; font-family: 'Google Sans', sans-serif; }
+.step p, .step li { font-size: .93rem; }
+.step ol { margin-top: .3rem !important; }
+.arrow { align-self: center; color: #8a929e; font-size: 1.4rem; }
+@media (max-width: 760px) { .arrow { display: none; } }
+.formula { text-align: center; font-size: 1.08rem; margin: 1rem 0; overflow-x: auto; }
+
+.callout { border-left: 4px solid #257de0; background: #f2f6fc; padding: .8rem 1rem; margin: 1.2rem 0; border-radius: 0 6px 6px 0; }
+.callout.warn { border-left-color: #dc3c3d; background: #fbf2f2; }
+.same { color: #00721a; font-weight: 600; }
+.diff { color: #c22f72; font-weight: 600; }
+
+pre { background: #f5f7fa; border: 1px solid #e0e4ec; font-size: .85rem; }
+.footer { padding: 2rem 1.5rem; background: #f5f7fa; }
+.footer p { font-size: .9rem; color: #4a5361; }

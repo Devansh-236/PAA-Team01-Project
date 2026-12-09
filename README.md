@@ -22,6 +22,8 @@ The work ran in three stages:
 
 Everything was measured with the GPU's own energy counter (NVML) on an **NVIDIA RTX PRO 6000 Blackwell (600 W, 96 GB)** on Google Colab, plus L40S, RTX PRO 5000 and T4 runs in Eval 1. Model: Qwen2.5-Coder-3B-Instruct (Qwen2.5-3B-Instruct in Eval 1), with Qwen2.5-Coder-0.5B-Instruct as the draft model. Code edits come from [CanItEdit](https://huggingface.co/datasets/nuprl/CanItEdit), scored with its tests.
 
+**Project page:** [`docs/index.html`](docs/index.html), the short illustrated write-up of the whole project (served with GitHub Pages from `docs/`).
+
 **Start here:** the Eval 3 talk ([`slides/eval3/Team01_Evaluation3.pdf`](slides/eval3/Team01_Evaluation3.pdf)) and its full write-up ([`docs/eval3/eval3_explainer.pdf`](docs/eval3/eval3_explainer.pdf)). How the measurements work and every decision taken: [`docs/methodology.md`](docs/methodology.md).
 
 ---
@@ -98,6 +100,7 @@ Full tables: `results/rtxpro6000_g4/summary.md`, and the L40S and RTX PRO 5000 f
 | Path | What it is |
 |---|---|
 | `slides/eval1/`, `slides/eval2/`, `slides/eval3/` | The three talks (Beamer source, PDF and speaker notes; Eval 2 also as PowerPoint with presenter notes) |
+| `docs/index.html`, `docs/static/` | The project page (blog); its figures come from `analysis/project_page_figs.py` |
 | `docs/methodology.md` | How the measurement works, platform gotchas, timeline, run records, decisions, limitations, rerun recipes |
 | `docs/eval3/` | Eval 3 design (`design.md`), the full write-up (`eval3_explainer.tex/.pdf`), frozen GPU plans and predictions (`gpu_plan*.json`), model constants, simulated evaluation (`sim_results.*`), answers to the Eval 2 feedback (`feedback.*`) |
 | `docs/eval2/`, `docs/eval1/` | Eval 2 design, pre-registered predictions, errata, literature and Q&A, baselines; Eval 1 run records |
@@ -105,7 +108,7 @@ Full tables: `results/rtxpro6000_g4/summary.md`, and the L40S and RTX PRO 5000 f
 | `colab_g4/` | Measurement harness for the RTX PRO 6000 (Colab G4). Shared: `common.py`, `probe.py`, `setup*.sh`. Eval 1: `run.py`, `workload.py`, `analyze.py`. Eval 2: `eval2.py`, `workload_code.py`, `passrate.py`, `analyze_eval2.py`. Eval 3: `eval3.py`, `analyze_eval3.py`, `analyze_eval3b.py`, `policy/` |
 | `colab_g4/tests/`, `colab_g4/fake_vllm/` | 85 unit tests that run the whole pipeline against a fake vLLM, NVML, `nvidia-smi`, `ncu` and `nsys` (no GPU needed) |
 | `colab_g4/ops/` | Drivers and watchers used to launch and monitor runs on the Colab VM |
-| `analysis/` | Eval 1 re-analyses (`a1`–`a7`), Eval 3 feedback analysis (`a9`), the Eval 2 prediction generator, and the figure scripts for every talk (`beamer_figs.py`, `e_figs.py`, `deck_figs.py`, `eval3_beamer_figs.py`) |
+| `analysis/` | Eval 1 re-analyses (`a1`–`a7`), Eval 3 feedback analysis (`a9`), the Eval 2 prediction generator, the figure scripts for every talk (`beamer_figs.py`, `e_figs.py`, `deck_figs.py`, `eval3_beamer_figs.py`) and for the project page (`project_page_figs.py`) |
 | `figures/` | Generated figures (`eval2/`, `eval3/beamer/`) |
 | `notebooks/eval1/` | Eval 1 notebooks and Slurm job scripts (Colab T4 feasibility, L40S baseline and optimisation grid) |
 | `results/` | All raw data (below) |
