@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 </head>
 <body>
 
@@ -243,7 +244,7 @@
     </div>
 
     <p>The prediction in step 1 is</p>
-    <p class="formula">
+    <p class="formula" data-tex="\frac{J}{J_{\text{stock}}} \;=\; \frac{C_{\text{step}} \cdot m_{\text{kernel}}}{1 + k \cdot a} \;\times\; \beta_{\text{FP8}} \;\times\; \phi_{\text{clock}} \;+\; \text{prefill}">
       J / J<sub>stock</sub> &nbsp;=&nbsp; C<sub>step</sub> &middot; m<sub>kernel</sub> / (1 + k&middot;a) &nbsp;&times;&nbsp; &beta;<sub>FP8</sub>
       &nbsp;&times;&nbsp; &phi;<sub>clock</sub> &nbsp;+&nbsp; prefill
     </p>
@@ -465,5 +466,14 @@ python3 analysis/project_page_figs.py           # the figures on this page</code
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+  // Typeset formulas that carry data-tex; the plain-HTML version inside stays if KaTeX fails to load.
+  document.querySelectorAll(".formula[data-tex]").forEach(function (el) {
+    if (window.katex) {
+      try { katex.render(el.getAttribute("data-tex"), el, { displayMode: true, throwOnError: true }); } catch (e) {}
+    }
+  });
+</script>
 </body>
 </html>
